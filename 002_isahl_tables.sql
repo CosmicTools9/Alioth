@@ -7187,6 +7187,13 @@ INHERITS (isahl.zc_id_military);
 
 
 
+CREATE TABLE isahl.zc_id_military_rr_reason (
+    id bigint NOT NULL
+)
+INHERITS (isahl.zc_id_lifecycle_rr_foreign);
+
+
+
 CREATE TABLE isahl."zc_id_msgs-action_command" (
     id bigint NOT NULL
 )
@@ -23201,6 +23208,14 @@ ALTER TABLE ONLY isahl."zc_id_mili-target" ALTER COLUMN updated_at SET DEFAULT n
 
 
 
+ALTER TABLE ONLY isahl.zc_id_military_rr_reason ALTER COLUMN created_at SET DEFAULT now();
+
+
+
+ALTER TABLE ONLY isahl.zc_id_military_rr_reason ALTER COLUMN updated_at SET DEFAULT now();
+
+
+
 ALTER TABLE ONLY isahl."zc_id_msgs-action_command" ALTER COLUMN created_at SET DEFAULT now();
 
 
@@ -28457,6 +28472,11 @@ ALTER TABLE ONLY isahl."zc_id_mili-target"
 
 ALTER TABLE ONLY isahl.zc_id_military
     ADD CONSTRAINT zc_id_military_pkey PRIMARY KEY (id);
+
+
+
+ALTER TABLE ONLY isahl.zc_id_military_rr_reason
+    ADD CONSTRAINT zc_id_military_rr_reason_pkey PRIMARY KEY (id);
 
 
 
@@ -38205,6 +38225,10 @@ CREATE UNIQUE INDEX uq_zc_id_message_rr_recipients_ref_left_ref_right_qk_period 
 
 
 
+CREATE UNIQUE INDEX uq_zc_id_military_rr_reason_ref_left_ref_right_qk_period ON isahl.zc_id_military_rr_reason USING btree (ref_left, ref_right, COALESCE(qk_period, ('-1'::integer)::bigint)) WHERE (deleted_at IS NULL);
+
+
+
 CREATE UNIQUE INDEX "uq_zc_id_oper-sign_rr_agreement_ref_left_ref_right_qk_period" ON isahl."zc_id_oper-sign_rr_agreement" USING btree (ref_left, ref_right, COALESCE(qk_period, ('-1'::integer)::bigint)) WHERE (deleted_at IS NULL);
 
 
@@ -39736,6 +39760,7 @@ ALTER TABLE ONLY isahl."zc_id_event_rr_matter" ALTER COLUMN id SET DEFAULT isahl
 ALTER TABLE ONLY isahl."zc_id_event_rr_reason" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((392)::bigint);
 ALTER TABLE ONLY isahl."zc_id_event_rr_standard" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((393)::bigint);
 ALTER TABLE ONLY isahl."zc_id_file_rr_url" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((394)::bigint);
+ALTER TABLE ONLY isahl."zc_id_military_rr_reason" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((597)::bigint);
 ALTER TABLE ONLY isahl."zc_id_operation_rr_bill" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((442)::bigint);
 ALTER TABLE ONLY isahl."zc_id_operation_rr_bom" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((443)::bigint);
 ALTER TABLE ONLY isahl."zc_id_operation_rr_statement" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((444)::bigint);
