@@ -1,9 +1,9 @@
 {
-  "output": "✅ 001_schema.sql: 35 bytes\n✅ 002_isahl_tables.sql: 1079541 bytes\n✅ seed-dimensions.sql: 1394902 bytes\n✅ seed-model-contract.sql: 3106 bytes\n✅ uid 默认值体系校验：0 冲突 0 缺失\n✅ 数据往返：288 张表逐表计数与发布快照一致\n✅ 种子契约检查通过（模型侧声明完备，无违规）\n✅ 结构往返（表集 1191 项）与源库一致\n✅ 结构往返（继承边集 1428 项）与源库一致\n✅ 声明分发一致（重建库解析 288 张 == 产物自描述）\n",
-  "source_db": "postgres://isahl@localhost:5432/aliothstudio_dev",
-  "verified_at": "2026-11-24T05:17:52.803860+00:00",
+  "output": "✅ 001_schema.sql: 35 bytes\n✅ 002_isahl_tables.sql: 1092419 bytes\n✅ seed-dimensions.sql: 1394902 bytes\n✅ seed-model-contract.sql: 3106 bytes\n✅ uid 默认值体系校验：0 冲突 0 缺失\n✅ 数据往返：288 张表逐表计数与发布快照一致\n✅ 种子契约检查通过（模型侧声明完备，无违规）\n✅ 声明载体一致（59 行 = 声明并集）\n✅ 继承设施随产物发布（isahl 侧视图/函数在位）\n✅ 结构往返（表集 1191 项）与源库一致\n✅ 结构往返（继承边集 1428 项）与源库一致\n✅ 声明分发一致（重建库解析 288 张 == 产物自描述）\n",
+  "source_db": "postgresql://isahl@localhost:5432/aliothstudio_dev",
+  "verified_at": "2026-11-26T12:31:35.307766+00:00",
   "verify_status": "verified",
-  "verify_target_db": "postgres://localhost:5432/aliothstudio_verify",
+  "verify_target_db": "postgresql://isahl@localhost:5432/aliothstudio_test",
   "verify_target_is_shared": false,
-  "version": "v10.1.1"
+  "version": "v10.1.2"
 }

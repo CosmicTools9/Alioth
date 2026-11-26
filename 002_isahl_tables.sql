@@ -401,7 +401,7 @@ BEGIN
     END IF;
 
     FOR r IN
-        SELECT DISTINCT parent::text AS t FROM isahl_meta.devv_inherits_view
+        SELECT DISTINCT parent::text AS t FROM isahl.devv_inherits_view
          WHERE parent IS NOT NULL ORDER BY 1
     LOOP
         EXECUTE format('SELECT count(*) FROM ONLY isahl.%I', r.t) INTO n;
@@ -520,26 +520,238 @@ $$;
 
 
 
+CREATE FUNCTION isahl.gf_model_declarations() RETURNS TABLE(table_name text, row_layer text, seed_scope text, seed_scope_reason text, seed_family_root boolean)
+    LANGUAGE plpgsql STABLE
+    AS $$
+BEGIN
+    IF to_regclass('isahl_meta.meta_collections') IS NOT NULL THEN
+        RETURN QUERY EXECUTE 'SELECT table_name::text, config->>''row_layer'', config->>''seed_scope'', config->>''seed_scope_reason'', coalesce((config->>''seed_family_root'') = ''true'', false) FROM isahl_meta.meta_collections WHERE config ? ''row_layer'' OR config ? ''seed_scope'' OR config->>''seed_family_root'' = ''true'' ORDER BY table_name';
+    ELSE
+        RETURN QUERY VALUES
+            ('zc_id_cate-contact_role'::text, NULL::text, 'namespace'::text, '并行会话 2026-09-07 新建分类字典（contact 角色族），seed 收录归属其会话/模型中心裁决'::text, false),
+            ('zc_id_cate-inv-title'::text, 'carry'::text, NULL::text, NULL::text, false),
+            ('zc_id_cate-inv-title-ns'::text, NULL::text, 'namespace'::text, 'namespace 特定科目，行供给归 ns 级种子链路（2026-09-04 用户裁决）'::text, false),
+            ('zc_id_cate-ope-title'::text, 'carry'::text, NULL::text, NULL::text, false),
+            ('zc_id_cate-ope-title-ns'::text, NULL::text, 'namespace'::text, 'namespace 特定科目，行供给归 ns 级种子链路（2026-09-04 用户裁决）'::text, false),
+            ('zc_id_cate-sto-title'::text, 'carry'::text, NULL::text, NULL::text, false),
+            ('zc_id_cate-subject'::text, 'carry'::text, NULL::text, NULL::text, false),
+            ('zc_id_cate-tsp-title-ns'::text, NULL::text, 'namespace'::text, 'namespace 特定科目，行供给归 ns 级种子链路（2026-09-04 用户裁决）'::text, false),
+            ('zc_id_category'::text, 'carry'::text, NULL::text, NULL::text, true),
+            ('zc_id_contract'::text, 'abstract'::text, NULL::text, NULL::text, false),
+            ('zc_id_demand_rr_supply'::text, 'carry'::text, NULL::text, NULL::text, false),
+            ('zc_id_eval-calculable'::text, 'carry'::text, NULL::text, NULL::text, false),
+            ('zc_id_even-approve'::text, 'carry'::text, NULL::text, NULL::text, false),
+            ('zc_id_factor'::text, NULL::text, NULL::text, NULL::text, true),
+            ('zc_id_file-manual'::text, 'carry'::text, NULL::text, NULL::text, false),
+            ('zc_id_function'::text, NULL::text, NULL::text, NULL::text, true),
+            ('zc_id_law-civil-book'::text, 'carry'::text, NULL::text, NULL::text, false),
+            ('zc_id_law-civil-code'::text, 'carry'::text, NULL::text, NULL::text, false),
+            ('zc_id_law-common-case'::text, 'carry'::text, NULL::text, NULL::text, false),
+            ('zc_id_law-common-statute'::text, 'carry'::text, NULL::text, NULL::text, false),
+            ('zc_id_law-intl-treaty'::text, 'carry'::text, NULL::text, NULL::text, false),
+            ('zc_id_level'::text, 'carry'::text, NULL::text, NULL::text, true),
+            ('zc_id_orga-legal'::text, 'carry'::text, NULL::text, NULL::text, false),
+            ('zc_id_place'::text, 'carry'::text, NULL::text, NULL::text, false),
+            ('zc_id_plan'::text, 'carry'::text, NULL::text, NULL::text, false),
+            ('zc_id_process'::text, 'carry'::text, NULL::text, NULL::text, false),
+            ('zc_id_prod-freight_ocean-sales'::text, 'carry'::text, NULL::text, NULL::text, false),
+            ('zc_id_prod-license'::text, 'carry'::text, NULL::text, NULL::text, false),
+            ('zc_id_prod-request'::text, 'carry'::text, NULL::text, NULL::text, false),
+            ('zc_id_prod-storage'::text, 'carry'::text, NULL::text, NULL::text, false),
+            ('zc_id_production'::text, 'carry'::text, NULL::text, NULL::text, false),
+            ('zc_id_production_rr_storage'::text, 'carry'::text, NULL::text, NULL::text, false),
+            ('zc_id_project'::text, 'carry'::text, NULL::text, NULL::text, false),
+            ('zc_id_rate'::text, NULL::text, NULL::text, NULL::text, true),
+            ('zc_id_rate-illuminance'::text, NULL::text, 'model'::text, NULL::text, false),
+            ('zc_id_ratio'::text, NULL::text, NULL::text, NULL::text, true),
+            ('zc_id_scene'::text, NULL::text, NULL::text, NULL::text, true),
+            ('zc_id_stan-air-caac'::text, 'carry'::text, NULL::text, NULL::text, false),
+            ('zc_id_stan-air-easa'::text, 'carry'::text, NULL::text, NULL::text, false),
+            ('zc_id_stan-air-faa'::text, 'carry'::text, NULL::text, NULL::text, false),
+            ('zc_id_stan-air-icao'::text, 'carry'::text, NULL::text, NULL::text, false),
+            ('zc_id_stan-fin-cas'::text, 'carry'::text, NULL::text, NULL::text, false),
+            ('zc_id_stan-fin-gaap'::text, 'carry'::text, NULL::text, NULL::text, false),
+            ('zc_id_stan-fin-ifrs'::text, 'carry'::text, NULL::text, NULL::text, false),
+            ('zc_id_stat-trade_order'::text, 'abstract'::text, NULL::text, NULL::text, false),
+            ('zc_id_status'::text, NULL::text, NULL::text, NULL::text, true),
+            ('zc_id_stor-account'::text, 'carry'::text, NULL::text, NULL::text, false),
+            ('zc_id_stus-container'::text, 'carry'::text, NULL::text, NULL::text, false),
+            ('zc_id_stus-duty'::text, NULL::text, 'model'::text, NULL::text, false),
+            ('zc_id_stus-org'::text, 'abstract'::text, NULL::text, NULL::text, false),
+            ('zc_id_stus-storage'::text, 'carry'::text, NULL::text, NULL::text, false),
+            ('zc_id_stus-trade'::text, 'carry'::text, NULL::text, NULL::text, false),
+            ('zc_id_subj-employee'::text, 'carry'::text, NULL::text, NULL::text, false),
+            ('zc_id_subj-ministry'::text, 'carry'::text, NULL::text, NULL::text, false),
+            ('zc_id_subj-org'::text, 'carry'::text, NULL::text, NULL::text, false),
+            ('zc_id_subjects'::text, 'carry'::text, NULL::text, NULL::text, false),
+            ('zc_id_tags'::text, NULL::text, NULL::text, NULL::text, true),
+            ('zc_id_unit'::text, NULL::text, NULL::text, NULL::text, true),
+            ('zc_id_unit-illuminance'::text, NULL::text, 'model'::text, NULL::text, false);
+    END IF;
+END
+$$;
+
+
+
+CREATE FUNCTION isahl.gf_query_inherits(src name, exself boolean DEFAULT false) RETURNS TABLE(sub name, depth integer)
+    LANGUAGE sql STABLE
+    AS $$
+    WITH RECURSIVE tree(sub, depth, child_oid) AS (
+        SELECT c.relname::name, 0, c.oid
+        FROM pg_class c
+        JOIN pg_namespace n ON n.oid = c.relnamespace
+        WHERE n.nspname = 'isahl' AND c.relkind = 'r' AND c.relname = src
+        UNION ALL
+        SELECT c2.relname::name, tree.depth + 1, c2.oid
+        FROM tree
+        JOIN pg_inherits i2 ON i2.inhparent = tree.child_oid
+        JOIN pg_class c2 ON c2.oid = i2.inhrelid
+        JOIN pg_namespace n2 ON n2.oid = c2.relnamespace
+        WHERE n2.nspname = 'isahl' AND c2.relkind = 'r'
+    ), dis AS (
+        SELECT tree.sub, MAX(tree.depth) AS depth FROM tree GROUP BY tree.sub
+    )
+    SELECT dis.sub, dis.depth FROM dis
+    WHERE (exself AND dis.sub != src) OR NOT exself
+    ORDER BY dis.depth, dis.sub
+$$;
+
+
+
+CREATE FUNCTION isahl.gf_query_inherits(src text, exself boolean DEFAULT false) RETURNS TABLE(sub name, depth integer)
+    LANGUAGE sql STABLE
+    AS $$
+    SELECT s.sub, s.depth FROM isahl.gf_query_inherits(src::name, exself) s
+$$;
+
+
+
+CREATE FUNCTION isahl.gf_query_leafs(parent_name name, OUT leafs name[]) RETURNS name[]
+    LANGUAGE sql STABLE
+    AS $$
+    WITH RECURSIVE tree(child_oid, sub) AS (
+        SELECT c.oid, c.relname::name
+        FROM pg_class c
+        JOIN pg_namespace n ON n.oid = c.relnamespace
+        JOIN pg_inherits i ON i.inhrelid = c.oid
+        JOIN pg_class p ON p.oid = i.inhparent
+        WHERE n.nspname = 'isahl' AND c.relkind = 'r' AND p.relname = parent_name
+        UNION ALL
+        SELECT c2.oid, c2.relname::name
+        FROM tree
+        JOIN pg_inherits i2 ON i2.inhparent = tree.child_oid
+        JOIN pg_class c2 ON c2.oid = i2.inhrelid
+        JOIN pg_namespace n2 ON n2.oid = c2.relnamespace
+        WHERE n2.nspname = 'isahl' AND c2.relkind = 'r'
+    )
+    SELECT array_agg(t.sub ORDER BY t.sub)
+    FROM (
+        SELECT DISTINCT tree.sub FROM tree
+        WHERE NOT EXISTS (
+            SELECT 1 FROM pg_inherits ic
+            JOIN pg_class cc ON cc.oid = ic.inhrelid
+            JOIN pg_namespace nc ON nc.oid = cc.relnamespace
+            WHERE ic.inhparent = tree.child_oid AND nc.nspname = 'isahl' AND cc.relkind = 'r'
+        )
+    ) t
+$$;
+
+
+
+CREATE FUNCTION isahl.gf_query_parent_of(src name, OUT parents name[]) RETURNS name[]
+    LANGUAGE sql STABLE
+    AS $$
+    SELECT COALESCE(array_agg(p.relname::name), '{}')
+    FROM pg_class c
+    JOIN pg_namespace n ON n.oid = c.relnamespace
+    JOIN pg_inherits i ON i.inhrelid = c.oid
+    JOIN pg_class p ON p.oid = i.inhparent
+    WHERE n.nspname = 'isahl' AND c.relkind = 'r' AND c.relname = src
+$$;
+
+
+
+CREATE FUNCTION isahl.gf_query_parents_of(src name, OUT parents name[]) RETURNS name[]
+    LANGUAGE sql STABLE
+    AS $$
+    WITH RECURSIVE tree(node_oid, parent_oid, parent_name) AS (
+        SELECT c.oid, p.oid, p.relname::name
+        FROM pg_class c
+        JOIN pg_namespace n ON n.oid = c.relnamespace
+        JOIN pg_inherits i ON i.inhrelid = c.oid
+        JOIN pg_class p ON p.oid = i.inhparent
+        WHERE n.nspname = 'isahl' AND c.relkind = 'r' AND c.relname = src
+        UNION ALL
+        SELECT c2.oid, pp.oid, pp.relname::name
+        FROM tree
+        JOIN pg_class c2 ON c2.oid = tree.parent_oid
+        JOIN pg_namespace n2 ON n2.oid = c2.relnamespace
+        JOIN pg_inherits i2 ON i2.inhrelid = c2.oid
+        JOIN pg_class pp ON pp.oid = i2.inhparent
+        WHERE n2.nspname = 'isahl' AND c2.relkind = 'r'
+    )
+    SELECT array_agg(DISTINCT t.parent_name)
+    FROM tree t
+    WHERE t.parent_name IS NOT NULL
+$$;
+
+
+
+CREATE FUNCTION isahl.gf_query_subs_of(src name, only_leaf boolean DEFAULT false, OUT subs name[]) RETURNS name[]
+    LANGUAGE sql STABLE
+    AS $$
+    WITH RECURSIVE tree(child_oid, sub) AS (
+        SELECT c.oid, c.relname::name
+        FROM pg_class c
+        JOIN pg_namespace n ON n.oid = c.relnamespace
+        JOIN pg_inherits i ON i.inhrelid = c.oid
+        JOIN pg_class p ON p.oid = i.inhparent
+        WHERE n.nspname = 'isahl' AND c.relkind = 'r' AND p.relname = src
+        UNION ALL
+        SELECT c2.oid, c2.relname::name
+        FROM tree
+        JOIN pg_inherits i2 ON i2.inhparent = tree.child_oid
+        JOIN pg_class c2 ON c2.oid = i2.inhrelid
+        JOIN pg_namespace n2 ON n2.oid = c2.relnamespace
+        WHERE n2.nspname = 'isahl' AND c2.relkind = 'r'
+    )
+    SELECT array_agg(t.sub)
+    FROM (
+        SELECT DISTINCT tree.sub FROM tree
+        WHERE NOT only_leaf OR NOT EXISTS (
+            SELECT 1 FROM pg_inherits ic
+            JOIN pg_class cc ON cc.oid = ic.inhrelid
+            JOIN pg_namespace nc ON nc.oid = cc.relnamespace
+            WHERE ic.inhparent = tree.child_oid AND nc.nspname = 'isahl' AND cc.relkind = 'r'
+        )
+    ) t
+$$;
+
+
+
 CREATE FUNCTION isahl.gf_seed_tables() RETURNS TABLE(table_name text)
     LANGUAGE sql STABLE
     AS $$
-WITH seeds AS (
-    SELECT mc.table_name::text AS t
-      FROM isahl_meta.meta_collections mc
-     WHERE mc.config->>'seed_family_root' = 'true'
-        OR mc.config->>'seed_scope' = 'model'
+WITH decl AS (
+    SELECT d.table_name, d.row_layer, d.seed_scope, d.seed_family_root
+      FROM isahl.gf_model_declarations() d
+), seeds AS (
+    SELECT d.table_name AS t
+      FROM decl d
+     WHERE d.seed_family_root
+        OR d.seed_scope = 'model'
 ), closure AS (
     SELECT s.t FROM seeds s
     UNION
     SELECT g.sub::text
       FROM seeds s
-      JOIN isahl_meta.gf_query_inherits(s.t::name, false) g ON true
+      JOIN isahl.gf_query_inherits(s.t::name, false) g ON true
 )
 SELECT c.t
   FROM closure c
-  LEFT JOIN isahl_meta.meta_collections mc ON mc.table_name = c.t
- WHERE COALESCE(mc.config->>'seed_scope', 'model') <> 'namespace'
-   AND COALESCE(mc.config->>'row_layer', 'carry') <> 'abstract'
+  LEFT JOIN decl d ON d.table_name = c.t
+ WHERE COALESCE(d.seed_scope, 'model') <> 'namespace'
+   AND COALESCE(d.row_layer, 'carry') <> 'abstract'
  ORDER BY 1;
 $$;
 
@@ -672,6 +884,54 @@ BEGIN
     RETURN to_timestamp(epoch_ms / 1000.0);
 END;
 $$;
+
+
+
+CREATE VIEW isahl.devv_inherits_union AS
+ WITH RECURSIVE tree(sub, child_oid, parent, depth, path) AS (
+         SELECT c.relname,
+            c.oid,
+            '-'::name AS name,
+            0 AS "?column?",
+            (NULL::text COLLATE "C") AS text
+           FROM (pg_class c
+             JOIN pg_namespace n ON ((n.oid = c.relnamespace)))
+          WHERE ((n.nspname = 'isahl'::name) AND (c.relkind = 'r'::"char") AND (NOT (EXISTS ( SELECT 1
+                   FROM pg_inherits i
+                  WHERE (i.inhrelid = c.oid)))))
+        UNION ALL
+         SELECT c2.relname,
+            c2.oid,
+            tree_1.sub,
+            (tree_1.depth + 1),
+            (((COALESCE(tree_1.path, (tree_1.sub)::text) || ' → '::text) || (c2.relname)::text) COLLATE "C")
+           FROM (((tree tree_1
+             JOIN pg_inherits i2 ON ((i2.inhparent = tree_1.child_oid)))
+             JOIN pg_class c2 ON ((c2.oid = i2.inhrelid)))
+             JOIN pg_namespace n2 ON ((n2.oid = c2.relnamespace)))
+          WHERE ((n2.nspname = 'isahl'::name) AND (c2.relkind = 'r'::"char") AND (tree_1.sub <> 'zc_id_object'::name))
+        )
+ SELECT row_number() OVER (ORDER BY depth, parent, sub) AS id,
+    sub,
+    parent,
+    depth,
+    path
+   FROM tree
+  ORDER BY depth, parent, sub;
+
+
+
+CREATE VIEW isahl.devv_inherits_view AS
+ SELECT row_number() OVER (ORDER BY p.relname, c.relname) AS id,
+    p.relname AS parent,
+    c.relname AS sub
+   FROM ((pg_class c
+     JOIN pg_namespace cn ON ((cn.oid = c.relnamespace)))
+     LEFT JOIN ((pg_inherits
+     JOIN pg_class p ON ((pg_inherits.inhparent = p.oid)))
+     JOIN pg_namespace pn ON ((pn.oid = p.relnamespace))) ON ((pg_inherits.inhrelid = c.oid)))
+  WHERE ((cn.nspname = 'isahl'::name) AND (c.relkind = 'r'::"char"))
+  ORDER BY p.relname, c.relname;
 
 
 SET default_tablespace = '';
@@ -16182,8 +16442,8 @@ CREATE TABLE isahl.zc_id_standard_r_formula (
     ref_right bigint,
     comments text,
     qk_period bigint,
-    is_active boolean DEFAULT true,
-    seq integer
+    seq integer,
+    is_active boolean DEFAULT true
 )
 INHERITS (isahl.zc_id_lifecycle_r_evaluation);
 
