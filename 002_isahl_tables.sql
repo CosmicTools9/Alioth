@@ -2574,7 +2574,7 @@ CREATE TABLE isahl.zc_id_lifecycle_r_status (
     ref_left bigint,
     ref_right bigint,
     comments text,
-    status_date timestamp with time zone
+    status_date timestamp with time zone DEFAULT now()
 )
 INHERITS (isahl.zc_ad_tensor_r_scalar);
 
@@ -2603,7 +2603,7 @@ CREATE TABLE isahl."zc_id_bill-check_r_verify-status" (
     ref_left bigint,
     ref_right bigint,
     comments text,
-    status_date timestamp with time zone
+    status_date timestamp with time zone DEFAULT now()
 )
 INHERITS (isahl."zc_id_lifecycle_r_rollback-status");
 
@@ -2730,7 +2730,7 @@ CREATE TABLE isahl."zc_id_bill-ticket_r_verify-status" (
     ref_left bigint,
     ref_right bigint,
     comments text,
-    status_date timestamp with time zone,
+    status_date timestamp with time zone DEFAULT now(),
     qk_period bigint
 )
 INHERITS (isahl."zc_id_lifecycle_r_rollback-status");
@@ -4773,7 +4773,7 @@ CREATE TABLE isahl."zc_id_deta-bill-check_r_verify-status" (
     ref_left bigint,
     ref_right bigint,
     comments text,
-    status_date timestamp with time zone
+    status_date timestamp with time zone DEFAULT now()
 )
 INHERITS (isahl."zc_id_lifecycle_r_rollback-status");
 
@@ -5071,7 +5071,7 @@ CREATE TABLE isahl."zc_id_deta-tsk_r_verify-status" (
     ref_left bigint,
     ref_right bigint,
     comments text,
-    status_date timestamp with time zone
+    status_date timestamp with time zone DEFAULT now()
 )
 INHERITS (isahl."zc_id_lifecycle_r_rollback-status");
 
@@ -5293,7 +5293,7 @@ CREATE TABLE isahl."zc_id_device_r_iot-status" (
     ref_left bigint,
     ref_right bigint,
     comments text,
-    status_date timestamp with time zone
+    status_date timestamp with time zone DEFAULT now()
 )
 INHERITS (isahl."zc_id_lifecycle_r_rollback-status");
 
@@ -5507,7 +5507,7 @@ CREATE TABLE isahl."zc_id_empl-natural_r_marital-status" (
     ref_left bigint,
     ref_right bigint,
     comments text,
-    status_date timestamp with time zone
+    status_date timestamp with time zone DEFAULT now()
 )
 INHERITS (isahl."zc_id_lifecycle_r_rollback-status");
 
@@ -6774,7 +6774,7 @@ CREATE TABLE isahl."zc_id_invoice_r_verify-status" (
     ref_left bigint,
     ref_right bigint,
     comments text,
-    status_date timestamp with time zone
+    status_date timestamp with time zone DEFAULT now()
 )
 INHERITS (isahl."zc_id_lifecycle_r_rollback-status");
 
@@ -7257,7 +7257,7 @@ CREATE TABLE isahl."zc_id_lifecycle_r_appraval-status" (
     ref_left bigint,
     ref_right bigint,
     comments text,
-    status_date timestamp with time zone
+    status_date timestamp with time zone DEFAULT now()
 )
 INHERITS (isahl."zc_id_lifecycle_r_rollback-status");
 
@@ -7296,7 +7296,7 @@ CREATE TABLE isahl."zc_id_lifecycle_r_lock-status" (
     ref_left bigint,
     ref_right bigint,
     comments text,
-    status_date timestamp with time zone
+    status_date timestamp with time zone DEFAULT now()
 )
 INHERITS (isahl."zc_id_lifecycle_r_rollback-status");
 
@@ -7314,7 +7314,7 @@ CREATE TABLE isahl."zc_id_lifecycle_r_primary-status" (
     ref_left bigint,
     ref_right bigint,
     comments text,
-    status_date timestamp with time zone
+    status_date timestamp with time zone DEFAULT now()
 )
 INHERITS (isahl.zc_id_lifecycle_r_status);
 
@@ -7440,6 +7440,34 @@ INHERITS (isahl.zc_id_military);
 
 
 
+CREATE TABLE isahl."zc_id_mili-observation" (
+    id bigint NOT NULL
+)
+INHERITS (isahl.zc_id_military);
+
+
+
+CREATE TABLE isahl."zc_id_mili-observation_rr_command" (
+    id bigint NOT NULL
+)
+INHERITS (isahl.zc_id_lifecycle_rr_non_self);
+
+
+
+CREATE TABLE isahl."zc_id_mili-observation_rr_phenomena" (
+    id bigint NOT NULL
+)
+INHERITS (isahl.zc_id_lifecycle_rr_non_self);
+
+
+
+CREATE TABLE isahl."zc_id_mili-observation_rr_repo-msg" (
+    id bigint NOT NULL
+)
+INHERITS (isahl.zc_id_lifecycle_rr_non_self);
+
+
+
 CREATE TABLE isahl."zc_id_mili-resource" (
     id bigint NOT NULL
 )
@@ -7462,6 +7490,13 @@ INHERITS (isahl.zc_id_lifecycle_rr_foreign);
 
 
 CREATE TABLE isahl."zc_id_msgs-action_command" (
+    id bigint NOT NULL
+)
+INHERITS (isahl.zc_id_message);
+
+
+
+CREATE TABLE isahl."zc_id_msgs-bgc-report" (
     id bigint NOT NULL
 )
 INHERITS (isahl.zc_id_message);
@@ -14392,7 +14427,7 @@ CREATE TABLE isahl."zc_id_production_r_log-status" (
     ref_left bigint,
     ref_right bigint,
     comments text,
-    status_date timestamp with time zone
+    status_date timestamp with time zone DEFAULT now()
 )
 INHERITS (isahl."zc_id_lifecycle_r_rollback-status");
 
@@ -14447,7 +14482,7 @@ CREATE TABLE isahl."zc_id_production_r_transport-status" (
     ref_left bigint,
     ref_right bigint,
     comments text,
-    status_date timestamp with time zone
+    status_date timestamp with time zone DEFAULT now()
 )
 INHERITS (isahl."zc_id_lifecycle_r_rollback-status");
 
@@ -14583,7 +14618,7 @@ CREATE TABLE isahl."zc_id_project_r_review-status" (
     ref_left bigint,
     ref_right bigint,
     comments text,
-    status_date timestamp with time zone
+    status_date timestamp with time zone DEFAULT now()
 )
 INHERITS (isahl."zc_id_lifecycle_r_rollback-status");
 
@@ -16799,7 +16834,7 @@ CREATE TABLE isahl."zc_id_stat-task_r_verify-status" (
     ref_left bigint,
     ref_right bigint,
     comments text,
-    status_date timestamp with time zone
+    status_date timestamp with time zone DEFAULT now()
 )
 INHERITS (isahl."zc_id_lifecycle_r_rollback-status");
 
@@ -17370,7 +17405,7 @@ CREATE TABLE isahl."zc_id_stor-container_r_tracking-status" (
     ref_left bigint,
     ref_right bigint,
     comments text,
-    status_date timestamp with time zone
+    status_date timestamp with time zone DEFAULT now()
 )
 INHERITS (isahl."zc_id_lifecycle_r_rollback-status");
 
@@ -18094,7 +18129,7 @@ CREATE TABLE isahl."zc_id_storage_r_cnt-status" (
     ref_left bigint,
     ref_right bigint,
     comments text,
-    status_date timestamp with time zone
+    status_date timestamp with time zone DEFAULT now()
 )
 INHERITS (isahl."zc_id_lifecycle_r_rollback-status");
 
@@ -18704,6 +18739,55 @@ CREATE TABLE isahl."zc_id_stus-message" (
     comments text,
     enable boolean DEFAULT true,
     flag isahl.status_flag
+)
+INHERITS (isahl.zc_id_status);
+
+
+
+CREATE TABLE isahl."zc_id_stus-mili-attack" (
+    id bigint NOT NULL
+)
+INHERITS (isahl.zc_id_status);
+
+
+
+CREATE TABLE isahl."zc_id_stus-mili-command" (
+    id bigint NOT NULL
+)
+INHERITS (isahl.zc_id_status);
+
+
+
+CREATE TABLE isahl."zc_id_stus-mili-objective" (
+    id bigint NOT NULL
+)
+INHERITS (isahl.zc_id_status);
+
+
+
+CREATE TABLE isahl."zc_id_stus-mili-observation" (
+    id bigint NOT NULL
+)
+INHERITS (isahl.zc_id_status);
+
+
+
+CREATE TABLE isahl."zc_id_stus-mili-plan" (
+    id bigint NOT NULL
+)
+INHERITS (isahl.zc_id_status);
+
+
+
+CREATE TABLE isahl."zc_id_stus-mili-resource" (
+    id bigint NOT NULL
+)
+INHERITS (isahl.zc_id_status);
+
+
+
+CREATE TABLE isahl."zc_id_stus-mili-target" (
+    id bigint NOT NULL
 )
 INHERITS (isahl.zc_id_status);
 
@@ -19371,7 +19455,7 @@ CREATE TABLE isahl."zc_id_subj-employee_r_employ-status" (
     ref_left bigint,
     ref_right bigint,
     comments text,
-    status_date timestamp with time zone
+    status_date timestamp with time zone DEFAULT now()
 )
 INHERITS (isahl."zc_id_lifecycle_r_rollback-status");
 
@@ -21232,7 +21316,7 @@ CREATE TABLE isahl."zc_id_vers-context_r_ver-status" (
     ref_left bigint,
     ref_right bigint,
     comments text,
-    status_date timestamp with time zone
+    status_date timestamp with time zone DEFAULT now()
 )
 INHERITS (isahl."zc_id_lifecycle_r_rollback-status");
 
@@ -21601,11 +21685,11 @@ ALTER TABLE ONLY isahl."zc_id_cate-approve_role" ALTER COLUMN id SET DEFAULT isa
 
 
 
-ALTER TABLE ONLY isahl."zc_id_cate-approve_role" ALTER COLUMN created_by_id SET DEFAULT NULL;
+ALTER TABLE ONLY isahl."zc_id_cate-approve_role" ALTER COLUMN created_by_id SET DEFAULT '1'::bigint;
 
 
 
-ALTER TABLE ONLY isahl."zc_id_cate-approve_role" ALTER COLUMN updated_by_id SET DEFAULT NULL;
+ALTER TABLE ONLY isahl."zc_id_cate-approve_role" ALTER COLUMN updated_by_id SET DEFAULT '1'::bigint;
 
 
 
@@ -21793,11 +21877,11 @@ ALTER TABLE ONLY isahl."zc_id_cate-employment" ALTER COLUMN id SET DEFAULT isahl
 
 
 
-ALTER TABLE ONLY isahl."zc_id_cate-employment" ALTER COLUMN created_by_id SET DEFAULT NULL;
+ALTER TABLE ONLY isahl."zc_id_cate-employment" ALTER COLUMN created_by_id SET DEFAULT '1'::bigint;
 
 
 
-ALTER TABLE ONLY isahl."zc_id_cate-employment" ALTER COLUMN updated_by_id SET DEFAULT NULL;
+ALTER TABLE ONLY isahl."zc_id_cate-employment" ALTER COLUMN updated_by_id SET DEFAULT '1'::bigint;
 
 
 
@@ -23429,6 +23513,10 @@ ALTER TABLE ONLY isahl."zc_id_lifecycle_r_rollback-status" ALTER COLUMN updated_
 
 
 
+ALTER TABLE ONLY isahl."zc_id_lifecycle_r_rollback-status" ALTER COLUMN status_date SET DEFAULT now();
+
+
+
 ALTER TABLE ONLY isahl."zc_id_message_rr_contact-info" ALTER COLUMN created_at SET DEFAULT now();
 
 
@@ -23481,6 +23569,38 @@ ALTER TABLE ONLY isahl."zc_id_mili-obejective" ALTER COLUMN updated_at SET DEFAU
 
 
 
+ALTER TABLE ONLY isahl."zc_id_mili-observation" ALTER COLUMN created_at SET DEFAULT now();
+
+
+
+ALTER TABLE ONLY isahl."zc_id_mili-observation" ALTER COLUMN updated_at SET DEFAULT now();
+
+
+
+ALTER TABLE ONLY isahl."zc_id_mili-observation_rr_command" ALTER COLUMN created_at SET DEFAULT now();
+
+
+
+ALTER TABLE ONLY isahl."zc_id_mili-observation_rr_command" ALTER COLUMN updated_at SET DEFAULT now();
+
+
+
+ALTER TABLE ONLY isahl."zc_id_mili-observation_rr_phenomena" ALTER COLUMN created_at SET DEFAULT now();
+
+
+
+ALTER TABLE ONLY isahl."zc_id_mili-observation_rr_phenomena" ALTER COLUMN updated_at SET DEFAULT now();
+
+
+
+ALTER TABLE ONLY isahl."zc_id_mili-observation_rr_repo-msg" ALTER COLUMN created_at SET DEFAULT now();
+
+
+
+ALTER TABLE ONLY isahl."zc_id_mili-observation_rr_repo-msg" ALTER COLUMN updated_at SET DEFAULT now();
+
+
+
 ALTER TABLE ONLY isahl."zc_id_mili-resource" ALTER COLUMN created_at SET DEFAULT now();
 
 
@@ -23510,6 +23630,14 @@ ALTER TABLE ONLY isahl."zc_id_msgs-action_command" ALTER COLUMN created_at SET D
 
 
 ALTER TABLE ONLY isahl."zc_id_msgs-action_command" ALTER COLUMN updated_at SET DEFAULT now();
+
+
+
+ALTER TABLE ONLY isahl."zc_id_msgs-bgc-report" ALTER COLUMN created_at SET DEFAULT now();
+
+
+
+ALTER TABLE ONLY isahl."zc_id_msgs-bgc-report" ALTER COLUMN updated_at SET DEFAULT now();
 
 
 
@@ -26365,6 +26493,146 @@ ALTER TABLE ONLY isahl."zc_id_stus-marital" ALTER COLUMN enable SET DEFAULT true
 
 
 
+ALTER TABLE ONLY isahl."zc_id_stus-mili-attack" ALTER COLUMN created_at SET DEFAULT now();
+
+
+
+ALTER TABLE ONLY isahl."zc_id_stus-mili-attack" ALTER COLUMN updated_at SET DEFAULT now();
+
+
+
+ALTER TABLE ONLY isahl."zc_id_stus-mili-attack" ALTER COLUMN created_by_id SET DEFAULT '1'::bigint;
+
+
+
+ALTER TABLE ONLY isahl."zc_id_stus-mili-attack" ALTER COLUMN updated_by_id SET DEFAULT '1'::bigint;
+
+
+
+ALTER TABLE ONLY isahl."zc_id_stus-mili-attack" ALTER COLUMN enable SET DEFAULT true;
+
+
+
+ALTER TABLE ONLY isahl."zc_id_stus-mili-command" ALTER COLUMN created_at SET DEFAULT now();
+
+
+
+ALTER TABLE ONLY isahl."zc_id_stus-mili-command" ALTER COLUMN updated_at SET DEFAULT now();
+
+
+
+ALTER TABLE ONLY isahl."zc_id_stus-mili-command" ALTER COLUMN created_by_id SET DEFAULT '1'::bigint;
+
+
+
+ALTER TABLE ONLY isahl."zc_id_stus-mili-command" ALTER COLUMN updated_by_id SET DEFAULT '1'::bigint;
+
+
+
+ALTER TABLE ONLY isahl."zc_id_stus-mili-command" ALTER COLUMN enable SET DEFAULT true;
+
+
+
+ALTER TABLE ONLY isahl."zc_id_stus-mili-objective" ALTER COLUMN created_at SET DEFAULT now();
+
+
+
+ALTER TABLE ONLY isahl."zc_id_stus-mili-objective" ALTER COLUMN updated_at SET DEFAULT now();
+
+
+
+ALTER TABLE ONLY isahl."zc_id_stus-mili-objective" ALTER COLUMN created_by_id SET DEFAULT '1'::bigint;
+
+
+
+ALTER TABLE ONLY isahl."zc_id_stus-mili-objective" ALTER COLUMN updated_by_id SET DEFAULT '1'::bigint;
+
+
+
+ALTER TABLE ONLY isahl."zc_id_stus-mili-objective" ALTER COLUMN enable SET DEFAULT true;
+
+
+
+ALTER TABLE ONLY isahl."zc_id_stus-mili-observation" ALTER COLUMN created_at SET DEFAULT now();
+
+
+
+ALTER TABLE ONLY isahl."zc_id_stus-mili-observation" ALTER COLUMN updated_at SET DEFAULT now();
+
+
+
+ALTER TABLE ONLY isahl."zc_id_stus-mili-observation" ALTER COLUMN created_by_id SET DEFAULT '1'::bigint;
+
+
+
+ALTER TABLE ONLY isahl."zc_id_stus-mili-observation" ALTER COLUMN updated_by_id SET DEFAULT '1'::bigint;
+
+
+
+ALTER TABLE ONLY isahl."zc_id_stus-mili-observation" ALTER COLUMN enable SET DEFAULT true;
+
+
+
+ALTER TABLE ONLY isahl."zc_id_stus-mili-plan" ALTER COLUMN created_at SET DEFAULT now();
+
+
+
+ALTER TABLE ONLY isahl."zc_id_stus-mili-plan" ALTER COLUMN updated_at SET DEFAULT now();
+
+
+
+ALTER TABLE ONLY isahl."zc_id_stus-mili-plan" ALTER COLUMN created_by_id SET DEFAULT '1'::bigint;
+
+
+
+ALTER TABLE ONLY isahl."zc_id_stus-mili-plan" ALTER COLUMN updated_by_id SET DEFAULT '1'::bigint;
+
+
+
+ALTER TABLE ONLY isahl."zc_id_stus-mili-plan" ALTER COLUMN enable SET DEFAULT true;
+
+
+
+ALTER TABLE ONLY isahl."zc_id_stus-mili-resource" ALTER COLUMN created_at SET DEFAULT now();
+
+
+
+ALTER TABLE ONLY isahl."zc_id_stus-mili-resource" ALTER COLUMN updated_at SET DEFAULT now();
+
+
+
+ALTER TABLE ONLY isahl."zc_id_stus-mili-resource" ALTER COLUMN created_by_id SET DEFAULT '1'::bigint;
+
+
+
+ALTER TABLE ONLY isahl."zc_id_stus-mili-resource" ALTER COLUMN updated_by_id SET DEFAULT '1'::bigint;
+
+
+
+ALTER TABLE ONLY isahl."zc_id_stus-mili-resource" ALTER COLUMN enable SET DEFAULT true;
+
+
+
+ALTER TABLE ONLY isahl."zc_id_stus-mili-target" ALTER COLUMN created_at SET DEFAULT now();
+
+
+
+ALTER TABLE ONLY isahl."zc_id_stus-mili-target" ALTER COLUMN updated_at SET DEFAULT now();
+
+
+
+ALTER TABLE ONLY isahl."zc_id_stus-mili-target" ALTER COLUMN created_by_id SET DEFAULT '1'::bigint;
+
+
+
+ALTER TABLE ONLY isahl."zc_id_stus-mili-target" ALTER COLUMN updated_by_id SET DEFAULT '1'::bigint;
+
+
+
+ALTER TABLE ONLY isahl."zc_id_stus-mili-target" ALTER COLUMN enable SET DEFAULT true;
+
+
+
 ALTER TABLE ONLY isahl."zc_id_stus-protocol" ALTER COLUMN created_at SET DEFAULT now();
 
 
@@ -28778,6 +29046,26 @@ ALTER TABLE ONLY isahl."zc_id_mili-obejective"
 
 
 
+ALTER TABLE ONLY isahl."zc_id_mili-observation"
+    ADD CONSTRAINT "zc_id_mili-observation_pkey" PRIMARY KEY (id);
+
+
+
+ALTER TABLE ONLY isahl."zc_id_mili-observation_rr_command"
+    ADD CONSTRAINT "zc_id_mili-observation_rr_command_pkey" PRIMARY KEY (id);
+
+
+
+ALTER TABLE ONLY isahl."zc_id_mili-observation_rr_phenomena"
+    ADD CONSTRAINT "zc_id_mili-observation_rr_phenomena_pkey" PRIMARY KEY (id);
+
+
+
+ALTER TABLE ONLY isahl."zc_id_mili-observation_rr_repo-msg"
+    ADD CONSTRAINT "zc_id_mili-observation_rr_repo-msg_pkey" PRIMARY KEY (id);
+
+
+
 ALTER TABLE ONLY isahl."zc_id_mili-resource"
     ADD CONSTRAINT "zc_id_mili-resource_pkey" PRIMARY KEY (id);
 
@@ -28800,6 +29088,11 @@ ALTER TABLE ONLY isahl.zc_id_military_rr_reason
 
 ALTER TABLE ONLY isahl."zc_id_msgs-action_command"
     ADD CONSTRAINT "zc_id_msgs-action_command_pkey" PRIMARY KEY (id);
+
+
+
+ALTER TABLE ONLY isahl."zc_id_msgs-bgc-report"
+    ADD CONSTRAINT "zc_id_msgs-bgc-report_pkey" PRIMARY KEY (id);
 
 
 
@@ -31870,6 +32163,41 @@ ALTER TABLE ONLY isahl."zc_id_stus-marital"
 
 ALTER TABLE ONLY isahl."zc_id_stus-message"
     ADD CONSTRAINT "zc_id_stus-message_pkey" PRIMARY KEY (id);
+
+
+
+ALTER TABLE ONLY isahl."zc_id_stus-mili-attack"
+    ADD CONSTRAINT "zc_id_stus-mili-attack_pkey" PRIMARY KEY (id);
+
+
+
+ALTER TABLE ONLY isahl."zc_id_stus-mili-command"
+    ADD CONSTRAINT "zc_id_stus-mili-command_pkey" PRIMARY KEY (id);
+
+
+
+ALTER TABLE ONLY isahl."zc_id_stus-mili-objective"
+    ADD CONSTRAINT "zc_id_stus-mili-objective_pkey" PRIMARY KEY (id);
+
+
+
+ALTER TABLE ONLY isahl."zc_id_stus-mili-observation"
+    ADD CONSTRAINT "zc_id_stus-mili-observation_pkey" PRIMARY KEY (id);
+
+
+
+ALTER TABLE ONLY isahl."zc_id_stus-mili-plan"
+    ADD CONSTRAINT "zc_id_stus-mili-plan_pkey" PRIMARY KEY (id);
+
+
+
+ALTER TABLE ONLY isahl."zc_id_stus-mili-resource"
+    ADD CONSTRAINT "zc_id_stus-mili-resource_pkey" PRIMARY KEY (id);
+
+
+
+ALTER TABLE ONLY isahl."zc_id_stus-mili-target"
+    ADD CONSTRAINT "zc_id_stus-mili-target_pkey" PRIMARY KEY (id);
 
 
 
@@ -38542,6 +38870,18 @@ CREATE UNIQUE INDEX uq_zc_id_message_rr_recipients_ref_left_ref_right_qk_period 
 
 
 
+CREATE UNIQUE INDEX "uq_zc_id_mili-observation_rr_command_ref_left_ref_right_qk_peri" ON isahl."zc_id_mili-observation_rr_command" USING btree (ref_left, ref_right, COALESCE(qk_period, ('-1'::integer)::bigint)) WHERE (deleted_at IS NULL);
+
+
+
+CREATE UNIQUE INDEX "uq_zc_id_mili-observation_rr_phenomena_ref_left_ref_right_qk_pe" ON isahl."zc_id_mili-observation_rr_phenomena" USING btree (ref_left, ref_right, COALESCE(qk_period, ('-1'::integer)::bigint)) WHERE (deleted_at IS NULL);
+
+
+
+CREATE UNIQUE INDEX "uq_zc_id_mili-observation_rr_repo-msg_ref_left_ref_right_qk_per" ON isahl."zc_id_mili-observation_rr_repo-msg" USING btree (ref_left, ref_right, COALESCE(qk_period, ('-1'::integer)::bigint)) WHERE (deleted_at IS NULL);
+
+
+
 CREATE UNIQUE INDEX uq_zc_id_military_rr_reason_ref_left_ref_right_qk_period ON isahl.zc_id_military_rr_reason USING btree (ref_left, ref_right, COALESCE(qk_period, ('-1'::integer)::bigint)) WHERE (deleted_at IS NULL);
 
 
@@ -39202,6 +39542,13 @@ ALTER TABLE ONLY isahl."zc_id_stus-license" ALTER COLUMN id SET DEFAULT isahl.ge
 ALTER TABLE ONLY isahl."zc_id_stus-lock" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((119)::bigint);
 ALTER TABLE ONLY isahl."zc_id_stus-marital" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((120)::bigint);
 ALTER TABLE ONLY isahl."zc_id_stus-message" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((121)::bigint);
+ALTER TABLE ONLY isahl."zc_id_stus-mili-attack" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((608)::bigint);
+ALTER TABLE ONLY isahl."zc_id_stus-mili-command" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((604)::bigint);
+ALTER TABLE ONLY isahl."zc_id_stus-mili-objective" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((610)::bigint);
+ALTER TABLE ONLY isahl."zc_id_stus-mili-observation" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((623)::bigint);
+ALTER TABLE ONLY isahl."zc_id_stus-mili-plan" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((606)::bigint);
+ALTER TABLE ONLY isahl."zc_id_stus-mili-resource" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((612)::bigint);
+ALTER TABLE ONLY isahl."zc_id_stus-mili-target" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((602)::bigint);
 ALTER TABLE ONLY isahl."zc_id_stus-operation" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((122)::bigint);
 ALTER TABLE ONLY isahl."zc_id_stus-payment" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((123)::bigint);
 ALTER TABLE ONLY isahl."zc_id_stus-plan" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((124)::bigint);
@@ -39351,6 +39698,7 @@ ALTER TABLE ONLY isahl."zc_id_info-telephone" ALTER COLUMN id SET DEFAULT isahl.
 ALTER TABLE ONLY isahl."zc_id_info-url" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_info-zipcode" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_msgs-action_command" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
+ALTER TABLE ONLY isahl."zc_id_msgs-bgc-report" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_msgs-chat_ai" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_msgs-comments" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_msgs-email" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
@@ -39501,6 +39849,10 @@ ALTER TABLE ONLY isahl."zc_id_lifecycle_r_primary-status" ALTER COLUMN id SET DE
 ALTER TABLE ONLY isahl."zc_id_lifecycle_r_rollback-status" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((296)::bigint);
 ALTER TABLE ONLY isahl."zc_id_mili-command" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_mili-obejective" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
+ALTER TABLE ONLY isahl."zc_id_mili-observation" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
+ALTER TABLE ONLY isahl."zc_id_mili-observation_rr_command" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((625)::bigint);
+ALTER TABLE ONLY isahl."zc_id_mili-observation_rr_phenomena" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((619)::bigint);
+ALTER TABLE ONLY isahl."zc_id_mili-observation_rr_repo-msg" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((621)::bigint);
 ALTER TABLE ONLY isahl."zc_id_mili-resource" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_mili-target" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_oper-action_prj" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();

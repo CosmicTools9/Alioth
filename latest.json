@@ -7,19 +7,19 @@
     },
     {
       "name": "002_isahl_tables.sql",
-      "size_bytes": 1093848
+      "size_bytes": 1103621
     },
     {
       "name": "model-contract.json",
-      "size_bytes": 17282
+      "size_bytes": 17741
     },
     {
       "name": "seed-dimensions.meta.json",
-      "size_bytes": 8120
+      "size_bytes": 8346
     },
     {
       "name": "seed-dimensions.sql",
-      "size_bytes": 1394902
+      "size_bytes": 1394923
     },
     {
       "name": "seed-model-contract.sql",
@@ -27,7 +27,7 @@
     }
   ],
   "pg_dump_version": "pg_dump (PostgreSQL) 18.7 (Homebrew)",
-  "published_at": "2026-12-01T04:55:04.668385+00:00",
+  "published_at": "2026-12-01T10:12:08.790165+00:00",
   "tables": {
     "zc_id_cate-acc-title": 13,
     "zc_id_cate-agent": 0,
@@ -218,6 +218,13 @@
     "zc_id_stus-lock": 2,
     "zc_id_stus-marital": 4,
     "zc_id_stus-message": 4,
+    "zc_id_stus-mili-attack": 0,
+    "zc_id_stus-mili-command": 0,
+    "zc_id_stus-mili-objective": 0,
+    "zc_id_stus-mili-observation": 0,
+    "zc_id_stus-mili-plan": 0,
+    "zc_id_stus-mili-resource": 0,
+    "zc_id_stus-mili-target": 0,
     "zc_id_stus-ministry": 0,
     "zc_id_stus-natural": 4,
     "zc_id_stus-operation": 3,
@@ -318,5 +325,5 @@
     "zc_id_unit-weight": 7,
     "zc_id_unit-working": 3
   },
-  "version": "v10.1.4"
+  "version": "v10.1.5"
 }

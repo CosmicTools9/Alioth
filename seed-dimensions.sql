@@ -1,5 +1,5 @@
 
-\restrict Lgj6EsqDtGORZrxCcwbzNCQcGsIeeyu0LF7lbf51pRGOly4TPP8ZChAmXjQjp7v
+\restrict vs17PcqC0PRNttXByZZaCFrZQ36Y6zNxksg1baLhAGHzfPNSeaPoFfCjNJwAzbH
 
 
 SET statement_timeout = 0;
@@ -2476,6 +2476,27 @@ INSERT INTO isahl."zc_id_stus-message" (created_at, updated_at, id, created_by_i
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 INSERT INTO isahl."zc_id_stus-natural" (created_at, updated_at, id, created_by_id, updated_by_id, notice, t_color_, deleted_at, deleted_by_id, operated_by_id, code, o_number, comments, ak_benefit_user, ak_permit_user, ak_access_user, enable, flag) VALUES ('2026-08-30 02:36:16.004413+08', '2026-08-30 02:36:16.004413+08', 63894819713320264, 343596428788625, 1, '离职', NULL, NULL, NULL, NULL, 'NAT-RESIGNED', '20260829_183616004_7e13f1f0', NULL, NULL, NULL, NULL, true, 'end') ON CONFLICT DO NOTHING;
 INSERT INTO isahl."zc_id_stus-natural" (created_at, updated_at, id, created_by_id, updated_by_id, notice, t_color_, deleted_at, deleted_by_id, operated_by_id, code, o_number, comments, ak_benefit_user, ak_permit_user, ak_access_user, enable, flag) VALUES ('2026-08-30 02:36:16.004413+08', '2026-08-30 02:36:16.004413+08', 63894819713320265, 343596428788625, 1, '在职', NULL, NULL, NULL, NULL, 'NAT-EMPLOYED', '20260829_183616004_7de5026b', NULL, NULL, NULL, NULL, true, 'doing') ON CONFLICT DO NOTHING;
 INSERT INTO isahl."zc_id_stus-natural" (created_at, updated_at, id, created_by_id, updated_by_id, notice, t_color_, deleted_at, deleted_by_id, operated_by_id, code, o_number, comments, ak_benefit_user, ak_permit_user, ak_access_user, enable, flag) VALUES ('2026-08-30 02:36:16.004413+08', '2026-08-30 02:36:16.004413+08', 63894819713320266, 343596428788625, 1, '休假', NULL, NULL, NULL, NULL, 'NAT-LEAVE', '20260829_183616004_d3e63557', NULL, NULL, NULL, NULL, true, 'doing') ON CONFLICT DO NOTHING;
@@ -3446,5 +3467,5 @@ INSERT INTO isahl."zc_id_unit-working" (created_at, updated_at, id, created_by_i
 
 
 
-\unrestrict Lgj6EsqDtGORZrxCcwbzNCQcGsIeeyu0LF7lbf51pRGOly4TPP8ZChAmXjQjp7v
+\unrestrict vs17PcqC0PRNttXByZZaCFrZQ36Y6zNxksg1baLhAGHzfPNSeaPoFfCjNJwAzbH
 
