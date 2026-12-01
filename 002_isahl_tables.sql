@@ -4286,6 +4286,38 @@ INHERITS (isahl.zc_id_contract);
 
 
 
+CREATE TABLE isahl."zc_id_cont-purchase" (
+    created_at timestamp with time zone DEFAULT now() NOT NULL,
+    updated_at timestamp with time zone DEFAULT now() NOT NULL,
+    id bigint NOT NULL,
+    created_by_id bigint,
+    updated_by_id bigint,
+    notice text,
+    t_color_ text,
+    code text,
+    o_number text,
+    comments text,
+    projection text,
+    _f_ text,
+    _t_ text,
+    dk_scene bigint,
+    dk_factor bigint,
+    dk_function bigint,
+    tpl_id bigint,
+    qk_date bigint,
+    "qk_valid-segm" bigint
+)
+INHERITS (isahl.zc_id_contract);
+
+
+
+CREATE TABLE isahl."zc_id_cont-employment-purchase" (
+    id bigint NOT NULL
+)
+INHERITS (isahl."zc_id_cont-purchase");
+
+
+
 CREATE TABLE isahl."zc_id_cont-guarantee" (
     created_at timestamp with time zone DEFAULT now() NOT NULL,
     updated_at timestamp with time zone DEFAULT now() NOT NULL,
@@ -4358,31 +4390,6 @@ INHERITS (isahl."zc_id_cont-partnership");
 
 
 CREATE TABLE isahl."zc_id_cont-proxy" (
-    created_at timestamp with time zone DEFAULT now() NOT NULL,
-    updated_at timestamp with time zone DEFAULT now() NOT NULL,
-    id bigint NOT NULL,
-    created_by_id bigint,
-    updated_by_id bigint,
-    notice text,
-    t_color_ text,
-    code text,
-    o_number text,
-    comments text,
-    projection text,
-    _f_ text,
-    _t_ text,
-    dk_scene bigint,
-    dk_factor bigint,
-    dk_function bigint,
-    tpl_id bigint,
-    qk_date bigint,
-    "qk_valid-segm" bigint
-)
-INHERITS (isahl.zc_id_contract);
-
-
-
-CREATE TABLE isahl."zc_id_cont-purchase" (
     created_at timestamp with time zone DEFAULT now() NOT NULL,
     updated_at timestamp with time zone DEFAULT now() NOT NULL,
     id bigint NOT NULL,
@@ -9561,6 +9568,13 @@ INHERITS (isahl.zc_id_version);
 
 
 
+CREATE TABLE isahl."zc_id_plan-business" (
+    id bigint NOT NULL
+)
+INHERITS (isahl.zc_id_plan);
+
+
+
 CREATE TABLE isahl."zc_id_plan-certification" (
     id bigint NOT NULL
 )
@@ -9718,6 +9732,13 @@ CREATE TABLE isahl."zc_id_plan-material_rr_material" (
     qk_qty bigint
 )
 INHERITS (isahl.zc_id_lifecycle_rr_non_self);
+
+
+
+CREATE TABLE isahl."zc_id_plan-mili-attack" (
+    id bigint NOT NULL
+)
+INHERITS (isahl.zc_id_plan);
 
 
 
@@ -16575,6 +16596,13 @@ INHERITS (isahl.zc_id_statement);
 
 
 
+CREATE TABLE isahl."zc_id_stat-ren-voucher" (
+    id bigint NOT NULL
+)
+INHERITS (isahl."zc_id_stat-sto-voucher");
+
+
+
 CREATE TABLE isahl."zc_id_stat-slf-voucher" (
     id bigint NOT NULL,
     qk_forcast_period bigint
@@ -22397,6 +22425,14 @@ ALTER TABLE ONLY isahl."zc_id_cont-cooperative" ALTER COLUMN updated_at SET DEFA
 
 
 
+ALTER TABLE ONLY isahl."zc_id_cont-employment-purchase" ALTER COLUMN created_at SET DEFAULT now();
+
+
+
+ALTER TABLE ONLY isahl."zc_id_cont-employment-purchase" ALTER COLUMN updated_at SET DEFAULT now();
+
+
+
 ALTER TABLE ONLY isahl."zc_id_cont-joint_venture" ALTER COLUMN created_at SET DEFAULT now();
 
 
@@ -23937,6 +23973,14 @@ ALTER TABLE ONLY isahl.zc_id_place_rr_address ALTER COLUMN updated_at SET DEFAUL
 
 
 
+ALTER TABLE ONLY isahl."zc_id_plan-business" ALTER COLUMN created_at SET DEFAULT now();
+
+
+
+ALTER TABLE ONLY isahl."zc_id_plan-business" ALTER COLUMN updated_at SET DEFAULT now();
+
+
+
 ALTER TABLE ONLY isahl."zc_id_plan-certification" ALTER COLUMN created_at SET DEFAULT now();
 
 
@@ -23958,6 +24002,14 @@ ALTER TABLE ONLY isahl."zc_id_plan-material_rr_material" ALTER COLUMN created_at
 
 
 ALTER TABLE ONLY isahl."zc_id_plan-material_rr_material" ALTER COLUMN updated_at SET DEFAULT now();
+
+
+
+ALTER TABLE ONLY isahl."zc_id_plan-mili-attack" ALTER COLUMN created_at SET DEFAULT now();
+
+
+
+ALTER TABLE ONLY isahl."zc_id_plan-mili-attack" ALTER COLUMN updated_at SET DEFAULT now();
 
 
 
@@ -25802,6 +25854,14 @@ ALTER TABLE ONLY isahl."zc_id_stat-operational_order" ALTER COLUMN created_at SE
 
 
 ALTER TABLE ONLY isahl."zc_id_stat-operational_order" ALTER COLUMN updated_at SET DEFAULT now();
+
+
+
+ALTER TABLE ONLY isahl."zc_id_stat-ren-voucher" ALTER COLUMN created_at SET DEFAULT now();
+
+
+
+ALTER TABLE ONLY isahl."zc_id_stat-ren-voucher" ALTER COLUMN updated_at SET DEFAULT now();
 
 
 
@@ -27703,6 +27763,11 @@ ALTER TABLE ONLY isahl."zc_id_cont-cooperative"
 
 
 
+ALTER TABLE ONLY isahl."zc_id_cont-employment-purchase"
+    ADD CONSTRAINT "zc_id_cont-employment-purchase_pkey" PRIMARY KEY (id);
+
+
+
 ALTER TABLE ONLY isahl."zc_id_cont-guarantee"
     ADD CONSTRAINT "zc_id_cont-guarantee_pkey" PRIMARY KEY (id);
 
@@ -29308,6 +29373,11 @@ ALTER TABLE ONLY isahl.zc_id_place_rr_contacts
 
 
 
+ALTER TABLE ONLY isahl."zc_id_plan-business"
+    ADD CONSTRAINT "zc_id_plan-business_pkey" PRIMARY KEY (id);
+
+
+
 ALTER TABLE ONLY isahl."zc_id_plan-certification"
     ADD CONSTRAINT "zc_id_plan-certification_pkey" PRIMARY KEY (id);
 
@@ -29345,6 +29415,11 @@ ALTER TABLE ONLY isahl."zc_id_plan-material"
 
 ALTER TABLE ONLY isahl."zc_id_plan-material_rr_material"
     ADD CONSTRAINT "zc_id_plan-material_rr_material_pkey" PRIMARY KEY (id);
+
+
+
+ALTER TABLE ONLY isahl."zc_id_plan-mili-attack"
+    ADD CONSTRAINT "zc_id_plan-mili-attack_pkey" PRIMARY KEY (id);
 
 
 
@@ -31230,6 +31305,11 @@ ALTER TABLE ONLY isahl."zc_id_stat-mal-voucher"
 
 ALTER TABLE ONLY isahl."zc_id_stat-operational_order"
     ADD CONSTRAINT "zc_id_stat-operational_order_pkey" PRIMARY KEY (id);
+
+
+
+ALTER TABLE ONLY isahl."zc_id_stat-ren-voucher"
+    ADD CONSTRAINT "zc_id_stat-ren-voucher_pkey" PRIMARY KEY (id);
 
 
 
@@ -39382,6 +39462,7 @@ ALTER TABLE ONLY isahl."zc_id_cate-ope-title-cm" ALTER COLUMN id SET DEFAULT isa
 ALTER TABLE ONLY isahl."zc_id_cate-ope-title-ns" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((266)::bigint);
 ALTER TABLE ONLY isahl."zc_id_cate-tsp-title-cm" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((267)::bigint);
 ALTER TABLE ONLY isahl."zc_id_cate-tsp-title-ns" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((268)::bigint);
+ALTER TABLE ONLY isahl."zc_id_cont-employment-purchase" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_cont-marriage" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_cont-transport-purchase" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_cont-transport-sales" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
@@ -39486,6 +39567,7 @@ ALTER TABLE ONLY isahl."zc_id_order_rr_subj-rep" ALTER COLUMN id SET DEFAULT isa
 ALTER TABLE ONLY isahl."zc_id_orga-department_rr_project" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((313)::bigint);
 ALTER TABLE ONLY isahl."zc_id_phen-geohazard" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_phen-weather" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
+ALTER TABLE ONLY isahl."zc_id_plan-business" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_plan-certification" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_plan-delivery_prj" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_plan-inbound" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
@@ -39494,6 +39576,7 @@ ALTER TABLE ONLY isahl."zc_id_plan-making" ALTER COLUMN id SET DEFAULT isahl.gen
 ALTER TABLE ONLY isahl."zc_id_plan-making_rr_prod" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((316)::bigint);
 ALTER TABLE ONLY isahl."zc_id_plan-material" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_plan-material_rr_material" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((317)::bigint);
+ALTER TABLE ONLY isahl."zc_id_plan-mili-attack" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_plan-outbound" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_plan-payment" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_plan-perform" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
@@ -39553,6 +39636,7 @@ ALTER TABLE ONLY isahl."zc_id_stat-bok-voucher" ALTER COLUMN id SET DEFAULT isah
 ALTER TABLE ONLY isahl."zc_id_stat-cnt-voucher" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_stat-com-voucher" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_stat-mal-voucher" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
+ALTER TABLE ONLY isahl."zc_id_stat-ren-voucher" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_stat-slf-voucher" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_stat-smt-voucher" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_stat-sto-voucher_rr_tsk-meter" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((352)::bigint);
