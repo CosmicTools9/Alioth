@@ -16511,7 +16511,6 @@ CREATE TABLE isahl."zc_id_stat-bok-voucher" (
     "qk_write-off" bigint,
     qk_income bigint,
     qk_outgo bigint,
-    fk_production bigint,
     qk_forcast_period bigint,
     "counting-type" text,
     "fk_bok-title" bigint
@@ -16529,8 +16528,7 @@ INHERITS (isahl."zc_id_stat-sto-voucher");
 
 CREATE TABLE isahl."zc_id_stat-com-voucher" (
     id bigint NOT NULL,
-    qk_forcast_period bigint,
-    fk_production bigint
+    qk_forcast_period bigint
 )
 INHERITS (isahl."zc_id_stat-sto-voucher");
 
@@ -16579,8 +16577,7 @@ INHERITS (isahl.zc_id_statement);
 
 CREATE TABLE isahl."zc_id_stat-slf-voucher" (
     id bigint NOT NULL,
-    qk_forcast_period bigint,
-    fk_production bigint
+    qk_forcast_period bigint
 )
 INHERITS (isahl."zc_id_stat-sto-voucher");
 
@@ -16616,7 +16613,6 @@ CREATE TABLE isahl."zc_id_stat-smt-voucher" (
     "qk_write-off" bigint,
     qk_income bigint,
     qk_outgo bigint,
-    fk_production bigint,
     "counting-type" text,
     "qk_exchange-rate" bigint
 )
@@ -16654,7 +16650,6 @@ CREATE TABLE isahl."zc_id_stat-smt-bank" (
     "qk_write-off" bigint,
     qk_income bigint,
     qk_outgo bigint,
-    fk_production bigint,
     "counting-type" text,
     "qk_exchange-rate" bigint
 )
@@ -16692,7 +16687,6 @@ CREATE TABLE isahl."zc_id_stat-smt-cash" (
     "qk_write-off" bigint,
     qk_income bigint,
     qk_outgo bigint,
-    fk_production bigint,
     "counting-type" text,
     "qk_exchange-rate" bigint,
     qk_forcast_period bigint,
@@ -16732,7 +16726,6 @@ CREATE TABLE isahl."zc_id_stat-smt-channel" (
     "qk_write-off" bigint,
     qk_income bigint,
     qk_outgo bigint,
-    fk_production bigint,
     "counting-type" text,
     "qk_exchange-rate" bigint,
     qk_forcast_period bigint,
@@ -35961,10 +35954,6 @@ CREATE INDEX "idx_zc_id_stat-smt-bank_fk_object" ON isahl."zc_id_stat-smt-bank" 
 
 
 
-CREATE INDEX "idx_zc_id_stat-smt-bank_fk_production" ON isahl."zc_id_stat-smt-bank" USING btree (fk_production);
-
-
-
 CREATE INDEX "idx_zc_id_stat-smt-bank_fk_subj-storage" ON isahl."zc_id_stat-smt-bank" USING btree ("fk_subj-storage");
 
 
@@ -35978,10 +35967,6 @@ CREATE INDEX "idx_zc_id_stat-smt-cash_fk_obj-storage" ON isahl."zc_id_stat-smt-c
 
 
 CREATE INDEX "idx_zc_id_stat-smt-cash_fk_object" ON isahl."zc_id_stat-smt-cash" USING btree (fk_object);
-
-
-
-CREATE INDEX "idx_zc_id_stat-smt-cash_fk_production" ON isahl."zc_id_stat-smt-cash" USING btree (fk_production);
 
 
 
@@ -36001,10 +35986,6 @@ CREATE INDEX "idx_zc_id_stat-smt-channel_fk_object" ON isahl."zc_id_stat-smt-cha
 
 
 
-CREATE INDEX "idx_zc_id_stat-smt-channel_fk_production" ON isahl."zc_id_stat-smt-channel" USING btree (fk_production);
-
-
-
 CREATE INDEX "idx_zc_id_stat-smt-channel_fk_subj-storage" ON isahl."zc_id_stat-smt-channel" USING btree ("fk_subj-storage");
 
 
@@ -36018,10 +35999,6 @@ CREATE INDEX "idx_zc_id_stat-smt-voucher_fk_obj-storage" ON isahl."zc_id_stat-sm
 
 
 CREATE INDEX "idx_zc_id_stat-smt-voucher_fk_object" ON isahl."zc_id_stat-smt-voucher" USING btree (fk_object);
-
-
-
-CREATE INDEX "idx_zc_id_stat-smt-voucher_fk_production" ON isahl."zc_id_stat-smt-voucher" USING btree (fk_production);
 
 
 
