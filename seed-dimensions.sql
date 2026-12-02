@@ -1,5 +1,5 @@
 
-\restrict vs17PcqC0PRNttXByZZaCFrZQ36Y6zNxksg1baLhAGHzfPNSeaPoFfCjNJwAzbH
+\restrict 6wwaP7QOOfcSlpYFCHfP9ZZfx2kqVJaQSGoKFZlyfFSqx0qLFubpOZbZp6CtYSl
 
 
 SET statement_timeout = 0;
@@ -306,6 +306,8 @@ INSERT INTO isahl."zc_id_cate-modify" (created_at, updated_at, id, created_by_id
 
 
 
+INSERT INTO isahl."zc_id_cate-ope-title" (created_at, updated_at, id, created_by_id, updated_by_id, notice, t_color_, deleted_at, deleted_by_id, operated_by_id, code, o_number, comments, ak_benefit_user, ak_permit_user, ak_access_user, enable, c_sort_, sk_currency, sk_unit, direction, fk_parent, attention, v_filter) VALUES ('2026-12-02 11:39:04.954807+08', '2026-12-02 11:39:04.954807+08', 59672628183478457, 1, 1, '测试直接投入科目', NULL, NULL, NULL, NULL, '414952', NULL, NULL, NULL, NULL, NULL, true, NULL, NULL, NULL, NULL, NULL, NULL, NULL) ON CONFLICT DO NOTHING;
+INSERT INTO isahl."zc_id_cate-ope-title" (created_at, updated_at, id, created_by_id, updated_by_id, notice, t_color_, deleted_at, deleted_by_id, operated_by_id, code, o_number, comments, ak_benefit_user, ak_permit_user, ak_access_user, enable, c_sort_, sk_currency, sk_unit, direction, fk_parent, attention, v_filter) VALUES ('2026-12-02 11:39:04.956739+08', '2026-12-02 11:39:04.956739+08', 59672628183478458, 1, 1, '测试其他管理科目', NULL, NULL, NULL, NULL, '434955', NULL, NULL, NULL, NULL, NULL, true, NULL, NULL, NULL, NULL, NULL, NULL, NULL) ON CONFLICT DO NOTHING;
 
 
 
@@ -675,6 +677,9 @@ INSERT INTO isahl."zc_id_cons-factor-cate" (created_at, updated_at, id, created_
 
 
 
+
+
+
 INSERT INTO isahl."zc_id_cons-function-cate" (created_at, updated_at, id, created_by_id, updated_by_id, notice, t_color_, deleted_at, deleted_by_id, operated_by_id, code, o_number, comments, ak_benefit_user, ak_permit_user, ak_access_user, enable, a_domain_) VALUES ('2026-06-25 16:27:50.907747+08', '2026-06-25 16:27:50.907747+08', 20073137649973414, 343596428788625, 1, '期待', NULL, NULL, NULL, NULL, '!.J', '20260625_082750907_e158073d', NULL, NULL, NULL, NULL, true, '!.') ON CONFLICT DO NOTHING;
 INSERT INTO isahl."zc_id_cons-function-cate" (created_at, updated_at, id, created_by_id, updated_by_id, notice, t_color_, deleted_at, deleted_by_id, operated_by_id, code, o_number, comments, ak_benefit_user, ak_permit_user, ak_access_user, enable, a_domain_) VALUES ('2026-06-25 16:27:50.907747+08', '2026-06-25 16:27:50.907747+08', 20168011655582348, 343596428788625, 1, '估报', NULL, NULL, NULL, NULL, '!.N', '20260625_082750907_060b56c2', NULL, NULL, NULL, NULL, true, '!.') ON CONFLICT DO NOTHING;
 INSERT INTO isahl."zc_id_cons-function-cate" (created_at, updated_at, id, created_by_id, updated_by_id, notice, t_color_, deleted_at, deleted_by_id, operated_by_id, code, o_number, comments, ak_benefit_user, ak_permit_user, ak_access_user, enable, a_domain_) VALUES ('2026-06-25 16:27:50.907747+08', '2026-06-25 16:27:50.907747+08', 19995122714869912, 343596428788625, 1, '估账', NULL, NULL, NULL, NULL, '!.P', '20260625_082750907_037f474d', NULL, NULL, NULL, NULL, true, '!.') ON CONFLICT DO NOTHING;
@@ -805,6 +810,12 @@ INSERT INTO isahl."zc_id_cons-license-cate" (created_at, updated_at, id, created
 INSERT INTO isahl."zc_id_cons-license-cate" (created_at, updated_at, id, created_by_id, updated_by_id, notice, t_color_, deleted_at, deleted_by_id, operated_by_id, code, o_number, comments, ak_benefit_user, ak_permit_user, ak_access_user, enable, c_sort_) VALUES ('2026-09-07 13:33:59.51688+08', '2026-09-07 13:33:59.51688+08', 21110623253299245, 343596428788625, 1, '营业执照', NULL, NULL, NULL, NULL, 'BUSINESS-LICENSE', '20260907_053359516_caa53c68', NULL, NULL, NULL, NULL, true, NULL) ON CONFLICT DO NOTHING;
 INSERT INTO isahl."zc_id_cons-license-cate" (created_at, updated_at, id, created_by_id, updated_by_id, notice, t_color_, deleted_at, deleted_by_id, operated_by_id, code, o_number, comments, ak_benefit_user, ak_permit_user, ak_access_user, enable, c_sort_) VALUES ('2026-09-07 13:33:59.51688+08', '2026-09-07 13:33:59.51688+08', 21110623253299246, 343596428788625, 1, '检验合格证', NULL, NULL, NULL, NULL, 'INSPECTION-CERT', '20260907_053359516_bb3d05b3', NULL, NULL, NULL, NULL, true, NULL) ON CONFLICT DO NOTHING;
 INSERT INTO isahl."zc_id_cons-license-cate" (created_at, updated_at, id, created_by_id, updated_by_id, notice, t_color_, deleted_at, deleted_by_id, operated_by_id, code, o_number, comments, ak_benefit_user, ak_permit_user, ak_access_user, enable, c_sort_) VALUES ('2026-09-07 13:33:59.51688+08', '2026-09-07 13:33:59.51688+08', 21110623253299247, 343596428788625, 1, '资质证书', NULL, NULL, NULL, NULL, 'QUALIFICATION-CERT', '20260907_053359516_f62ad752', NULL, NULL, NULL, NULL, true, NULL) ON CONFLICT DO NOTHING;
+
+
+
+
+
+
 
 
 
@@ -2942,6 +2953,9 @@ INSERT INTO isahl."zc_id_tags-milestone" (created_at, updated_at, id, created_by
 
 
 
+
+
+
 INSERT INTO isahl."zc_id_tags-post_view" (created_at, updated_at, id, created_by_id, updated_by_id, notice, t_color_, deleted_at, deleted_by_id, operated_by_id, code, o_number, comments, ak_benefit_user, ak_permit_user, ak_access_user, v_group, t_sort_, v_filter, priority_) VALUES ('2026-08-22 15:22:31.648776+08', '2026-08-22 15:22:31.648776+08', 45598946227127907, 343596428788625, NULL, '客户', NULL, NULL, NULL, NULL, 'VIEW-CUST', '20260822_072231648_826fdc8b', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL) ON CONFLICT DO NOTHING;
 INSERT INTO isahl."zc_id_tags-post_view" (created_at, updated_at, id, created_by_id, updated_by_id, notice, t_color_, deleted_at, deleted_by_id, operated_by_id, code, o_number, comments, ak_benefit_user, ak_permit_user, ak_access_user, v_group, t_sort_, v_filter, priority_) VALUES ('2026-09-04 13:04:02.754181+08', '2026-09-04 13:04:02.754181+08', 45598946227127908, 343596428788625, 1, '业务主体', NULL, NULL, NULL, NULL, 'VIEW-BIZ', '20260904_050402754_4b0e4d3e', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL) ON CONFLICT DO NOTHING;
 INSERT INTO isahl."zc_id_tags-post_view" (created_at, updated_at, id, created_by_id, updated_by_id, notice, t_color_, deleted_at, deleted_by_id, operated_by_id, code, o_number, comments, ak_benefit_user, ak_permit_user, ak_access_user, v_group, t_sort_, v_filter, priority_) VALUES ('2026-09-14 18:29:38.486135+08', '2026-09-14 18:29:38.486135+08', 45598946227127909, 343596428788625, NULL, '监管方', NULL, NULL, NULL, NULL, 'VIEW-REGULATOR', '20260914_102938486_0cdf7cd7', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL) ON CONFLICT DO NOTHING;
@@ -3467,5 +3481,5 @@ INSERT INTO isahl."zc_id_unit-working" (created_at, updated_at, id, created_by_i
 
 
 
-\unrestrict vs17PcqC0PRNttXByZZaCFrZQ36Y6zNxksg1baLhAGHzfPNSeaPoFfCjNJwAzbH
+\unrestrict 6wwaP7QOOfcSlpYFCHfP9ZZfx2kqVJaQSGoKFZlyfFSqx0qLFubpOZbZp6CtYSl
 

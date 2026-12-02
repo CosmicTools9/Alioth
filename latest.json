@@ -7,19 +7,19 @@
     },
     {
       "name": "002_isahl_tables.sql",
-      "size_bytes": 1103621
+      "size_bytes": 1122252
     },
     {
       "name": "model-contract.json",
-      "size_bytes": 17741
+      "size_bytes": 18003
     },
     {
       "name": "seed-dimensions.meta.json",
-      "size_bytes": 8346
+      "size_bytes": 8475
     },
     {
       "name": "seed-dimensions.sql",
-      "size_bytes": 1394923
+      "size_bytes": 1396097
     },
     {
       "name": "seed-model-contract.sql",
@@ -27,7 +27,7 @@
     }
   ],
   "pg_dump_version": "pg_dump (PostgreSQL) 18.7 (Homebrew)",
-  "published_at": "2026-12-01T10:12:08.790165+00:00",
+  "published_at": "2026-12-02T04:00:02.040501+00:00",
   "tables": {
     "zc_id_cate-acc-title": 13,
     "zc_id_cate-agent": 0,
@@ -60,7 +60,7 @@
     "zc_id_cate-modify": 12,
     "zc_id_cate-natural": 0,
     "zc_id_cate-op_standard": 0,
-    "zc_id_cate-ope-title": 0,
+    "zc_id_cate-ope-title": 2,
     "zc_id_cate-ope-title-cm": 8,
     "zc_id_cate-org_system": 8,
     "zc_id_cate-organization": 6,
@@ -93,11 +93,14 @@
     "zc_id_cons-date-tags": 6,
     "zc_id_cons-ethnic_group-cate": 56,
     "zc_id_cons-factor-cate": 62,
+    "zc_id_cons-fuel-cate": 0,
     "zc_id_cons-function-cate": 88,
     "zc_id_cons-gender-cate": 0,
     "zc_id_cons-geohazard-cate": 0,
     "zc_id_cons-industry-cate": 21,
     "zc_id_cons-license-cate": 9,
+    "zc_id_cons-medicine-cate": 0,
+    "zc_id_cons-ntl-resource-cate": 0,
     "zc_id_cons-packing-cate": 11,
     "zc_id_cons-polity-cate": 10,
     "zc_id_cons-r-type-cate": 32,
@@ -279,6 +282,7 @@
     "zc_id_tags-info_title": 0,
     "zc_id_tags-milestone": 14,
     "zc_id_tags-parties": 0,
+    "zc_id_tags-pay-method": 0,
     "zc_id_tags-plan_action": 0,
     "zc_id_tags-post_view": 18,
     "zc_id_tags-project": 25,
@@ -325,5 +329,5 @@
     "zc_id_unit-weight": 7,
     "zc_id_unit-working": 3
   },
-  "version": "v10.1.5"
+  "version": "v10.1.6"
 }
