@@ -1,5 +1,5 @@
 
-\restrict 6wwaP7QOOfcSlpYFCHfP9ZZfx2kqVJaQSGoKFZlyfFSqx0qLFubpOZbZp6CtYSl
+\restrict RkPjgqFpAB2O26CiiJJaOlfbvVwGVfF5dlhOyK2NW5dPuQXjpE9029di5IOacsf
 
 
 SET statement_timeout = 0;
@@ -42,6 +42,9 @@ INSERT INTO isahl."zc_id_cate-alert" (created_at, updated_at, id, created_by_id,
 INSERT INTO isahl."zc_id_cate-alert" (created_at, updated_at, id, created_by_id, updated_by_id, notice, t_color_, deleted_at, deleted_by_id, operated_by_id, code, o_number, comments, ak_benefit_user, ak_permit_user, ak_access_user, enable) VALUES ('2026-09-07 22:02:07.55232+08', '2026-09-07 22:02:07.55232+08', 5910974510925663, 343596428788625, 1, '限制', NULL, NULL, NULL, NULL, 'alert-restrict', '20260907_140207552_503ba1e9', 'AVIC-CAASEC AD/SB 内容清单类别', NULL, NULL, NULL, true) ON CONFLICT DO NOTHING;
 INSERT INTO isahl."zc_id_cate-alert" (created_at, updated_at, id, created_by_id, updated_by_id, notice, t_color_, deleted_at, deleted_by_id, operated_by_id, code, o_number, comments, ak_benefit_user, ak_permit_user, ak_access_user, enable) VALUES ('2026-09-07 22:02:07.55232+08', '2026-09-07 22:02:07.55232+08', 5910974510925664, 343596428788625, 1, '检查', NULL, NULL, NULL, NULL, 'alert-inspect', '20260907_140207552_bf58a0d1', 'AVIC-CAASEC AD/SB 内容清单类别', NULL, NULL, NULL, true) ON CONFLICT DO NOTHING;
 INSERT INTO isahl."zc_id_cate-alert" (created_at, updated_at, id, created_by_id, updated_by_id, notice, t_color_, deleted_at, deleted_by_id, operated_by_id, code, o_number, comments, ak_benefit_user, ak_permit_user, ak_access_user, enable) VALUES ('2026-09-07 22:02:07.55232+08', '2026-09-07 22:02:07.55232+08', 5910974510925665, 343596428788625, 1, '测试', NULL, NULL, NULL, NULL, 'alert-test', '20260907_140207552_857a5c7c', 'AVIC-CAASEC AD/SB 内容清单类别', NULL, NULL, NULL, true) ON CONFLICT DO NOTHING;
+
+
+
 
 
 
@@ -674,6 +677,9 @@ INSERT INTO isahl."zc_id_cons-factor-cate" (created_at, updated_at, id, created_
 INSERT INTO isahl."zc_id_cons-factor-cate" (created_at, updated_at, id, created_by_id, updated_by_id, notice, t_color_, deleted_at, deleted_by_id, operated_by_id, code, o_number, comments, ak_benefit_user, ak_permit_user, ak_access_user, enable, c_sort_, a_type_) VALUES ('2026-06-25 16:19:01.345945+08', '2026-06-25 16:19:01.345945+08', 19761702570843566, 343596428788625, 1, '库存', NULL, NULL, NULL, NULL, 'FW', '20260625_081901345_2b679ec4', '## 实体对象  对各种可数货的持有物权的统计', NULL, NULL, NULL, true, NULL, 'F') ON CONFLICT DO NOTHING;
 INSERT INTO isahl."zc_id_cons-factor-cate" (created_at, updated_at, id, created_by_id, updated_by_id, notice, t_color_, deleted_at, deleted_by_id, operated_by_id, code, o_number, comments, ak_benefit_user, ak_permit_user, ak_access_user, enable, c_sort_, a_type_) VALUES ('2026-06-25 16:19:01.345945+08', '2026-06-25 16:19:01.345945+08', 19821510296981040, 343596428788625, 1, '合约', NULL, NULL, NULL, NULL, 'FC', '20260625_081901345_f90a26d8', '## 虚拟对象  * 长期合作协议  * 投资协议  * 股票期权  * 外汇掉期  * 存款合约  * 借贷合约  * 租赁合约  * 商品交易  * 特许经营许可  * 周期采购合约  * 雇佣合约  * 代理服务合约  * 运输委托  * 商业保险  * 信用担保  * 中介服务', NULL, NULL, NULL, true, NULL, 'F') ON CONFLICT DO NOTHING;
 INSERT INTO isahl."zc_id_cons-factor-cate" (created_at, updated_at, id, created_by_id, updated_by_id, notice, t_color_, deleted_at, deleted_by_id, operated_by_id, code, o_number, comments, ak_benefit_user, ak_permit_user, ak_access_user, enable, c_sort_, a_type_) VALUES ('2026-08-05 14:12:32.863012+08', '2026-08-05 14:12:32.863012+08', 19775597711702342, 343596428788625, 1, '[空]', NULL, NULL, NULL, NULL, '~~', '20260805_061232863_b71dbe6d', NULL, NULL, NULL, NULL, true, NULL, NULL) ON CONFLICT DO NOTHING;
+
+
+
 
 
 
@@ -3481,5 +3487,5 @@ INSERT INTO isahl."zc_id_unit-working" (created_at, updated_at, id, created_by_i
 
 
 
-\unrestrict 6wwaP7QOOfcSlpYFCHfP9ZZfx2kqVJaQSGoKFZlyfFSqx0qLFubpOZbZp6CtYSl
+\unrestrict RkPjgqFpAB2O26CiiJJaOlfbvVwGVfF5dlhOyK2NW5dPuQXjpE9029di5IOacsf
 

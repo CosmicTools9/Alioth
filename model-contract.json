@@ -3,6 +3,7 @@
     "zc_id_cate-acc-title": 13,
     "zc_id_cate-agent": 0,
     "zc_id_cate-alert": 9,
+    "zc_id_cate-ammunition": 0,
     "zc_id_cate-approve": 3,
     "zc_id_cate-approve_role": 4,
     "zc_id_cate-auth": 7,
@@ -64,6 +65,7 @@
     "zc_id_cons-date-tags": 6,
     "zc_id_cons-ethnic_group-cate": 56,
     "zc_id_cons-factor-cate": 62,
+    "zc_id_cons-food-cate": 0,
     "zc_id_cons-fuel-cate": 0,
     "zc_id_cons-function-cate": 88,
     "zc_id_cons-gender-cate": 0,
@@ -300,7 +302,7 @@
     "zc_id_unit-weight": 7,
     "zc_id_unit-working": 3
   },
-  "published_at": "2026-12-02T04:00:02.040501+00:00",
+  "published_at": "2026-12-02T05:40:50.420036+00:00",
   "row_layer": {
     "zc_id_cate-inv-title": "carry",
     "zc_id_cate-ope-title": "carry",
@@ -333,6 +335,7 @@
     "zc_id_cate-acc-title",
     "zc_id_cate-agent",
     "zc_id_cate-alert",
+    "zc_id_cate-ammunition",
     "zc_id_cate-approve",
     "zc_id_cate-approve_role",
     "zc_id_cate-auth",
@@ -394,6 +397,7 @@
     "zc_id_cons-date-tags",
     "zc_id_cons-ethnic_group-cate",
     "zc_id_cons-factor-cate",
+    "zc_id_cons-food-cate",
     "zc_id_cons-fuel-cate",
     "zc_id_cons-function-cate",
     "zc_id_cons-gender-cate",
@@ -630,5 +634,5 @@
     "zc_id_unit-weight",
     "zc_id_unit-working"
   ],
-  "version": "v10.1.6"
+  "version": "v10.1.7"
 }
