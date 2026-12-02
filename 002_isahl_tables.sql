@@ -2112,6 +2112,31 @@ INHERITS (isahl."zc_id_even-approve");
 
 
 
+CREATE TABLE isahl.zc_id_lifecycle_r_tags (
+    created_at timestamp with time zone DEFAULT now() CONSTRAINT zc_id_lifecycle_r_tags_created_at_not_null1 NOT NULL,
+    updated_at timestamp with time zone DEFAULT now() CONSTRAINT zc_id_lifecycle_r_tags_updated_at_not_null1 NOT NULL,
+    id bigint NOT NULL,
+    created_by_id bigint,
+    updated_by_id bigint,
+    notice text,
+    t_color_ text,
+    code text,
+    ref_left bigint,
+    ref_right bigint,
+    comments text,
+    qk_period bigint
+)
+INHERITS (isahl.zc_ad_tensor_r_scalar);
+
+
+
+CREATE TABLE isahl."zc_id_appr-req-time_off_r_tags" (
+    id bigint NOT NULL
+)
+INHERITS (isahl.zc_id_lifecycle_r_tags);
+
+
+
 CREATE TABLE isahl."zc_id_appr-user_verify" (
     created_at timestamp with time zone DEFAULT now() NOT NULL,
     updated_at timestamp with time zone DEFAULT now() NOT NULL,
@@ -4055,6 +4080,13 @@ INHERITS (isahl.zc_id_consensus, isahl.zc_id_tags);
 
 
 
+CREATE TABLE isahl."zc_id_cons-duty-cate" (
+    id bigint NOT NULL
+)
+INHERITS (isahl.zc_id_category, isahl.zc_id_consensus);
+
+
+
 CREATE TABLE isahl."zc_id_cons-ethnic_group-cate" (
     id bigint NOT NULL
 )
@@ -4585,24 +4617,6 @@ CREATE TABLE isahl.zc_id_container_rr_device (
     is_active boolean
 )
 INHERITS (isahl.zc_id_lifecycle_rr_non_self);
-
-
-
-CREATE TABLE isahl.zc_id_lifecycle_r_tags (
-    created_at timestamp with time zone DEFAULT now() CONSTRAINT zc_id_lifecycle_r_tags_created_at_not_null1 NOT NULL,
-    updated_at timestamp with time zone DEFAULT now() CONSTRAINT zc_id_lifecycle_r_tags_updated_at_not_null1 NOT NULL,
-    id bigint NOT NULL,
-    created_by_id bigint,
-    updated_by_id bigint,
-    notice text,
-    t_color_ text,
-    code text,
-    ref_left bigint,
-    ref_right bigint,
-    comments text,
-    qk_period bigint
-)
-INHERITS (isahl.zc_ad_tensor_r_scalar);
 
 
 
@@ -5732,6 +5746,20 @@ CREATE TABLE isahl."zc_id_even-modify_rr_matter" (
     is_baseline boolean DEFAULT false
 )
 INHERITS (isahl.zc_id_event_rr_matter);
+
+
+
+CREATE TABLE isahl."zc_id_even-off_duty" (
+    id bigint NOT NULL
+)
+INHERITS (isahl.zc_id_event);
+
+
+
+CREATE TABLE isahl."zc_id_even-on_duty" (
+    id bigint NOT NULL
+)
+INHERITS (isahl.zc_id_event);
 
 
 
@@ -9698,6 +9726,13 @@ CREATE TABLE isahl."zc_id_plan-delivery_prj" (
     "qk_date-segm" bigint,
     progress_pct numeric,
     schedule_pct numeric
+)
+INHERITS (isahl.zc_id_plan);
+
+
+
+CREATE TABLE isahl."zc_id_plan-duty" (
+    id bigint NOT NULL
 )
 INHERITS (isahl.zc_id_plan);
 
@@ -20517,6 +20552,13 @@ INHERITS (isahl.zc_id_tags);
 
 
 
+CREATE TABLE isahl."zc_id_tags-time_off" (
+    id bigint NOT NULL
+)
+INHERITS (isahl.zc_id_tags);
+
+
+
 CREATE TABLE isahl."zc_id_tags-version" (
     created_at timestamp with time zone DEFAULT now() NOT NULL,
     updated_at timestamp with time zone DEFAULT now() NOT NULL,
@@ -21806,6 +21848,14 @@ ALTER TABLE ONLY isahl."zc_id_appr-process" ALTER COLUMN id SET DEFAULT isahl.ge
 
 
 
+ALTER TABLE ONLY isahl."zc_id_appr-req-time_off_r_tags" ALTER COLUMN created_at SET DEFAULT now();
+
+
+
+ALTER TABLE ONLY isahl."zc_id_appr-req-time_off_r_tags" ALTER COLUMN updated_at SET DEFAULT now();
+
+
+
 ALTER TABLE ONLY isahl.zc_id_attachment ALTER COLUMN created_at SET DEFAULT now();
 
 
@@ -22718,6 +22768,26 @@ ALTER TABLE ONLY isahl."zc_id_cons-consanguinity-cate" ALTER COLUMN enable SET D
 
 
 
+ALTER TABLE ONLY isahl."zc_id_cons-duty-cate" ALTER COLUMN created_at SET DEFAULT now();
+
+
+
+ALTER TABLE ONLY isahl."zc_id_cons-duty-cate" ALTER COLUMN updated_at SET DEFAULT now();
+
+
+
+ALTER TABLE ONLY isahl."zc_id_cons-duty-cate" ALTER COLUMN created_by_id SET DEFAULT '1'::bigint;
+
+
+
+ALTER TABLE ONLY isahl."zc_id_cons-duty-cate" ALTER COLUMN updated_by_id SET DEFAULT '1'::bigint;
+
+
+
+ALTER TABLE ONLY isahl."zc_id_cons-duty-cate" ALTER COLUMN enable SET DEFAULT true;
+
+
+
 ALTER TABLE ONLY isahl."zc_id_cons-ethnic_group-cate" ALTER COLUMN created_at SET DEFAULT now();
 
 
@@ -23343,6 +23413,22 @@ ALTER TABLE ONLY isahl."zc_id_even-modify_rr_matter" ALTER COLUMN created_at SET
 
 
 ALTER TABLE ONLY isahl."zc_id_even-modify_rr_matter" ALTER COLUMN updated_at SET DEFAULT now();
+
+
+
+ALTER TABLE ONLY isahl."zc_id_even-off_duty" ALTER COLUMN created_at SET DEFAULT now();
+
+
+
+ALTER TABLE ONLY isahl."zc_id_even-off_duty" ALTER COLUMN updated_at SET DEFAULT now();
+
+
+
+ALTER TABLE ONLY isahl."zc_id_even-on_duty" ALTER COLUMN created_at SET DEFAULT now();
+
+
+
+ALTER TABLE ONLY isahl."zc_id_even-on_duty" ALTER COLUMN updated_at SET DEFAULT now();
 
 
 
@@ -24587,6 +24673,14 @@ ALTER TABLE ONLY isahl."zc_id_plan-certification" ALTER COLUMN created_at SET DE
 
 
 ALTER TABLE ONLY isahl."zc_id_plan-certification" ALTER COLUMN updated_at SET DEFAULT now();
+
+
+
+ALTER TABLE ONLY isahl."zc_id_plan-duty" ALTER COLUMN created_at SET DEFAULT now();
+
+
+
+ALTER TABLE ONLY isahl."zc_id_plan-duty" ALTER COLUMN updated_at SET DEFAULT now();
 
 
 
@@ -27622,6 +27716,14 @@ ALTER TABLE ONLY isahl."zc_id_tags-style" ALTER COLUMN updated_at SET DEFAULT no
 
 
 
+ALTER TABLE ONLY isahl."zc_id_tags-time_off" ALTER COLUMN created_at SET DEFAULT now();
+
+
+
+ALTER TABLE ONLY isahl."zc_id_tags-time_off" ALTER COLUMN updated_at SET DEFAULT now();
+
+
+
 ALTER TABLE ONLY isahl."zc_id_task-commission" ALTER COLUMN created_at SET DEFAULT now();
 
 
@@ -28104,6 +28206,11 @@ ALTER TABLE ONLY isahl."zc_id_appr-recruitment"
 
 ALTER TABLE ONLY isahl."zc_id_appr-req-time_off"
     ADD CONSTRAINT "zc_id_appr-req-time_off_pkey" PRIMARY KEY (id);
+
+
+
+ALTER TABLE ONLY isahl."zc_id_appr-req-time_off_r_tags"
+    ADD CONSTRAINT "zc_id_appr-req-time_off_r_tags_pkey" PRIMARY KEY (id);
 
 
 
@@ -28642,6 +28749,11 @@ ALTER TABLE ONLY isahl."zc_id_cons-cron-cate"
 
 
 
+ALTER TABLE ONLY isahl."zc_id_cons-duty-cate"
+    ADD CONSTRAINT "zc_id_cons-duty-cate_pkey" PRIMARY KEY (id);
+
+
+
 ALTER TABLE ONLY isahl."zc_id_cons-ethnic_group-cate"
     ADD CONSTRAINT "zc_id_cons-ethnic_group-cate_pkey" PRIMARY KEY (id);
 
@@ -29174,6 +29286,16 @@ ALTER TABLE ONLY isahl."zc_id_even-modify"
 
 ALTER TABLE ONLY isahl."zc_id_even-modify_rr_matter"
     ADD CONSTRAINT "zc_id_even-modify_rr_matter_pkey" PRIMARY KEY (id);
+
+
+
+ALTER TABLE ONLY isahl."zc_id_even-off_duty"
+    ADD CONSTRAINT "zc_id_even-off_duty_pkey" PRIMARY KEY (id);
+
+
+
+ALTER TABLE ONLY isahl."zc_id_even-on_duty"
+    ADD CONSTRAINT "zc_id_even-on_duty_pkey" PRIMARY KEY (id);
 
 
 
@@ -30399,6 +30521,11 @@ ALTER TABLE ONLY isahl."zc_id_plan-certification"
 
 ALTER TABLE ONLY isahl."zc_id_plan-delivery_prj"
     ADD CONSTRAINT "zc_id_plan-delivery_prj_prj_pkey" PRIMARY KEY (id);
+
+
+
+ALTER TABLE ONLY isahl."zc_id_plan-duty"
+    ADD CONSTRAINT "zc_id_plan-duty_pkey" PRIMARY KEY (id);
 
 
 
@@ -33479,6 +33606,11 @@ ALTER TABLE ONLY isahl."zc_id_tags-scrap"
 
 ALTER TABLE ONLY isahl."zc_id_tags-style"
     ADD CONSTRAINT "zc_id_tags-style_pkey" PRIMARY KEY (id);
+
+
+
+ALTER TABLE ONLY isahl."zc_id_tags-time_off"
+    ADD CONSTRAINT "zc_id_tags-time_off_pkey" PRIMARY KEY (id);
 
 
 
@@ -39459,6 +39591,10 @@ CREATE UNIQUE INDEX "uq_zc_id_appr-payment_rr_smt-voucher_ref_left_ref_right_qk_
 
 
 
+CREATE UNIQUE INDEX "uq_zc_id_appr-req-time_off_r_tags_ref_left_ref_right_qk_period" ON isahl."zc_id_appr-req-time_off_r_tags" USING btree (ref_left, ref_right, COALESCE(qk_period, ('-1'::integer)::bigint)) WHERE (deleted_at IS NULL);
+
+
+
 CREATE UNIQUE INDEX uq_zc_id_audit_rr_auditee_ref_left_ref_right_qk_period ON isahl.zc_id_audit_rr_auditee USING btree (ref_left, ref_right, COALESCE(qk_period, ('-1'::integer)::bigint)) WHERE (deleted_at IS NULL);
 
 
@@ -40364,6 +40500,7 @@ ALTER TABLE ONLY isahl."zc_id_cons-color-cate" ALTER COLUMN id SET DEFAULT isahl
 ALTER TABLE ONLY isahl."zc_id_cons-consanguinity-cate" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((67)::bigint);
 ALTER TABLE ONLY isahl."zc_id_cons-cron-cate" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((68)::bigint);
 ALTER TABLE ONLY isahl."zc_id_cons-date-tags" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((69)::bigint);
+ALTER TABLE ONLY isahl."zc_id_cons-duty-cate" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((608)::bigint);
 ALTER TABLE ONLY isahl."zc_id_cons-ethnic_group-cate" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((70)::bigint);
 ALTER TABLE ONLY isahl."zc_id_cons-factor-cate" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((71)::bigint);
 ALTER TABLE ONLY isahl."zc_id_cons-food-cate" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((599)::bigint);
@@ -40470,6 +40607,7 @@ ALTER TABLE ONLY isahl."zc_id_tags-retail-barcode" ALTER COLUMN id SET DEFAULT i
 ALTER TABLE ONLY isahl."zc_id_tags-retail-description" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((179)::bigint);
 ALTER TABLE ONLY isahl."zc_id_tags-scrap" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((180)::bigint);
 ALTER TABLE ONLY isahl."zc_id_tags-style" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((182)::bigint);
+ALTER TABLE ONLY isahl."zc_id_tags-time_off" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((603)::bigint);
 ALTER TABLE ONLY isahl."zc_id_tags-version" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((183)::bigint);
 ALTER TABLE ONLY isahl."zc_id_tags-warehousing" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((184)::bigint);
 ALTER TABLE ONLY isahl."zc_id_unit-angle" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((186)::bigint);
@@ -40669,6 +40807,7 @@ ALTER TABLE ONLY isahl."zc_id_subjects" ALTER COLUMN id SET DEFAULT isahl.gen_ne
 ALTER TABLE ONLY isahl."zc_id_task" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_appr-payment_rr_invoice" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((264)::bigint);
 ALTER TABLE ONLY isahl."zc_id_appr-payment_rr_smt-voucher" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((265)::bigint);
+ALTER TABLE ONLY isahl."zc_id_appr-req-time_off_r_tags" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((605)::bigint);
 ALTER TABLE ONLY isahl."zc_id_bill-check" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_bill-check_rr_invoice" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((268)::bigint);
 ALTER TABLE ONLY isahl."zc_id_bill-check_rr_plan-payment" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((269)::bigint);
@@ -40710,6 +40849,8 @@ ALTER TABLE ONLY isahl."zc_id_even-damage" ALTER COLUMN id SET DEFAULT isahl.gen
 ALTER TABLE ONLY isahl."zc_id_even-exception" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_even-issue" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_even-modify" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
+ALTER TABLE ONLY isahl."zc_id_even-off_duty" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
+ALTER TABLE ONLY isahl."zc_id_even-on_duty" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_even-tar_damage" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_form-calculation" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((299)::bigint);
 ALTER TABLE ONLY isahl."zc_id_form-condition" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((300)::bigint);
@@ -40798,6 +40939,7 @@ ALTER TABLE ONLY isahl."zc_id_phen-weather" ALTER COLUMN id SET DEFAULT isahl.ge
 ALTER TABLE ONLY isahl."zc_id_plan-business" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_plan-certification" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_plan-delivery_prj" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
+ALTER TABLE ONLY isahl."zc_id_plan-duty" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_plan-inbound" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_plan-maintain" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_plan-making" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();

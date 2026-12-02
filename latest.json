@@ -7,19 +7,19 @@
     },
     {
       "name": "002_isahl_tables.sql",
-      "size_bytes": 1127697
+      "size_bytes": 1131283
     },
     {
       "name": "model-contract.json",
-      "size_bytes": 18123
+      "size_bytes": 18239
     },
     {
       "name": "seed-dimensions.meta.json",
-      "size_bytes": 8534
+      "size_bytes": 8591
     },
     {
       "name": "seed-dimensions.sql",
-      "size_bytes": 1396103
+      "size_bytes": 1396109
     },
     {
       "name": "seed-model-contract.sql",
@@ -27,7 +27,7 @@
     }
   ],
   "pg_dump_version": "pg_dump (PostgreSQL) 18.7 (Homebrew)",
-  "published_at": "2026-12-02T10:09:14.214330+00:00",
+  "published_at": "2026-12-02T16:53:32.283534+00:00",
   "tables": {
     "zc_id_cate-acc-title": 13,
     "zc_id_cate-agent": 0,
@@ -92,6 +92,7 @@
     "zc_id_cons-consanguinity-cate": 9,
     "zc_id_cons-cron-cate": 7,
     "zc_id_cons-date-tags": 6,
+    "zc_id_cons-duty-cate": 0,
     "zc_id_cons-ethnic_group-cate": 56,
     "zc_id_cons-factor-cate": 62,
     "zc_id_cons-food-cate": 0,
@@ -295,6 +296,7 @@
     "zc_id_tags-scrap": 0,
     "zc_id_tags-skill": 3,
     "zc_id_tags-style": 0,
+    "zc_id_tags-time_off": 0,
     "zc_id_tags-version": 10,
     "zc_id_tags-warehousing": 0,
     "zc_id_tags_poi": 0,
@@ -331,5 +333,5 @@
     "zc_id_unit-weight": 7,
     "zc_id_unit-working": 3
   },
-  "version": "v10.1.8"
+  "version": "v10.1.9"
 }

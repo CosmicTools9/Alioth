@@ -1,5 +1,5 @@
 
-\restrict vdkHaNWqiZ3vP7RbpAdjo87cXvj0UQBkXMbhIsA0a1mc87pXL7KXTlSabUpSAL8
+\restrict 8RpEWEkM5gKNKGjhWRtfMp8McX7XxXG6z6qz1AVZFaGDsWlcz6jDZxj1KUQSnIv
 
 
 SET statement_timeout = 0;
@@ -553,6 +553,9 @@ INSERT INTO isahl."zc_id_cons-date-tags" (created_at, updated_at, id, created_by
 INSERT INTO isahl."zc_id_cons-date-tags" (created_at, updated_at, id, created_by_id, updated_by_id, notice, t_color_, deleted_at, deleted_by_id, operated_by_id, code, o_number, comments, ak_benefit_user, ak_permit_user, ak_access_user, v_group, t_sort_, v_filter) VALUES ('2026-09-07 13:33:59.531183+08', '2026-09-07 13:33:59.531183+08', 19140298416326075, 343596428788625, 1, '周末', NULL, NULL, NULL, NULL, 'WEEKEND', '20260907_053359531_b8616ad2', NULL, NULL, NULL, NULL, NULL, NULL, NULL) ON CONFLICT DO NOTHING;
 INSERT INTO isahl."zc_id_cons-date-tags" (created_at, updated_at, id, created_by_id, updated_by_id, notice, t_color_, deleted_at, deleted_by_id, operated_by_id, code, o_number, comments, ak_benefit_user, ak_permit_user, ak_access_user, v_group, t_sort_, v_filter) VALUES ('2026-09-07 13:33:59.531183+08', '2026-09-07 13:33:59.531183+08', 19140298416326076, 343596428788625, 1, '中午', NULL, NULL, NULL, NULL, 'NOON', '20260907_053359531_ddf8fd67', NULL, NULL, NULL, NULL, NULL, NULL, NULL) ON CONFLICT DO NOTHING;
 INSERT INTO isahl."zc_id_cons-date-tags" (created_at, updated_at, id, created_by_id, updated_by_id, notice, t_color_, deleted_at, deleted_by_id, operated_by_id, code, o_number, comments, ak_benefit_user, ak_permit_user, ak_access_user, v_group, t_sort_, v_filter) VALUES ('2026-09-07 13:33:59.531183+08', '2026-09-07 13:33:59.531183+08', 19140298416326077, 343596428788625, 1, '下午', NULL, NULL, NULL, NULL, 'AFTERNOON', '20260907_053359531_5c5b98c4', NULL, NULL, NULL, NULL, NULL, NULL, NULL) ON CONFLICT DO NOTHING;
+
+
+
 
 
 
@@ -3055,6 +3058,9 @@ INSERT INTO isahl."zc_id_tags-skill" (created_at, updated_at, id, created_by_id,
 
 
 
+
+
+
 INSERT INTO isahl."zc_id_tags-version" (created_at, updated_at, id, created_by_id, updated_by_id, notice, t_color_, deleted_at, deleted_by_id, operated_by_id, code, o_number, comments, ak_benefit_user, ak_permit_user, ak_access_user, v_group, t_sort_, v_filter, ak_refs, majority, sprint, revision) VALUES ('2026-09-04 17:33:46.971329+08', '2026-09-04 17:33:46.971329+08', 48132221017523877, 343596428788625, NULL, 'v1.0 基线', NULL, NULL, NULL, NULL, 'VER-001', '20260904_093346971_b8d94a27', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL) ON CONFLICT DO NOTHING;
 INSERT INTO isahl."zc_id_tags-version" (created_at, updated_at, id, created_by_id, updated_by_id, notice, t_color_, deleted_at, deleted_by_id, operated_by_id, code, o_number, comments, ak_benefit_user, ak_permit_user, ak_access_user, v_group, t_sort_, v_filter, ak_refs, majority, sprint, revision) VALUES ('2026-09-04 17:33:46.971329+08', '2026-09-04 17:33:46.971329+08', 48132221017523878, 343596428788625, NULL, 'v2.0 升级版', NULL, NULL, NULL, NULL, 'VER-002', '20260904_093346971_55968bbd', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL) ON CONFLICT DO NOTHING;
 INSERT INTO isahl."zc_id_tags-version" (created_at, updated_at, id, created_by_id, updated_by_id, notice, t_color_, deleted_at, deleted_by_id, operated_by_id, code, o_number, comments, ak_benefit_user, ak_permit_user, ak_access_user, v_group, t_sort_, v_filter, ak_refs, majority, sprint, revision) VALUES ('2026-09-14 22:05:53.664503+08', '2026-09-14 22:05:53.664503+08', 48132221017523879, 343596428788625, NULL, 'ADC-2000 构型基线 v0.9', NULL, NULL, NULL, NULL, 'DEMO-VER-0.9', '20260914_140553664_734963e6', '方案评审后初版基线', NULL, NULL, NULL, 'ADC-2000', NULL, NULL, NULL, '0', '9', '0') ON CONFLICT DO NOTHING;
@@ -3487,5 +3493,5 @@ INSERT INTO isahl."zc_id_unit-working" (created_at, updated_at, id, created_by_i
 
 
 
-\unrestrict vdkHaNWqiZ3vP7RbpAdjo87cXvj0UQBkXMbhIsA0a1mc87pXL7KXTlSabUpSAL8
+\unrestrict 8RpEWEkM5gKNKGjhWRtfMp8McX7XxXG6z6qz1AVZFaGDsWlcz6jDZxj1KUQSnIv
 
