@@ -1748,6 +1748,13 @@ INHERITS (isahl."zc_id_even-approve");
 
 
 
+CREATE TABLE isahl."zc_id_appr-patent_app" (
+    id bigint NOT NULL
+)
+INHERITS (isahl."zc_id_even-approve");
+
+
+
 CREATE TABLE isahl."zc_id_appr-payment" (
     id bigint NOT NULL
 )
@@ -9526,6 +9533,13 @@ CREATE TABLE isahl."zc_id_orga-non-banking-legal" (
     created_by_id bigint,
     updated_by_id bigint,
     fk_representative bigint
+)
+INHERITS (isahl."zc_id_orga-legal");
+
+
+
+CREATE TABLE isahl."zc_id_orga-non-profit-legal" (
+    id bigint NOT NULL
 )
 INHERITS (isahl."zc_id_orga-legal");
 
@@ -21748,6 +21762,14 @@ ALTER TABLE ONLY isahl."zc_id_appr-damage" ALTER COLUMN id SET DEFAULT isahl.gen
 
 
 
+ALTER TABLE ONLY isahl."zc_id_appr-patent_app" ALTER COLUMN created_at SET DEFAULT now();
+
+
+
+ALTER TABLE ONLY isahl."zc_id_appr-patent_app" ALTER COLUMN updated_at SET DEFAULT now();
+
+
+
 ALTER TABLE ONLY isahl."zc_id_appr-payment" ALTER COLUMN created_at SET DEFAULT now();
 
 
@@ -24509,6 +24531,14 @@ ALTER TABLE ONLY isahl."zc_id_orga-department_rr_project" ALTER COLUMN created_a
 
 
 ALTER TABLE ONLY isahl."zc_id_orga-department_rr_project" ALTER COLUMN updated_at SET DEFAULT now();
+
+
+
+ALTER TABLE ONLY isahl."zc_id_orga-non-profit-legal" ALTER COLUMN created_at SET DEFAULT now();
+
+
+
+ALTER TABLE ONLY isahl."zc_id_orga-non-profit-legal" ALTER COLUMN updated_at SET DEFAULT now();
 
 
 
@@ -28002,6 +28032,11 @@ ALTER TABLE ONLY isahl."zc_id_appr-org-structure"
 
 
 
+ALTER TABLE ONLY isahl."zc_id_appr-patent_app"
+    ADD CONSTRAINT "zc_id_appr-patent_app_pkey" PRIMARY KEY (id);
+
+
+
 ALTER TABLE ONLY isahl."zc_id_appr-payment"
     ADD CONSTRAINT "zc_id_appr-payment_pkey" PRIMARY KEY (id);
 
@@ -30314,6 +30349,11 @@ ALTER TABLE ONLY isahl."zc_id_orga-legal"
 
 ALTER TABLE ONLY isahl."zc_id_orga-non-banking-legal"
     ADD CONSTRAINT "zc_id_orga-non-banking-legal_pkey" PRIMARY KEY (id);
+
+
+
+ALTER TABLE ONLY isahl."zc_id_orga-non-profit-legal"
+    ADD CONSTRAINT "zc_id_orga-non-profit-legal_pkey" PRIMARY KEY (id);
 
 
 
@@ -40973,6 +41013,7 @@ ALTER TABLE ONLY isahl."zc_id_appr-authorization" ALTER COLUMN id SET DEFAULT is
 ALTER TABLE ONLY isahl."zc_id_appr-bid-evaluation" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_appr-code-review" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_appr-org-structure" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
+ALTER TABLE ONLY isahl."zc_id_appr-patent_app" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_appr-payment" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_appr-pricing" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_appr-prj-initiation" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
@@ -41392,6 +41433,7 @@ ALTER TABLE ONLY isahl."zc_id_law-civil-chapter" ALTER COLUMN id SET DEFAULT isa
 ALTER TABLE ONLY isahl."zc_id_law-common-chapter" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_law-intl-chapter" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_orga-non-banking-legal" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
+ALTER TABLE ONLY isahl."zc_id_orga-non-profit-legal" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_prod-air_cert-sales" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_prod-apparel-made" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_prod-apparel-purchase" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
