@@ -7497,7 +7497,8 @@ CREATE TABLE isahl.zc_id_military (
     lk_vulnerability bigint,
     lv_threat bigint,
     lk_value bigint,
-    "fk_eval-std" bigint
+    "fk_eval-std" bigint,
+    qk_period bigint
 )
 INHERITS (isahl."zc_id_proc-context", isahl.zc_id_version);
 
@@ -11294,6 +11295,13 @@ INHERITS (isahl."zc_id_prod-consulting", isahl."zc_id_prod-sales");
 
 
 
+CREATE TABLE isahl."zc_id_prod-copyright-sales" (
+    id bigint NOT NULL
+)
+INHERITS (isahl."zc_id_prod-certificate", isahl."zc_id_prod-sales");
+
+
+
 CREATE TABLE isahl."zc_id_prod-pub_affairs" (
     created_at timestamp with time zone DEFAULT now() NOT NULL,
     updated_at timestamp with time zone DEFAULT now() NOT NULL,
@@ -12833,6 +12841,13 @@ CREATE TABLE isahl."zc_id_prod-passenger" (
     sk_unit bigint
 )
 INHERITS (isahl."zc_id_prod-payload");
+
+
+
+CREATE TABLE isahl."zc_id_prod-patent-license-sales" (
+    id bigint NOT NULL
+)
+INHERITS (isahl."zc_id_prod-certificate", isahl."zc_id_prod-sales");
 
 
 
@@ -14517,6 +14532,13 @@ CREATE TABLE isahl."zc_id_prod-survey-sales" (
     id bigint NOT NULL
 )
 INHERITS (isahl."zc_id_prod-investigation", isahl."zc_id_prod-sales");
+
+
+
+CREATE TABLE isahl."zc_id_prod-trademark-sales" (
+    id bigint NOT NULL
+)
+INHERITS (isahl."zc_id_prod-certificate", isahl."zc_id_prod-sales");
 
 
 
@@ -20708,6 +20730,46 @@ INHERITS (isahl.zc_id_task);
 
 
 
+CREATE TABLE isahl."zc_id_task-mili-covering" (
+    id bigint NOT NULL
+)
+INHERITS (isahl."zc_id_mili-command", isahl.zc_id_task);
+
+
+
+CREATE TABLE isahl."zc_id_task-mili-seize" (
+    id bigint NOT NULL,
+    qk_cpe bigint,
+    lk_criticality bigint,
+    lk_vulnerability bigint,
+    lv_threat bigint,
+    lk_value bigint,
+    "fk_eval-std" bigint
+)
+INHERITS (isahl.zc_id_task, isahl."zc_id_mili-command");
+
+
+
+CREATE TABLE isahl."zc_id_task-mili-suppressive" (
+    id bigint NOT NULL,
+    qk_cpe bigint,
+    lk_criticality bigint,
+    lk_vulnerability bigint,
+    lv_threat bigint,
+    lk_value bigint,
+    "fk_eval-std" bigint
+)
+INHERITS (isahl.zc_id_task, isahl."zc_id_mili-command");
+
+
+
+CREATE TABLE isahl."zc_id_task-mili-terminate" (
+    id bigint NOT NULL
+)
+INHERITS (isahl."zc_id_mili-command", isahl.zc_id_task);
+
+
+
 CREATE TABLE isahl."zc_id_task-outbound" (
     id bigint NOT NULL
 )
@@ -25024,6 +25086,18 @@ ALTER TABLE ONLY isahl."zc_id_prod-consulting-sales" ALTER COLUMN updated_at SET
 
 
 
+ALTER TABLE ONLY isahl."zc_id_prod-copyright-sales" ALTER COLUMN created_at SET DEFAULT now();
+
+
+
+ALTER TABLE ONLY isahl."zc_id_prod-copyright-sales" ALTER COLUMN updated_at SET DEFAULT now();
+
+
+
+ALTER TABLE ONLY isahl."zc_id_prod-copyright-sales" ALTER COLUMN encoding SET DEFAULT 'UTF-8'::isahl.zc_id_prod_file_encoding_enum;
+
+
+
 ALTER TABLE ONLY isahl."zc_id_prod-dev-tools-made" ALTER COLUMN created_at SET DEFAULT now();
 
 
@@ -25676,6 +25750,18 @@ ALTER TABLE ONLY isahl."zc_id_prod-origin_cert-sales" ALTER COLUMN encoding SET 
 
 
 
+ALTER TABLE ONLY isahl."zc_id_prod-patent-license-sales" ALTER COLUMN created_at SET DEFAULT now();
+
+
+
+ALTER TABLE ONLY isahl."zc_id_prod-patent-license-sales" ALTER COLUMN updated_at SET DEFAULT now();
+
+
+
+ALTER TABLE ONLY isahl."zc_id_prod-patent-license-sales" ALTER COLUMN encoding SET DEFAULT 'UTF-8'::isahl.zc_id_prod_file_encoding_enum;
+
+
+
 ALTER TABLE ONLY isahl."zc_id_prod-payload_rr_stor-container" ALTER COLUMN created_at SET DEFAULT now();
 
 
@@ -26025,6 +26111,18 @@ ALTER TABLE ONLY isahl."zc_id_prod-survey-sales" ALTER COLUMN created_at SET DEF
 
 
 ALTER TABLE ONLY isahl."zc_id_prod-survey-sales" ALTER COLUMN updated_at SET DEFAULT now();
+
+
+
+ALTER TABLE ONLY isahl."zc_id_prod-trademark-sales" ALTER COLUMN created_at SET DEFAULT now();
+
+
+
+ALTER TABLE ONLY isahl."zc_id_prod-trademark-sales" ALTER COLUMN updated_at SET DEFAULT now();
+
+
+
+ALTER TABLE ONLY isahl."zc_id_prod-trademark-sales" ALTER COLUMN encoding SET DEFAULT 'UTF-8'::isahl.zc_id_prod_file_encoding_enum;
 
 
 
@@ -27789,6 +27887,38 @@ ALTER TABLE ONLY isahl."zc_id_task-merchandise_on" ALTER COLUMN created_at SET D
 
 
 ALTER TABLE ONLY isahl."zc_id_task-merchandise_on" ALTER COLUMN updated_at SET DEFAULT now();
+
+
+
+ALTER TABLE ONLY isahl."zc_id_task-mili-covering" ALTER COLUMN created_at SET DEFAULT now();
+
+
+
+ALTER TABLE ONLY isahl."zc_id_task-mili-covering" ALTER COLUMN updated_at SET DEFAULT now();
+
+
+
+ALTER TABLE ONLY isahl."zc_id_task-mili-seize" ALTER COLUMN created_at SET DEFAULT now();
+
+
+
+ALTER TABLE ONLY isahl."zc_id_task-mili-seize" ALTER COLUMN updated_at SET DEFAULT now();
+
+
+
+ALTER TABLE ONLY isahl."zc_id_task-mili-suppressive" ALTER COLUMN created_at SET DEFAULT now();
+
+
+
+ALTER TABLE ONLY isahl."zc_id_task-mili-suppressive" ALTER COLUMN updated_at SET DEFAULT now();
+
+
+
+ALTER TABLE ONLY isahl."zc_id_task-mili-terminate" ALTER COLUMN created_at SET DEFAULT now();
+
+
+
+ALTER TABLE ONLY isahl."zc_id_task-mili-terminate" ALTER COLUMN updated_at SET DEFAULT now();
 
 
 
@@ -30869,6 +30999,11 @@ ALTER TABLE ONLY isahl."zc_id_prod-consulting"
 
 
 
+ALTER TABLE ONLY isahl."zc_id_prod-copyright-sales"
+    ADD CONSTRAINT "zc_id_prod-copyright-sales_pkey" PRIMARY KEY (id);
+
+
+
 ALTER TABLE ONLY isahl."zc_id_prod-customs-clearance"
     ADD CONSTRAINT "zc_id_prod-customs-clearance_pkey" PRIMARY KEY (id);
 
@@ -31399,6 +31534,11 @@ ALTER TABLE ONLY isahl."zc_id_prod-passenger"
 
 
 
+ALTER TABLE ONLY isahl."zc_id_prod-patent-license-sales"
+    ADD CONSTRAINT "zc_id_prod-patent-license-sales_pkey" PRIMARY KEY (id);
+
+
+
 ALTER TABLE ONLY isahl."zc_id_prod-payload"
     ADD CONSTRAINT "zc_id_prod-payload_pkey" PRIMARY KEY (id);
 
@@ -31841,6 +31981,11 @@ ALTER TABLE ONLY isahl."zc_id_prod-survey-request"
 
 ALTER TABLE ONLY isahl."zc_id_prod-survey-sales"
     ADD CONSTRAINT "zc_id_prod-survey-sales_pkey" PRIMARY KEY (id);
+
+
+
+ALTER TABLE ONLY isahl."zc_id_prod-trademark-sales"
+    ADD CONSTRAINT "zc_id_prod-trademark-sales_pkey" PRIMARY KEY (id);
 
 
 
@@ -33646,6 +33791,26 @@ ALTER TABLE ONLY isahl."zc_id_task-lead_tracking"
 
 ALTER TABLE ONLY isahl."zc_id_task-merchandise_on"
     ADD CONSTRAINT "zc_id_task-merchandise_on_pkey" PRIMARY KEY (id);
+
+
+
+ALTER TABLE ONLY isahl."zc_id_task-mili-covering"
+    ADD CONSTRAINT "zc_id_task-mili-covering_pkey" PRIMARY KEY (id);
+
+
+
+ALTER TABLE ONLY isahl."zc_id_task-mili-seize"
+    ADD CONSTRAINT "zc_id_task-mili-seize_pkey" PRIMARY KEY (id);
+
+
+
+ALTER TABLE ONLY isahl."zc_id_task-mili-suppressive"
+    ADD CONSTRAINT "zc_id_task-mili-suppressive_pkey" PRIMARY KEY (id);
+
+
+
+ALTER TABLE ONLY isahl."zc_id_task-mili-terminate"
+    ADD CONSTRAINT "zc_id_task-mili-terminate_pkey" PRIMARY KEY (id);
 
 
 
@@ -41453,6 +41618,10 @@ ALTER TABLE ONLY isahl."zc_id_subj-org" ALTER COLUMN id SET DEFAULT isahl.gen_ne
 ALTER TABLE ONLY isahl."zc_id_subj-org_rr_subordinate" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((573)::bigint);
 ALTER TABLE ONLY isahl."zc_id_subj-post_rr_subordinate" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((574)::bigint);
 ALTER TABLE ONLY isahl."zc_id_subj-supranational" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
+ALTER TABLE ONLY isahl."zc_id_task-mili-covering" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
+ALTER TABLE ONLY isahl."zc_id_task-mili-seize" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
+ALTER TABLE ONLY isahl."zc_id_task-mili-suppressive" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
+ALTER TABLE ONLY isahl."zc_id_task-mili-terminate" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_tick-admission" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_tick-discount" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_tick-lading" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
@@ -41582,6 +41751,7 @@ ALTER TABLE ONLY isahl."zc_id_prod-apparel-purchase" ALTER COLUMN id SET DEFAULT
 ALTER TABLE ONLY isahl."zc_id_prod-apparel-request" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_prod-apparel-sales" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_prod-biz-license-sales" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
+ALTER TABLE ONLY isahl."zc_id_prod-copyright-sales" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_prod-digital_cert-sales" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_prod-diploma-sales" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_prod-grocery-made" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
@@ -41591,10 +41761,12 @@ ALTER TABLE ONLY isahl."zc_id_prod-grocery-sales" ALTER COLUMN id SET DEFAULT is
 ALTER TABLE ONLY isahl."zc_id_prod-insurance-license-sales" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_prod-marriage_cert-sales" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_prod-origin_cert-sales" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
+ALTER TABLE ONLY isahl."zc_id_prod-patent-license-sales" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_prod-prj_vcs_file-made" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_prod-prj_vcs_file-purchase" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_prod-prj_vcs_file-request" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_prod-prj_vcs_file-sales" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
+ALTER TABLE ONLY isahl."zc_id_prod-trademark-sales" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_prod-tsp_land-license-sales" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_prod-type_cert-sales" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_subj-ministry" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();

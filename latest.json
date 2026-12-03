@@ -7,11 +7,11 @@
     },
     {
       "name": "002_isahl_tables.sql",
-      "size_bytes": 1131283
+      "size_bytes": 1135947
     },
     {
       "name": "model-contract.json",
-      "size_bytes": 18239
+      "size_bytes": 18240
     },
     {
       "name": "seed-dimensions.meta.json",
@@ -19,7 +19,7 @@
     },
     {
       "name": "seed-dimensions.sql",
-      "size_bytes": 1396109
+      "size_bytes": 1406868
     },
     {
       "name": "seed-model-contract.sql",
@@ -27,7 +27,7 @@
     }
   ],
   "pg_dump_version": "pg_dump (PostgreSQL) 18.7 (Homebrew)",
-  "published_at": "2026-12-02T16:53:32.283534+00:00",
+  "published_at": "2026-12-03T11:59:51.867137+00:00",
   "tables": {
     "zc_id_cate-acc-title": 13,
     "zc_id_cate-agent": 0,
@@ -37,7 +37,7 @@
     "zc_id_cate-approve_role": 4,
     "zc_id_cate-auth": 7,
     "zc_id_cate-bom-item": 6,
-    "zc_id_cate-certification": 20,
+    "zc_id_cate-certification": 24,
     "zc_id_cate-clause": 11,
     "zc_id_cate-config": 4,
     "zc_id_cate-contacts": 7,
@@ -74,7 +74,7 @@
     "zc_id_cate-series": 0,
     "zc_id_cate-society": 4,
     "zc_id_cate-sto-title": 4,
-    "zc_id_cate-subject": 0,
+    "zc_id_cate-subject": 2,
     "zc_id_cate-tax-title": 15,
     "zc_id_cate-testing": 8,
     "zc_id_cate-tracking": 8,
@@ -92,7 +92,7 @@
     "zc_id_cons-consanguinity-cate": 9,
     "zc_id_cons-cron-cate": 7,
     "zc_id_cons-date-tags": 6,
-    "zc_id_cons-duty-cate": 0,
+    "zc_id_cons-duty-cate": 6,
     "zc_id_cons-ethnic_group-cate": 56,
     "zc_id_cons-factor-cate": 62,
     "zc_id_cons-food-cate": 0,
@@ -296,7 +296,7 @@
     "zc_id_tags-scrap": 0,
     "zc_id_tags-skill": 3,
     "zc_id_tags-style": 0,
-    "zc_id_tags-time_off": 0,
+    "zc_id_tags-time_off": 9,
     "zc_id_tags-version": 10,
     "zc_id_tags-warehousing": 0,
     "zc_id_tags_poi": 0,
@@ -333,5 +333,5 @@
     "zc_id_unit-weight": 7,
     "zc_id_unit-working": 3
   },
-  "version": "v10.1.9"
+  "version": "v10.1.10"
 }
