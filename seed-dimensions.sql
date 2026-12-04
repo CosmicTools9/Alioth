@@ -1,5 +1,5 @@
 
-\restrict 9hhgdbyKrvqVWJuRcTVvBeMDFaIJbEklRBqSnRUxhoNnNinNhGbUAERZepCKw9z
+\restrict hqjzWNBdWMDb57sBm7DJNBK0g2WI1hB8wnIrW16E4No8dJxna5IiHLs3gaBBFBt
 
 
 SET statement_timeout = 0;
@@ -444,6 +444,9 @@ INSERT INTO isahl."zc_id_cate-tax-title" (created_at, updated_at, id, created_by
 INSERT INTO isahl."zc_id_cate-tax-title" (created_at, updated_at, id, created_by_id, updated_by_id, notice, t_color_, deleted_at, deleted_by_id, operated_by_id, code, o_number, comments, ak_benefit_user, ak_permit_user, ak_access_user, enable, c_sort_, fk_country) VALUES ('2026-09-07 13:33:59.529402+08', '2026-09-07 13:33:59.529402+08', 15762598695798190, 343596428788625, 1, '个人所得税', NULL, NULL, NULL, NULL, 'IIT', '20260907_053359529_af2dddf2', NULL, NULL, NULL, NULL, true, NULL, NULL) ON CONFLICT DO NOTHING;
 INSERT INTO isahl."zc_id_cate-tax-title" (created_at, updated_at, id, created_by_id, updated_by_id, notice, t_color_, deleted_at, deleted_by_id, operated_by_id, code, o_number, comments, ak_benefit_user, ak_permit_user, ak_access_user, enable, c_sort_, fk_country) VALUES ('2026-09-07 13:33:59.529402+08', '2026-09-07 13:33:59.529402+08', 15762598695798191, 343596428788625, 1, '土地增值税', NULL, NULL, NULL, NULL, 'LAND-APPRECIATION-TAX', '20260907_053359529_9c578397', NULL, NULL, NULL, NULL, true, NULL, NULL) ON CONFLICT DO NOTHING;
 INSERT INTO isahl."zc_id_cate-tax-title" (created_at, updated_at, id, created_by_id, updated_by_id, notice, t_color_, deleted_at, deleted_by_id, operated_by_id, code, o_number, comments, ak_benefit_user, ak_permit_user, ak_access_user, enable, c_sort_, fk_country) VALUES ('2026-09-07 13:33:59.529402+08', '2026-09-07 13:33:59.529402+08', 15762598695798192, 343596428788625, 1, '环境保护税', NULL, NULL, NULL, NULL, 'ENVIRONMENTAL-TAX', '20260907_053359529_a89fbfc9', NULL, NULL, NULL, NULL, true, NULL, NULL) ON CONFLICT DO NOTHING;
+
+
+
 
 
 
@@ -1748,6 +1751,9 @@ INSERT INTO isahl."zc_id_leve-impact" (created_at, updated_at, id, created_by_id
 INSERT INTO isahl."zc_id_leve-impact" (created_at, updated_at, id, created_by_id, updated_by_id, notice, t_color_, deleted_at, deleted_by_id, operated_by_id, code, o_number, comments, ak_benefit_user, ak_permit_user, ak_access_user, ref_count, lv_value) VALUES ('2026-09-04 17:33:46.309483+08', '2026-09-04 17:33:46.309483+08', 121597189939004294, 343596428788625, NULL, '中', NULL, NULL, NULL, NULL, 'impact-mid', '20260904_093346309_d3456cd2', 'AVIC-CAASEC 影响等级字典', NULL, NULL, NULL, NULL, 2) ON CONFLICT DO NOTHING;
 INSERT INTO isahl."zc_id_leve-impact" (created_at, updated_at, id, created_by_id, updated_by_id, notice, t_color_, deleted_at, deleted_by_id, operated_by_id, code, o_number, comments, ak_benefit_user, ak_permit_user, ak_access_user, ref_count, lv_value) VALUES ('2026-09-04 17:33:46.309483+08', '2026-09-04 17:33:46.309483+08', 121597189939004295, 343596428788625, NULL, '低', NULL, NULL, NULL, NULL, 'impact-low', '20260904_093346309_6a169311', 'AVIC-CAASEC 影响等级字典', NULL, NULL, NULL, NULL, 1) ON CONFLICT DO NOTHING;
 INSERT INTO isahl."zc_id_leve-impact" (created_at, updated_at, id, created_by_id, updated_by_id, notice, t_color_, deleted_at, deleted_by_id, operated_by_id, code, o_number, comments, ak_benefit_user, ak_permit_user, ak_access_user, ref_count, lv_value) VALUES ('2026-09-04 17:33:46.309483+08', '2026-09-04 17:33:46.309483+08', 121597189939004296, 343596428788625, NULL, '致命', NULL, NULL, NULL, NULL, 'impact-critical', '20260904_093346309_1cb5283f', 'AVIC-CAASEC 影响等级字典', NULL, NULL, NULL, NULL, 4) ON CONFLICT DO NOTHING;
+
+
+
 
 
 
@@ -3514,5 +3520,5 @@ INSERT INTO isahl."zc_id_unit-working" (created_at, updated_at, id, created_by_i
 
 
 
-\unrestrict 9hhgdbyKrvqVWJuRcTVvBeMDFaIJbEklRBqSnRUxhoNnNinNhGbUAERZepCKw9z
+\unrestrict hqjzWNBdWMDb57sBm7DJNBK0g2WI1hB8wnIrW16E4No8dJxna5IiHLs3gaBBFBt
 

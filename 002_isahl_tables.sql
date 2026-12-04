@@ -3864,6 +3864,13 @@ INHERITS (isahl.zc_id_category, isahl.zc_id_consensus);
 
 
 
+CREATE TABLE isahl."zc_id_cate-team-orga-rlsp" (
+    id bigint NOT NULL
+)
+INHERITS (isahl.zc_id_category);
+
+
+
 CREATE TABLE isahl."zc_id_cate-testing" (
 )
 INHERITS (isahl.zc_id_category);
@@ -7164,6 +7171,13 @@ INHERITS (isahl.zc_id_level);
 
 
 
+CREATE TABLE isahl."zc_id_leve-mili-org" (
+    id bigint NOT NULL
+)
+INHERITS (isahl."zc_id_leve-structure");
+
+
+
 CREATE TABLE isahl."zc_id_leve-org" (
     created_at timestamp with time zone DEFAULT now() NOT NULL,
     updated_at timestamp with time zone DEFAULT now() NOT NULL,
@@ -7178,7 +7192,7 @@ CREATE TABLE isahl."zc_id_leve-org" (
     ref_count bigint,
     lv_value numeric
 )
-INHERITS (isahl."zc_id_leve-structure", isahl.zc_id_consensus);
+INHERITS (isahl."zc_id_leve-structure");
 
 
 
@@ -19958,6 +19972,63 @@ INHERITS (isahl.zc_id_lifecycle_rr_non_self);
 
 
 
+CREATE TABLE isahl."zc_id_subj-mili-ministry" (
+    id bigint NOT NULL
+)
+INHERITS (isahl."zc_id_orga-legal");
+
+
+
+CREATE TABLE isahl."zc_id_subj-military" (
+    created_at timestamp with time zone DEFAULT now() CONSTRAINT "zc_id_subj-org_created_at_not_null" NOT NULL,
+    updated_at timestamp with time zone DEFAULT now() CONSTRAINT "zc_id_subj-org_updated_at_not_null" NOT NULL,
+    id bigint NOT NULL,
+    created_by_id bigint,
+    updated_by_id bigint,
+    notice text,
+    t_color_ text,
+    deleted_at timestamp with time zone,
+    deleted_by_id bigint,
+    operated_by_id bigint,
+    code text,
+    o_number text,
+    comments text,
+    ak_benefit_user bigint[],
+    ak_permit_user bigint[],
+    ak_access_user bigint[],
+    projection text,
+    _f_ text,
+    _t_ text,
+    dk_scene bigint,
+    dk_factor bigint,
+    dk_function bigint,
+    tpl_id bigint,
+    ak_source bigint[],
+    fk_user bigint,
+    sk_currency bigint,
+    ck_category bigint,
+    paths jsonb,
+    lk_structure bigint,
+    fk_country bigint
+)
+INHERITS (isahl."zc_id_subj-hierarchy");
+
+
+
+CREATE TABLE isahl."zc_id_subj-military_rr_position" (
+    id bigint NOT NULL
+)
+INHERITS (isahl.zc_id_lifecycle_rr_non_self);
+
+
+
+CREATE TABLE isahl."zc_id_subj-military_rr_subordinate" (
+    id bigint NOT NULL
+)
+INHERITS (isahl."zc_id_subj-hierarchy_rr_subordinate");
+
+
+
 CREATE TABLE isahl."zc_id_subj-ministry_rr_servant" (
 )
 INHERITS (isahl.zc_id_lifecycle_rr_non_self);
@@ -20165,6 +20236,29 @@ CREATE TABLE isahl."zc_id_subj-supranational" (
     ck_category bigint
 )
 INHERITS (isahl."zc_id_subj-sovereign");
+
+
+
+CREATE TABLE isahl."zc_id_subj-team" (
+    id bigint NOT NULL
+)
+INHERITS (isahl.zc_id_subjects);
+
+
+
+CREATE TABLE isahl."zc_id_subj-team_rr_equipment" (
+    id bigint NOT NULL,
+    ck_command bigint
+)
+INHERITS (isahl.zc_id_lifecycle_rr_non_self);
+
+
+
+CREATE TABLE isahl."zc_id_subj-team_rr_member" (
+    id bigint NOT NULL,
+    ck_command bigint
+)
+INHERITS (isahl.zc_id_lifecycle_rr_non_self);
 
 
 
@@ -20902,6 +20996,20 @@ CREATE TABLE isahl."zc_id_task_rr_sto-voucher" (
     qk_verify bigint
 )
 INHERITS (isahl.zc_id_lifecycle_rr_non_self);
+
+
+
+CREATE TABLE isahl."zc_id_team-military" (
+    id bigint NOT NULL
+)
+INHERITS (isahl."zc_id_subj-military", isahl."zc_id_subj-team");
+
+
+
+CREATE TABLE isahl."zc_id_team-project" (
+    id bigint NOT NULL
+)
+INHERITS (isahl."zc_id_subj-team");
 
 
 
@@ -22646,6 +22754,26 @@ ALTER TABLE ONLY isahl."zc_id_cate-series" ALTER COLUMN enable SET DEFAULT true;
 
 
 
+ALTER TABLE ONLY isahl."zc_id_cate-team-orga-rlsp" ALTER COLUMN created_at SET DEFAULT now();
+
+
+
+ALTER TABLE ONLY isahl."zc_id_cate-team-orga-rlsp" ALTER COLUMN updated_at SET DEFAULT now();
+
+
+
+ALTER TABLE ONLY isahl."zc_id_cate-team-orga-rlsp" ALTER COLUMN created_by_id SET DEFAULT '1'::bigint;
+
+
+
+ALTER TABLE ONLY isahl."zc_id_cate-team-orga-rlsp" ALTER COLUMN updated_by_id SET DEFAULT '1'::bigint;
+
+
+
+ALTER TABLE ONLY isahl."zc_id_cate-team-orga-rlsp" ALTER COLUMN enable SET DEFAULT true;
+
+
+
 ALTER TABLE ONLY isahl."zc_id_cate-testing" ALTER COLUMN created_at SET DEFAULT now();
 
 
@@ -23971,6 +24099,14 @@ ALTER TABLE ONLY isahl."zc_id_leve-loyalty" ALTER COLUMN created_at SET DEFAULT 
 
 
 ALTER TABLE ONLY isahl."zc_id_leve-loyalty" ALTER COLUMN updated_at SET DEFAULT now();
+
+
+
+ALTER TABLE ONLY isahl."zc_id_leve-mili-org" ALTER COLUMN created_at SET DEFAULT now();
+
+
+
+ALTER TABLE ONLY isahl."zc_id_leve-mili-org" ALTER COLUMN updated_at SET DEFAULT now();
 
 
 
@@ -27682,6 +27818,30 @@ ALTER TABLE ONLY isahl."zc_id_subj-employee_r_employ-status" ALTER COLUMN "recov
 
 
 
+ALTER TABLE ONLY isahl."zc_id_subj-mili-ministry" ALTER COLUMN created_at SET DEFAULT now();
+
+
+
+ALTER TABLE ONLY isahl."zc_id_subj-mili-ministry" ALTER COLUMN updated_at SET DEFAULT now();
+
+
+
+ALTER TABLE ONLY isahl."zc_id_subj-military_rr_position" ALTER COLUMN created_at SET DEFAULT now();
+
+
+
+ALTER TABLE ONLY isahl."zc_id_subj-military_rr_position" ALTER COLUMN updated_at SET DEFAULT now();
+
+
+
+ALTER TABLE ONLY isahl."zc_id_subj-military_rr_subordinate" ALTER COLUMN created_at SET DEFAULT now();
+
+
+
+ALTER TABLE ONLY isahl."zc_id_subj-military_rr_subordinate" ALTER COLUMN updated_at SET DEFAULT now();
+
+
+
 ALTER TABLE ONLY isahl."zc_id_subj-ministry_rr_servant" ALTER COLUMN created_at SET DEFAULT now();
 
 
@@ -27703,6 +27863,30 @@ ALTER TABLE ONLY isahl."zc_id_subj-sovereign_rr_ministry" ALTER COLUMN updated_a
 
 
 ALTER TABLE ONLY isahl."zc_id_subj-sovereign_rr_ministry" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((383)::bigint);
+
+
+
+ALTER TABLE ONLY isahl."zc_id_subj-team" ALTER COLUMN created_at SET DEFAULT now();
+
+
+
+ALTER TABLE ONLY isahl."zc_id_subj-team" ALTER COLUMN updated_at SET DEFAULT now();
+
+
+
+ALTER TABLE ONLY isahl."zc_id_subj-team_rr_equipment" ALTER COLUMN created_at SET DEFAULT now();
+
+
+
+ALTER TABLE ONLY isahl."zc_id_subj-team_rr_equipment" ALTER COLUMN updated_at SET DEFAULT now();
+
+
+
+ALTER TABLE ONLY isahl."zc_id_subj-team_rr_member" ALTER COLUMN created_at SET DEFAULT now();
+
+
+
+ALTER TABLE ONLY isahl."zc_id_subj-team_rr_member" ALTER COLUMN updated_at SET DEFAULT now();
 
 
 
@@ -28075,6 +28259,22 @@ ALTER TABLE ONLY isahl."zc_id_task_rr_sto-voucher" ALTER COLUMN created_at SET D
 
 
 ALTER TABLE ONLY isahl."zc_id_task_rr_sto-voucher" ALTER COLUMN updated_at SET DEFAULT now();
+
+
+
+ALTER TABLE ONLY isahl."zc_id_team-military" ALTER COLUMN created_at SET DEFAULT now();
+
+
+
+ALTER TABLE ONLY isahl."zc_id_team-military" ALTER COLUMN updated_at SET DEFAULT now();
+
+
+
+ALTER TABLE ONLY isahl."zc_id_team-project" ALTER COLUMN created_at SET DEFAULT now();
+
+
+
+ALTER TABLE ONLY isahl."zc_id_team-project" ALTER COLUMN updated_at SET DEFAULT now();
 
 
 
@@ -28801,6 +29001,11 @@ ALTER TABLE ONLY isahl."zc_id_cate-subject"
 
 ALTER TABLE ONLY isahl."zc_id_cate-tax-title"
     ADD CONSTRAINT "zc_id_cate-tax-title_pkey" PRIMARY KEY (id);
+
+
+
+ALTER TABLE ONLY isahl."zc_id_cate-team-orga-rlsp"
+    ADD CONSTRAINT "zc_id_cate-team-orga-rlsp_pkey" PRIMARY KEY (id);
 
 
 
@@ -29846,6 +30051,11 @@ ALTER TABLE ONLY isahl."zc_id_leve-log"
 
 ALTER TABLE ONLY isahl."zc_id_leve-loyalty"
     ADD CONSTRAINT "zc_id_leve-loyalty_pkey" PRIMARY KEY (id);
+
+
+
+ALTER TABLE ONLY isahl."zc_id_leve-mili-org"
+    ADD CONSTRAINT "zc_id_leve-mili-org_pkey" PRIMARY KEY (id);
 
 
 
@@ -33569,6 +33779,26 @@ ALTER TABLE ONLY isahl."zc_id_subj-hierarchy_rr_subordinate"
 
 
 
+ALTER TABLE ONLY isahl."zc_id_subj-mili-ministry"
+    ADD CONSTRAINT "zc_id_subj-mili-ministry_pkey" PRIMARY KEY (id);
+
+
+
+ALTER TABLE ONLY isahl."zc_id_subj-military"
+    ADD CONSTRAINT "zc_id_subj-military_pkey" PRIMARY KEY (id);
+
+
+
+ALTER TABLE ONLY isahl."zc_id_subj-military_rr_position"
+    ADD CONSTRAINT "zc_id_subj-military_rr_position_pkey" PRIMARY KEY (id);
+
+
+
+ALTER TABLE ONLY isahl."zc_id_subj-military_rr_subordinate"
+    ADD CONSTRAINT "zc_id_subj-military_rr_subordinate_pkey" PRIMARY KEY (id);
+
+
+
 ALTER TABLE ONLY isahl."zc_id_subj-ministry"
     ADD CONSTRAINT "zc_id_subj-ministry_pkey" PRIMARY KEY (id);
 
@@ -33636,6 +33866,21 @@ ALTER TABLE ONLY isahl."zc_id_subj-post_rr_view"
 
 ALTER TABLE ONLY isahl."zc_id_subj-supranational"
     ADD CONSTRAINT "zc_id_subj-supranational_pkey" PRIMARY KEY (id);
+
+
+
+ALTER TABLE ONLY isahl."zc_id_subj-team"
+    ADD CONSTRAINT "zc_id_subj-team_pkey" PRIMARY KEY (id);
+
+
+
+ALTER TABLE ONLY isahl."zc_id_subj-team_rr_equipment"
+    ADD CONSTRAINT "zc_id_subj-team_rr_equipment_pkey" PRIMARY KEY (id);
+
+
+
+ALTER TABLE ONLY isahl."zc_id_subj-team_rr_member"
+    ADD CONSTRAINT "zc_id_subj-team_rr_member_pkey" PRIMARY KEY (id);
 
 
 
@@ -33911,6 +34156,16 @@ ALTER TABLE ONLY isahl."zc_id_task_rr_stat-tsk"
 
 ALTER TABLE ONLY isahl."zc_id_task_rr_sto-voucher"
     ADD CONSTRAINT "zc_id_task_rr_sto-voucher_pkey" PRIMARY KEY (id);
+
+
+
+ALTER TABLE ONLY isahl."zc_id_team-military"
+    ADD CONSTRAINT "zc_id_team-military_pkey" PRIMARY KEY (id);
+
+
+
+ALTER TABLE ONLY isahl."zc_id_team-project"
+    ADD CONSTRAINT "zc_id_team-project_pkey" PRIMARY KEY (id);
 
 
 
@@ -40504,6 +40759,14 @@ CREATE UNIQUE INDEX "uq_zc_id_subj-hierarchy_rr_subordinate_ref_left_ref_right_q
 
 
 
+CREATE UNIQUE INDEX "uq_zc_id_subj-military_rr_position_ref_left_ref_right_qk_period" ON isahl."zc_id_subj-military_rr_position" USING btree (ref_left, ref_right, COALESCE(qk_period, ('-1'::integer)::bigint)) WHERE (deleted_at IS NULL);
+
+
+
+CREATE UNIQUE INDEX "uq_zc_id_subj-military_rr_subordinate_ref_left_ref_right_qk_per" ON isahl."zc_id_subj-military_rr_subordinate" USING btree (ref_left, ref_right, COALESCE(qk_period, ('-1'::integer)::bigint)) WHERE (deleted_at IS NULL);
+
+
+
 CREATE UNIQUE INDEX "uq_zc_id_subj-ministry_rr_servant_ref_left_ref_right_qk_period" ON isahl."zc_id_subj-ministry_rr_servant" USING btree (ref_left, ref_right, COALESCE(qk_period, ('-1'::integer)::bigint)) WHERE (deleted_at IS NULL);
 
 
@@ -40545,6 +40808,14 @@ CREATE UNIQUE INDEX "uq_zc_id_subj-post_rr_view_ref_left_ref_right_qk_period" ON
 
 
 CREATE UNIQUE INDEX "uq_zc_id_subj-sovereign_rr_ministry_ref_left_ref_right_qk_perio" ON isahl."zc_id_subj-sovereign_rr_ministry" USING btree (ref_left, ref_right, COALESCE(qk_period, ('-1'::integer)::bigint)) WHERE (deleted_at IS NULL);
+
+
+
+CREATE UNIQUE INDEX "uq_zc_id_subj-team_rr_equipment_ref_left_ref_right_qk_period" ON isahl."zc_id_subj-team_rr_equipment" USING btree (ref_left, ref_right, COALESCE(qk_period, ('-1'::integer)::bigint)) WHERE (deleted_at IS NULL);
+
+
+
+CREATE UNIQUE INDEX "uq_zc_id_subj-team_rr_member_ref_left_ref_right_qk_period" ON isahl."zc_id_subj-team_rr_member" USING btree (ref_left, ref_right, COALESCE(qk_period, ('-1'::integer)::bigint)) WHERE (deleted_at IS NULL);
 
 
 
@@ -40654,6 +40925,7 @@ ALTER TABLE ONLY isahl."zc_id_cate-series" ALTER COLUMN id SET DEFAULT isahl.gen
 ALTER TABLE ONLY isahl."zc_id_cate-sto-title" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((54)::bigint);
 ALTER TABLE ONLY isahl."zc_id_cate-subject" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((55)::bigint);
 ALTER TABLE ONLY isahl."zc_id_cate-tax-title" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((56)::bigint);
+ALTER TABLE ONLY isahl."zc_id_cate-team-orga-rlsp" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((620)::bigint);
 ALTER TABLE ONLY isahl."zc_id_cate-tracking" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((58)::bigint);
 ALTER TABLE ONLY isahl."zc_id_cate-traffic" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((59)::bigint);
 ALTER TABLE ONLY isahl."zc_id_cate-training" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((60)::bigint);
@@ -41232,6 +41504,7 @@ ALTER TABLE ONLY isahl."zc_id_subj-group" ALTER COLUMN id SET DEFAULT isahl.gen_
 ALTER TABLE ONLY isahl."zc_id_subj-group_rr_project" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((374)::bigint);
 ALTER TABLE ONLY isahl."zc_id_subj-hierarchy" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_subj-hierarchy_rr_subordinate" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((375)::bigint);
+ALTER TABLE ONLY isahl."zc_id_subj-military_rr_position" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((625)::bigint);
 ALTER TABLE ONLY isahl."zc_id_subj-org_rr_employee" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((377)::bigint);
 ALTER TABLE ONLY isahl."zc_id_subj-org_rr_member" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((378)::bigint);
 ALTER TABLE ONLY isahl."zc_id_subj-org_rr_position" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((379)::bigint);
@@ -41240,6 +41513,9 @@ ALTER TABLE ONLY isahl."zc_id_subj-position" ALTER COLUMN id SET DEFAULT isahl.g
 ALTER TABLE ONLY isahl."zc_id_subj-post_rr_employee" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((381)::bigint);
 ALTER TABLE ONLY isahl."zc_id_subj-post_rr_view" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((382)::bigint);
 ALTER TABLE ONLY isahl."zc_id_subj-sovereign" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
+ALTER TABLE ONLY isahl."zc_id_subj-team" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
+ALTER TABLE ONLY isahl."zc_id_subj-team_rr_equipment" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((629)::bigint);
+ALTER TABLE ONLY isahl."zc_id_subj-team_rr_member" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((627)::bigint);
 ALTER TABLE ONLY isahl."zc_id_task-counting" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_task-design" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_task-develop" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
@@ -41613,6 +41889,8 @@ ALTER TABLE ONLY isahl."zc_id_storage_r_cnt-status" ALTER COLUMN id SET DEFAULT 
 ALTER TABLE ONLY isahl."zc_id_subj-country" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_subj-employee_r_employ-status" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((570)::bigint);
 ALTER TABLE ONLY isahl."zc_id_subj-group_rr_member" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((571)::bigint);
+ALTER TABLE ONLY isahl."zc_id_subj-military" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
+ALTER TABLE ONLY isahl."zc_id_subj-military_rr_subordinate" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((623)::bigint);
 ALTER TABLE ONLY isahl."zc_id_subj-ministry_rr_subordinate" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((572)::bigint);
 ALTER TABLE ONLY isahl."zc_id_subj-org" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_subj-org_rr_subordinate" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((573)::bigint);
@@ -41622,6 +41900,7 @@ ALTER TABLE ONLY isahl."zc_id_task-mili-covering" ALTER COLUMN id SET DEFAULT is
 ALTER TABLE ONLY isahl."zc_id_task-mili-seize" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_task-mili-suppressive" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_task-mili-terminate" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
+ALTER TABLE ONLY isahl."zc_id_team-project" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_tick-admission" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_tick-discount" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_tick-lading" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
@@ -41674,6 +41953,7 @@ ALTER TABLE ONLY isahl."zc_id_law-common-holding" ALTER COLUMN id SET DEFAULT is
 ALTER TABLE ONLY isahl."zc_id_law-common-title" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_law-intl-part" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_leve-group_member" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((587)::bigint);
+ALTER TABLE ONLY isahl."zc_id_leve-mili-org" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((634)::bigint);
 ALTER TABLE ONLY isahl."zc_id_leve-org" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((588)::bigint);
 ALTER TABLE ONLY isahl."zc_id_leve-post-resp" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((589)::bigint);
 ALTER TABLE ONLY isahl."zc_id_orga-department" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
@@ -41734,6 +42014,7 @@ ALTER TABLE ONLY isahl."zc_id_prod-weapon-purchase" ALTER COLUMN id SET DEFAULT 
 ALTER TABLE ONLY isahl."zc_id_prod-weapon-request" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_prod-weapon-sales" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_stat-sto-voucher_rr_order" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((592)::bigint);
+ALTER TABLE ONLY isahl."zc_id_team-military" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_order_rr_contract" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((590)::bigint);
 ALTER TABLE ONLY isahl."zc_id_order_rr_foreign" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((591)::bigint);
 ALTER TABLE ONLY isahl."zc_id_bank-commercial" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
@@ -41769,6 +42050,7 @@ ALTER TABLE ONLY isahl."zc_id_prod-prj_vcs_file-sales" ALTER COLUMN id SET DEFAU
 ALTER TABLE ONLY isahl."zc_id_prod-trademark-sales" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_prod-tsp_land-license-sales" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_prod-type_cert-sales" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
+ALTER TABLE ONLY isahl."zc_id_subj-mili-ministry" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_subj-ministry" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_order_rr_demand" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((593)::bigint);
 ALTER TABLE ONLY isahl."zc_id_bank-central" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();

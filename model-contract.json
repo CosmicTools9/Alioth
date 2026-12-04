@@ -47,6 +47,7 @@
     "zc_id_cate-sto-title": 4,
     "zc_id_cate-subject": 2,
     "zc_id_cate-tax-title": 15,
+    "zc_id_cate-team-orga-rlsp": 0,
     "zc_id_cate-testing": 8,
     "zc_id_cate-tracking": 8,
     "zc_id_cate-traffic": 3,
@@ -96,6 +97,7 @@
     "zc_id_leve-kpi": 0,
     "zc_id_leve-log": 0,
     "zc_id_leve-loyalty": 0,
+    "zc_id_leve-mili-org": 0,
     "zc_id_leve-org": 4,
     "zc_id_leve-plan": 0,
     "zc_id_leve-post-resp": 0,
@@ -304,7 +306,7 @@
     "zc_id_unit-weight": 7,
     "zc_id_unit-working": 3
   },
-  "published_at": "2026-12-03T11:59:51.867137+00:00",
+  "published_at": "2026-12-04T02:56:02.156244+00:00",
   "row_layer": {
     "zc_id_cate-inv-title": "carry",
     "zc_id_cate-ope-title": "carry",
@@ -381,6 +383,7 @@
     "zc_id_cate-sto-title",
     "zc_id_cate-subject",
     "zc_id_cate-tax-title",
+    "zc_id_cate-team-orga-rlsp",
     "zc_id_cate-testing",
     "zc_id_cate-tracking",
     "zc_id_cate-traffic",
@@ -430,6 +433,7 @@
     "zc_id_leve-kpi",
     "zc_id_leve-log",
     "zc_id_leve-loyalty",
+    "zc_id_leve-mili-org",
     "zc_id_leve-org",
     "zc_id_leve-plan",
     "zc_id_leve-post-resp",
@@ -638,5 +642,5 @@
     "zc_id_unit-weight",
     "zc_id_unit-working"
   ],
-  "version": "v10.1.10"
+  "version": "v10.1.11"
 }

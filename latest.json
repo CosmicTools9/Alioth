@@ -7,19 +7,19 @@
     },
     {
       "name": "002_isahl_tables.sql",
-      "size_bytes": 1135947
+      "size_bytes": 1143787
     },
     {
       "name": "model-contract.json",
-      "size_bytes": 18240
+      "size_bytes": 18366
     },
     {
       "name": "seed-dimensions.meta.json",
-      "size_bytes": 8591
+      "size_bytes": 8653
     },
     {
       "name": "seed-dimensions.sql",
-      "size_bytes": 1406868
+      "size_bytes": 1406874
     },
     {
       "name": "seed-model-contract.sql",
@@ -27,7 +27,7 @@
     }
   ],
   "pg_dump_version": "pg_dump (PostgreSQL) 18.7 (Homebrew)",
-  "published_at": "2026-12-03T11:59:51.867137+00:00",
+  "published_at": "2026-12-04T02:56:02.156244+00:00",
   "tables": {
     "zc_id_cate-acc-title": 13,
     "zc_id_cate-agent": 0,
@@ -76,6 +76,7 @@
     "zc_id_cate-sto-title": 4,
     "zc_id_cate-subject": 2,
     "zc_id_cate-tax-title": 15,
+    "zc_id_cate-team-orga-rlsp": 0,
     "zc_id_cate-testing": 8,
     "zc_id_cate-tracking": 8,
     "zc_id_cate-traffic": 3,
@@ -125,6 +126,7 @@
     "zc_id_leve-kpi": 0,
     "zc_id_leve-log": 0,
     "zc_id_leve-loyalty": 0,
+    "zc_id_leve-mili-org": 0,
     "zc_id_leve-org": 4,
     "zc_id_leve-plan": 0,
     "zc_id_leve-post-resp": 0,
@@ -333,5 +335,5 @@
     "zc_id_unit-weight": 7,
     "zc_id_unit-working": 3
   },
-  "version": "v10.1.10"
+  "version": "v10.1.11"
 }
