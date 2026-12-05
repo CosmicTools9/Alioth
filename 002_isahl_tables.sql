@@ -573,13 +573,96 @@ BEGIN
             ('zc_id_stan-fin-gaap'::text, 'carry'::text, NULL::text, NULL::text, false),
             ('zc_id_stan-fin-ifrs'::text, 'carry'::text, NULL::text, NULL::text, false),
             ('zc_id_stat-trade_order'::text, 'abstract'::text, NULL::text, NULL::text, false),
-            ('zc_id_status'::text, NULL::text, NULL::text, NULL::text, true),
+            ('zc_id_status'::text, NULL::text, 'namespace'::text, '状态字典族降级为 namespace 级：行供给归各 ns 种子链路（2026-12-05 用户裁决）'::text, false),
             ('zc_id_stor-account'::text, 'carry'::text, NULL::text, NULL::text, false),
-            ('zc_id_stus-container'::text, 'carry'::text, NULL::text, NULL::text, false),
-            ('zc_id_stus-duty'::text, NULL::text, 'model'::text, NULL::text, false),
-            ('zc_id_stus-org'::text, 'abstract'::text, NULL::text, NULL::text, false),
-            ('zc_id_stus-storage'::text, 'carry'::text, NULL::text, NULL::text, false),
-            ('zc_id_stus-trade'::text, 'carry'::text, NULL::text, NULL::text, false),
+            ('zc_id_stus-account'::text, NULL::text, 'namespace'::text, '状态字典族降级为 namespace 级：行供给归各 ns 种子链路（2026-12-05 用户裁决）'::text, false),
+            ('zc_id_stus-agent'::text, NULL::text, 'namespace'::text, '状态字典族降级为 namespace 级：行供给归各 ns 种子链路（2026-12-05 用户裁决）'::text, false),
+            ('zc_id_stus-agreement'::text, NULL::text, 'namespace'::text, '状态字典族降级为 namespace 级：行供给归各 ns 种子链路（2026-12-05 用户裁决）'::text, false),
+            ('zc_id_stus-approve'::text, NULL::text, 'namespace'::text, '状态字典族降级为 namespace 级：行供给归各 ns 种子链路（2026-12-05 用户裁决）'::text, false),
+            ('zc_id_stus-audit'::text, NULL::text, 'namespace'::text, '状态字典族降级为 namespace 级：行供给归各 ns 种子链路（2026-12-05 用户裁决）'::text, false),
+            ('zc_id_stus-bill'::text, NULL::text, 'namespace'::text, '状态字典族降级为 namespace 级：行供给归各 ns 种子链路（2026-12-05 用户裁决）'::text, false),
+            ('zc_id_stus-billing'::text, NULL::text, 'namespace'::text, '状态字典族降级为 namespace 级：行供给归各 ns 种子链路（2026-12-05 用户裁决）'::text, false),
+            ('zc_id_stus-billing_verify'::text, NULL::text, 'namespace'::text, '状态字典族降级为 namespace 级：行供给归各 ns 种子链路（2026-12-05 用户裁决）'::text, false),
+            ('zc_id_stus-bin_location'::text, NULL::text, 'namespace'::text, '状态字典族降级为 namespace 级：行供给归各 ns 种子链路（2026-12-05 用户裁决）'::text, false),
+            ('zc_id_stus-bom'::text, NULL::text, 'namespace'::text, '状态字典族降级为 namespace 级：行供给归各 ns 种子链路（2026-12-05 用户裁决）'::text, false),
+            ('zc_id_stus-certification'::text, NULL::text, 'namespace'::text, '状态字典族降级为 namespace 级：行供给归各 ns 种子链路（2026-12-05 用户裁决）'::text, false),
+            ('zc_id_stus-channel'::text, NULL::text, 'namespace'::text, '状态字典族降级为 namespace 级：行供给归各 ns 种子链路（2026-12-05 用户裁决）'::text, false),
+            ('zc_id_stus-collect'::text, NULL::text, 'namespace'::text, '状态字典族降级为 namespace 级：行供给归各 ns 种子链路（2026-12-05 用户裁决）'::text, false),
+            ('zc_id_stus-commit'::text, NULL::text, 'namespace'::text, '状态字典族降级为 namespace 级：行供给归各 ns 种子链路（2026-12-05 用户裁决）'::text, false),
+            ('zc_id_stus-contact_infos'::text, NULL::text, 'namespace'::text, '状态字典族降级为 namespace 级：行供给归各 ns 种子链路（2026-12-05 用户裁决）'::text, false),
+            ('zc_id_stus-contacts'::text, NULL::text, 'namespace'::text, '状态字典族降级为 namespace 级：行供给归各 ns 种子链路（2026-12-05 用户裁决）'::text, false),
+            ('zc_id_stus-container'::text, 'carry'::text, 'namespace'::text, '状态字典族降级为 namespace 级：行供给归各 ns 种子链路（2026-12-05 用户裁决）'::text, false),
+            ('zc_id_stus-contract'::text, NULL::text, 'namespace'::text, '状态字典族降级为 namespace 级：行供给归各 ns 种子链路（2026-12-05 用户裁决）'::text, false),
+            ('zc_id_stus-counting'::text, NULL::text, 'namespace'::text, '状态字典族降级为 namespace 级：行供给归各 ns 种子链路（2026-12-05 用户裁决）'::text, false),
+            ('zc_id_stus-country'::text, NULL::text, 'namespace'::text, '状态字典族降级为 namespace 级：行供给归各 ns 种子链路（2026-12-05 用户裁决）'::text, false),
+            ('zc_id_stus-department'::text, NULL::text, 'namespace'::text, '状态字典族降级为 namespace 级：行供给归各 ns 种子链路（2026-12-05 用户裁决）'::text, false),
+            ('zc_id_stus-detail'::text, NULL::text, 'namespace'::text, '状态字典族降级为 namespace 级：行供给归各 ns 种子链路（2026-12-05 用户裁决）'::text, false),
+            ('zc_id_stus-device'::text, NULL::text, 'namespace'::text, '状态字典族降级为 namespace 级：行供给归各 ns 种子链路（2026-12-05 用户裁决）'::text, false),
+            ('zc_id_stus-duty'::text, NULL::text, 'namespace'::text, '状态字典族降级为 namespace 级：行供给归各 ns 种子链路（2026-12-05 用户裁决）'::text, false),
+            ('zc_id_stus-employ'::text, NULL::text, 'namespace'::text, '状态字典族降级为 namespace 级：行供给归各 ns 种子链路（2026-12-05 用户裁决）'::text, false),
+            ('zc_id_stus-entity'::text, NULL::text, 'namespace'::text, '状态字典族降级为 namespace 级：行供给归各 ns 种子链路（2026-12-05 用户裁决）'::text, false),
+            ('zc_id_stus-event'::text, NULL::text, 'namespace'::text, '状态字典族降级为 namespace 级：行供给归各 ns 种子链路（2026-12-05 用户裁决）'::text, false),
+            ('zc_id_stus-file'::text, NULL::text, 'namespace'::text, '状态字典族降级为 namespace 级：行供给归各 ns 种子链路（2026-12-05 用户裁决）'::text, false),
+            ('zc_id_stus-identity'::text, NULL::text, 'namespace'::text, '状态字典族降级为 namespace 级：行供给归各 ns 种子链路（2026-12-05 用户裁决）'::text, false),
+            ('zc_id_stus-inspection'::text, NULL::text, 'namespace'::text, '状态字典族降级为 namespace 级：行供给归各 ns 种子链路（2026-12-05 用户裁决）'::text, false),
+            ('zc_id_stus-inv-voucher'::text, NULL::text, 'namespace'::text, '状态字典族降级为 namespace 级：行供给归各 ns 种子链路（2026-12-05 用户裁决）'::text, false),
+            ('zc_id_stus-inventory'::text, NULL::text, 'namespace'::text, '状态字典族降级为 namespace 级：行供给归各 ns 种子链路（2026-12-05 用户裁决）'::text, false),
+            ('zc_id_stus-invoice_issue'::text, NULL::text, 'namespace'::text, '状态字典族降级为 namespace 级：行供给归各 ns 种子链路（2026-12-05 用户裁决）'::text, false),
+            ('zc_id_stus-invoice_verify'::text, NULL::text, 'namespace'::text, '状态字典族降级为 namespace 级：行供给归各 ns 种子链路（2026-12-05 用户裁决）'::text, false),
+            ('zc_id_stus-iot'::text, NULL::text, 'namespace'::text, '状态字典族降级为 namespace 级：行供给归各 ns 种子链路（2026-12-05 用户裁决）'::text, false),
+            ('zc_id_stus-legal_person'::text, NULL::text, 'namespace'::text, '状态字典族降级为 namespace 级：行供给归各 ns 种子链路（2026-12-05 用户裁决）'::text, false),
+            ('zc_id_stus-license'::text, NULL::text, 'namespace'::text, '状态字典族降级为 namespace 级：行供给归各 ns 种子链路（2026-12-05 用户裁决）'::text, false),
+            ('zc_id_stus-lock'::text, NULL::text, 'namespace'::text, '状态字典族降级为 namespace 级：行供给归各 ns 种子链路（2026-12-05 用户裁决）'::text, false),
+            ('zc_id_stus-marital'::text, NULL::text, 'namespace'::text, '状态字典族降级为 namespace 级：行供给归各 ns 种子链路（2026-12-05 用户裁决）'::text, false),
+            ('zc_id_stus-message'::text, NULL::text, 'namespace'::text, '状态字典族降级为 namespace 级：行供给归各 ns 种子链路（2026-12-05 用户裁决）'::text, false),
+            ('zc_id_stus-mili-attack'::text, NULL::text, 'namespace'::text, '状态字典族降级为 namespace 级：行供给归各 ns 种子链路（2026-12-05 用户裁决）'::text, false),
+            ('zc_id_stus-mili-command'::text, NULL::text, 'namespace'::text, '状态字典族降级为 namespace 级：行供给归各 ns 种子链路（2026-12-05 用户裁决）'::text, false),
+            ('zc_id_stus-mili-objective'::text, NULL::text, 'namespace'::text, '状态字典族降级为 namespace 级：行供给归各 ns 种子链路（2026-12-05 用户裁决）'::text, false),
+            ('zc_id_stus-mili-observation'::text, NULL::text, 'namespace'::text, '状态字典族降级为 namespace 级：行供给归各 ns 种子链路（2026-12-05 用户裁决）'::text, false),
+            ('zc_id_stus-mili-plan'::text, NULL::text, 'namespace'::text, '状态字典族降级为 namespace 级：行供给归各 ns 种子链路（2026-12-05 用户裁决）'::text, false),
+            ('zc_id_stus-mili-resource'::text, NULL::text, 'namespace'::text, '状态字典族降级为 namespace 级：行供给归各 ns 种子链路（2026-12-05 用户裁决）'::text, false),
+            ('zc_id_stus-mili-target'::text, NULL::text, 'namespace'::text, '状态字典族降级为 namespace 级：行供给归各 ns 种子链路（2026-12-05 用户裁决）'::text, false),
+            ('zc_id_stus-ministry'::text, NULL::text, 'namespace'::text, '状态字典族降级为 namespace 级：行供给归各 ns 种子链路（2026-12-05 用户裁决）'::text, false),
+            ('zc_id_stus-natural'::text, NULL::text, 'namespace'::text, '状态字典族降级为 namespace 级：行供给归各 ns 种子链路（2026-12-05 用户裁决）'::text, false),
+            ('zc_id_stus-operation'::text, NULL::text, 'namespace'::text, '状态字典族降级为 namespace 级：行供给归各 ns 种子链路（2026-12-05 用户裁决）'::text, false),
+            ('zc_id_stus-org'::text, 'abstract'::text, 'namespace'::text, '状态字典族降级为 namespace 级：行供给归各 ns 种子链路（2026-12-05 用户裁决）'::text, false),
+            ('zc_id_stus-payment'::text, NULL::text, 'namespace'::text, '状态字典族降级为 namespace 级：行供给归各 ns 种子链路（2026-12-05 用户裁决）'::text, false),
+            ('zc_id_stus-place'::text, NULL::text, 'namespace'::text, '状态字典族降级为 namespace 级：行供给归各 ns 种子链路（2026-12-05 用户裁决）'::text, false),
+            ('zc_id_stus-plan'::text, NULL::text, 'namespace'::text, '状态字典族降级为 namespace 级：行供给归各 ns 种子链路（2026-12-05 用户裁决）'::text, false),
+            ('zc_id_stus-position'::text, NULL::text, 'namespace'::text, '状态字典族降级为 namespace 级：行供给归各 ns 种子链路（2026-12-05 用户裁决）'::text, false),
+            ('zc_id_stus-pricing'::text, NULL::text, 'namespace'::text, '状态字典族降级为 namespace 级：行供给归各 ns 种子链路（2026-12-05 用户裁决）'::text, false),
+            ('zc_id_stus-process'::text, NULL::text, 'namespace'::text, '状态字典族降级为 namespace 级：行供给归各 ns 种子链路（2026-12-05 用户裁决）'::text, false),
+            ('zc_id_stus-prod-made'::text, NULL::text, 'namespace'::text, '状态字典族降级为 namespace 级：行供给归各 ns 种子链路（2026-12-05 用户裁决）'::text, false),
+            ('zc_id_stus-prod-purchase'::text, NULL::text, 'namespace'::text, '状态字典族降级为 namespace 级：行供给归各 ns 种子链路（2026-12-05 用户裁决）'::text, false),
+            ('zc_id_stus-prod-request'::text, NULL::text, 'namespace'::text, '状态字典族降级为 namespace 级：行供给归各 ns 种子链路（2026-12-05 用户裁决）'::text, false),
+            ('zc_id_stus-prod-sales'::text, NULL::text, 'namespace'::text, '状态字典族降级为 namespace 级：行供给归各 ns 种子链路（2026-12-05 用户裁决）'::text, false),
+            ('zc_id_stus-production'::text, NULL::text, 'namespace'::text, '状态字典族降级为 namespace 级：行供给归各 ns 种子链路（2026-12-05 用户裁决）'::text, false),
+            ('zc_id_stus-project'::text, NULL::text, 'namespace'::text, '状态字典族降级为 namespace 级：行供给归各 ns 种子链路（2026-12-05 用户裁决）'::text, false),
+            ('zc_id_stus-protocol'::text, NULL::text, 'namespace'::text, '状态字典族降级为 namespace 级：行供给归各 ns 种子链路（2026-12-05 用户裁决）'::text, false),
+            ('zc_id_stus-purchase'::text, NULL::text, 'namespace'::text, '状态字典族降级为 namespace 级：行供给归各 ns 种子链路（2026-12-05 用户裁决）'::text, false),
+            ('zc_id_stus-repository'::text, NULL::text, 'namespace'::text, '状态字典族降级为 namespace 级：行供给归各 ns 种子链路（2026-12-05 用户裁决）'::text, false),
+            ('zc_id_stus-retail'::text, NULL::text, 'namespace'::text, '状态字典族降级为 namespace 级：行供给归各 ns 种子链路（2026-12-05 用户裁决）'::text, false),
+            ('zc_id_stus-review'::text, NULL::text, 'namespace'::text, '状态字典族降级为 namespace 级：行供给归各 ns 种子链路（2026-12-05 用户裁决）'::text, false),
+            ('zc_id_stus-service'::text, NULL::text, 'namespace'::text, '状态字典族降级为 namespace 级：行供给归各 ns 种子链路（2026-12-05 用户裁决）'::text, false),
+            ('zc_id_stus-smt-voucher'::text, NULL::text, 'namespace'::text, '状态字典族降级为 namespace 级：行供给归各 ns 种子链路（2026-12-05 用户裁决）'::text, false),
+            ('zc_id_stus-standard'::text, NULL::text, 'namespace'::text, '状态字典族降级为 namespace 级：行供给归各 ns 种子链路（2026-12-05 用户裁决）'::text, false),
+            ('zc_id_stus-statement'::text, NULL::text, 'namespace'::text, '状态字典族降级为 namespace 级：行供给归各 ns 种子链路（2026-12-05 用户裁决）'::text, false),
+            ('zc_id_stus-storage'::text, 'carry'::text, 'namespace'::text, '状态字典族降级为 namespace 级：行供给归各 ns 种子链路（2026-12-05 用户裁决）'::text, false),
+            ('zc_id_stus-subject'::text, NULL::text, 'namespace'::text, '状态字典族降级为 namespace 级：行供给归各 ns 种子链路（2026-12-05 用户裁决）'::text, false),
+            ('zc_id_stus-supranational'::text, NULL::text, 'namespace'::text, '状态字典族降级为 namespace 级：行供给归各 ns 种子链路（2026-12-05 用户裁决）'::text, false),
+            ('zc_id_stus-task'::text, NULL::text, 'namespace'::text, '状态字典族降级为 namespace 级：行供给归各 ns 种子链路（2026-12-05 用户裁决）'::text, false),
+            ('zc_id_stus-template'::text, NULL::text, 'namespace'::text, '状态字典族降级为 namespace 级：行供给归各 ns 种子链路（2026-12-05 用户裁决）'::text, false),
+            ('zc_id_stus-threads'::text, NULL::text, 'namespace'::text, '状态字典族降级为 namespace 级：行供给归各 ns 种子链路（2026-12-05 用户裁决）'::text, false),
+            ('zc_id_stus-ticket'::text, NULL::text, 'namespace'::text, '状态字典族降级为 namespace 级：行供给归各 ns 种子链路（2026-12-05 用户裁决）'::text, false),
+            ('zc_id_stus-ticket_verify'::text, NULL::text, 'namespace'::text, '状态字典族降级为 namespace 级：行供给归各 ns 种子链路（2026-12-05 用户裁决）'::text, false),
+            ('zc_id_stus-tracking_log'::text, NULL::text, 'namespace'::text, '状态字典族降级为 namespace 级：行供给归各 ns 种子链路（2026-12-05 用户裁决）'::text, false),
+            ('zc_id_stus-tracking_transport'::text, NULL::text, 'namespace'::text, '状态字典族降级为 namespace 级：行供给归各 ns 种子链路（2026-12-05 用户裁决）'::text, false),
+            ('zc_id_stus-trade'::text, 'carry'::text, 'namespace'::text, '状态字典族降级为 namespace 级：行供给归各 ns 种子链路（2026-12-05 用户裁决）'::text, false),
+            ('zc_id_stus-training'::text, NULL::text, 'namespace'::text, '状态字典族降级为 namespace 级：行供给归各 ns 种子链路（2026-12-05 用户裁决）'::text, false),
+            ('zc_id_stus-tsk_verify'::text, NULL::text, 'namespace'::text, '状态字典族降级为 namespace 级：行供给归各 ns 种子链路（2026-12-05 用户裁决）'::text, false),
+            ('zc_id_stus-vehicle'::text, NULL::text, 'namespace'::text, '状态字典族降级为 namespace 级：行供给归各 ns 种子链路（2026-12-05 用户裁决）'::text, false),
+            ('zc_id_stus-version'::text, NULL::text, 'namespace'::text, '状态字典族降级为 namespace 级：行供给归各 ns 种子链路（2026-12-05 用户裁决）'::text, false),
+            ('zc_id_stus-vessel'::text, NULL::text, 'namespace'::text, '状态字典族降级为 namespace 级：行供给归各 ns 种子链路（2026-12-05 用户裁决）'::text, false),
             ('zc_id_subj-employee'::text, 'carry'::text, NULL::text, NULL::text, false),
             ('zc_id_subj-ministry'::text, 'carry'::text, NULL::text, NULL::text, false),
             ('zc_id_subj-org'::text, 'carry'::text, NULL::text, NULL::text, false),
@@ -1594,6 +1677,204 @@ INHERITS (isahl.zc_id_lifecycle);
 
 
 
+CREATE TABLE isahl.zc_id_version (
+    created_at timestamp with time zone DEFAULT now() NOT NULL,
+    updated_at timestamp with time zone DEFAULT now() NOT NULL,
+    id bigint NOT NULL,
+    created_by_id bigint,
+    updated_by_id bigint,
+    notice text,
+    t_color_ text,
+    code text,
+    o_number text,
+    comments text,
+    projection text,
+    _f_ text,
+    _t_ text,
+    dk_scene bigint,
+    dk_factor bigint,
+    dk_function bigint,
+    tpl_id bigint,
+    tk_version bigint,
+    tk_batch_no bigint,
+    fk_previous bigint,
+    ck_branch bigint
+)
+INHERITS (isahl.zc_id_lifecycle);
+
+
+
+CREATE TABLE isahl.zc_id_production (
+    created_at timestamp with time zone DEFAULT now() NOT NULL,
+    updated_at timestamp with time zone DEFAULT now() NOT NULL,
+    id bigint NOT NULL,
+    created_by_id bigint,
+    updated_by_id bigint,
+    notice text,
+    t_color_ text,
+    code text,
+    o_number text,
+    comments text,
+    projection text,
+    _f_ text,
+    _t_ text,
+    dk_scene bigint,
+    dk_factor bigint,
+    dk_function bigint,
+    tpl_id bigint,
+    tk_version bigint,
+    tk_batch_no bigint,
+    fk_previous bigint,
+    ck_branch bigint,
+    timeline jsonb,
+    p_number text,
+    "fk_subj-demand" bigint,
+    "fk_subj-provider" bigint,
+    qk_price bigint,
+    fk_process bigint,
+    sk_currency bigint,
+    ck_variant bigint
+)
+INHERITS (isahl.zc_id_version, isahl."zc_id_proc-context");
+
+
+
+CREATE TABLE isahl."zc_id_prod-payload" (
+    created_at timestamp with time zone DEFAULT now() NOT NULL,
+    updated_at timestamp with time zone DEFAULT now() NOT NULL,
+    id bigint NOT NULL,
+    created_by_id bigint,
+    updated_by_id bigint,
+    notice text,
+    t_color_ text,
+    code text,
+    o_number text,
+    comments text,
+    projection text,
+    _f_ text,
+    _t_ text,
+    dk_scene bigint,
+    dk_factor bigint,
+    dk_function bigint,
+    tpl_id bigint,
+    tk_version bigint,
+    tk_batch_no bigint,
+    fk_previous bigint,
+    ck_branch bigint,
+    p_number text,
+    "fk_subj-demand" bigint,
+    "fk_subj-provider" bigint,
+    qk_price bigint,
+    fk_process bigint,
+    sk_currency bigint,
+    qk_length bigint,
+    qk_width bigint,
+    qk_height bigint,
+    qk_volume bigint,
+    qk_weight bigint
+)
+INHERITS (isahl.zc_id_production);
+
+
+
+CREATE TABLE isahl."zc_id_prod-ammunition" (
+    created_at timestamp with time zone DEFAULT now() CONSTRAINT zc_id_production_created_at_not_null NOT NULL,
+    updated_at timestamp with time zone DEFAULT now() CONSTRAINT zc_id_production_updated_at_not_null NOT NULL,
+    id bigint NOT NULL,
+    created_by_id bigint,
+    updated_by_id bigint,
+    notice text,
+    t_color_ text,
+    deleted_at timestamp with time zone,
+    deleted_by_id bigint,
+    operated_by_id bigint,
+    code text,
+    o_number text,
+    comments text,
+    ak_benefit_user bigint[],
+    ak_permit_user bigint[],
+    ak_access_user bigint[],
+    projection text,
+    _f_ text,
+    _t_ text,
+    dk_scene bigint,
+    dk_factor bigint,
+    dk_function bigint,
+    tpl_id bigint,
+    ak_source bigint[],
+    tk_version bigint,
+    tk_batch_no bigint,
+    fk_previous bigint,
+    ck_branch bigint,
+    timeline jsonb,
+    ak_attachment bigint[],
+    p_number text,
+    "fk_subj-demand" bigint,
+    "fk_subj-provider" bigint,
+    qk_price bigint,
+    fk_process bigint,
+    sk_currency bigint,
+    ck_variant bigint,
+    qk_length bigint,
+    qk_width bigint,
+    qk_height bigint,
+    qk_volume bigint,
+    qk_weight bigint,
+    ck_category bigint
+)
+INHERITS (isahl."zc_id_prod-payload");
+
+
+
+CREATE TABLE isahl."zc_id_ammo-cartridge" (
+    created_at timestamp with time zone DEFAULT now() CONSTRAINT zc_id_lifecycle_created_at_not_null NOT NULL,
+    updated_at timestamp with time zone DEFAULT now() CONSTRAINT zc_id_lifecycle_updated_at_not_null NOT NULL,
+    id bigint NOT NULL,
+    created_by_id bigint,
+    updated_by_id bigint,
+    notice text,
+    t_color_ text,
+    deleted_at timestamp with time zone,
+    deleted_by_id bigint,
+    operated_by_id bigint,
+    code text,
+    o_number text,
+    comments text,
+    ak_benefit_user bigint[],
+    ak_permit_user bigint[],
+    ak_access_user bigint[],
+    projection text,
+    _f_ text,
+    _t_ text,
+    dk_scene bigint,
+    dk_factor bigint,
+    dk_function bigint,
+    tpl_id bigint,
+    ak_source bigint[],
+    tk_version bigint,
+    tk_batch_no bigint,
+    fk_previous bigint,
+    ck_branch bigint,
+    timeline jsonb,
+    ak_attachment bigint[],
+    p_number text,
+    "fk_subj-demand" bigint,
+    "fk_subj-provider" bigint,
+    qk_price bigint,
+    fk_process bigint,
+    sk_currency bigint,
+    ck_variant bigint,
+    qk_length bigint,
+    qk_width bigint,
+    qk_height bigint,
+    qk_volume bigint,
+    qk_weight bigint,
+    ck_category bigint
+)
+INHERITS (isahl."zc_id_prod-ammunition");
+
+
+
 CREATE TABLE isahl.zc_id_event (
     created_at timestamp with time zone DEFAULT now() NOT NULL,
     updated_at timestamp with time zone DEFAULT now() NOT NULL,
@@ -2486,33 +2767,6 @@ CREATE TABLE isahl."zc_id_bank-commercial" (
     fk_representative bigint
 )
 INHERITS (isahl."zc_id_subj-bank", isahl."zc_id_orga-legal");
-
-
-
-CREATE TABLE isahl.zc_id_version (
-    created_at timestamp with time zone DEFAULT now() NOT NULL,
-    updated_at timestamp with time zone DEFAULT now() NOT NULL,
-    id bigint NOT NULL,
-    created_by_id bigint,
-    updated_by_id bigint,
-    notice text,
-    t_color_ text,
-    code text,
-    o_number text,
-    comments text,
-    projection text,
-    _f_ text,
-    _t_ text,
-    dk_scene bigint,
-    dk_factor bigint,
-    dk_function bigint,
-    tpl_id bigint,
-    tk_version bigint,
-    tk_batch_no bigint,
-    fk_previous bigint,
-    ck_branch bigint
-)
-INHERITS (isahl.zc_id_lifecycle);
 
 
 
@@ -4001,6 +4255,13 @@ CREATE TABLE isahl."zc_id_cate-warehouse" (
     comments text,
     enable boolean DEFAULT true,
     c_sort_ bigint
+)
+INHERITS (isahl.zc_id_category);
+
+
+
+CREATE TABLE isahl."zc_id_cate-weapon" (
+    id bigint NOT NULL
 )
 INHERITS (isahl.zc_id_category);
 
@@ -5893,41 +6154,6 @@ CREATE TABLE isahl.zc_id_factor (
     ck_category bigint
 )
 INHERITS (isahl.zc_id_object, isahl.zc_ad_dimension);
-
-
-
-CREATE TABLE isahl.zc_id_production (
-    created_at timestamp with time zone DEFAULT now() NOT NULL,
-    updated_at timestamp with time zone DEFAULT now() NOT NULL,
-    id bigint NOT NULL,
-    created_by_id bigint,
-    updated_by_id bigint,
-    notice text,
-    t_color_ text,
-    code text,
-    o_number text,
-    comments text,
-    projection text,
-    _f_ text,
-    _t_ text,
-    dk_scene bigint,
-    dk_factor bigint,
-    dk_function bigint,
-    tpl_id bigint,
-    tk_version bigint,
-    tk_batch_no bigint,
-    fk_previous bigint,
-    ck_branch bigint,
-    timeline jsonb,
-    p_number text,
-    "fk_subj-demand" bigint,
-    "fk_subj-provider" bigint,
-    qk_price bigint,
-    fk_process bigint,
-    sk_currency bigint,
-    ck_variant bigint
-)
-INHERITS (isahl.zc_id_version, isahl."zc_id_proc-context");
 
 
 
@@ -10679,93 +10905,6 @@ CREATE TABLE isahl."zc_id_prod-air_cert-sales" (
     lk_health bigint
 )
 INHERITS (isahl."zc_id_prod-sales", isahl."zc_id_prod-certificate");
-
-
-
-CREATE TABLE isahl."zc_id_prod-payload" (
-    created_at timestamp with time zone DEFAULT now() NOT NULL,
-    updated_at timestamp with time zone DEFAULT now() NOT NULL,
-    id bigint NOT NULL,
-    created_by_id bigint,
-    updated_by_id bigint,
-    notice text,
-    t_color_ text,
-    code text,
-    o_number text,
-    comments text,
-    projection text,
-    _f_ text,
-    _t_ text,
-    dk_scene bigint,
-    dk_factor bigint,
-    dk_function bigint,
-    tpl_id bigint,
-    tk_version bigint,
-    tk_batch_no bigint,
-    fk_previous bigint,
-    ck_branch bigint,
-    p_number text,
-    "fk_subj-demand" bigint,
-    "fk_subj-provider" bigint,
-    qk_price bigint,
-    fk_process bigint,
-    sk_currency bigint,
-    qk_length bigint,
-    qk_width bigint,
-    qk_height bigint,
-    qk_volume bigint,
-    qk_weight bigint
-)
-INHERITS (isahl.zc_id_production);
-
-
-
-CREATE TABLE isahl."zc_id_prod-ammunition" (
-    created_at timestamp with time zone DEFAULT now() CONSTRAINT zc_id_production_created_at_not_null NOT NULL,
-    updated_at timestamp with time zone DEFAULT now() CONSTRAINT zc_id_production_updated_at_not_null NOT NULL,
-    id bigint NOT NULL,
-    created_by_id bigint,
-    updated_by_id bigint,
-    notice text,
-    t_color_ text,
-    deleted_at timestamp with time zone,
-    deleted_by_id bigint,
-    operated_by_id bigint,
-    code text,
-    o_number text,
-    comments text,
-    ak_benefit_user bigint[],
-    ak_permit_user bigint[],
-    ak_access_user bigint[],
-    projection text,
-    _f_ text,
-    _t_ text,
-    dk_scene bigint,
-    dk_factor bigint,
-    dk_function bigint,
-    tpl_id bigint,
-    ak_source bigint[],
-    tk_version bigint,
-    tk_batch_no bigint,
-    fk_previous bigint,
-    ck_branch bigint,
-    timeline jsonb,
-    ak_attachment bigint[],
-    p_number text,
-    "fk_subj-demand" bigint,
-    "fk_subj-provider" bigint,
-    qk_price bigint,
-    fk_process bigint,
-    sk_currency bigint,
-    ck_variant bigint,
-    qk_length bigint,
-    qk_width bigint,
-    qk_height bigint,
-    qk_volume bigint,
-    qk_weight bigint,
-    ck_category bigint
-)
-INHERITS (isahl."zc_id_prod-payload");
 
 
 
@@ -21952,24 +22091,51 @@ INHERITS (isahl."zc_id_lifecycle_r_rollback-status");
 
 
 
-CREATE TABLE isahl.zc_id_weapon (
-    id bigint NOT NULL
-)
-INHERITS (isahl.zc_id_entity);
-
-
-
 CREATE TABLE isahl."zc_id_weap-arm" (
-    id bigint NOT NULL
+    id bigint NOT NULL,
+    fk_user bigint,
+    tk_version bigint,
+    tk_batch_no bigint,
+    fk_previous bigint,
+    ck_branch bigint,
+    timeline jsonb,
+    p_number text,
+    "fk_subj-demand" bigint,
+    "fk_subj-provider" bigint,
+    qk_price bigint,
+    fk_process bigint,
+    ck_variant bigint,
+    qk_length bigint,
+    qk_width bigint,
+    qk_height bigint,
+    qk_volume bigint,
+    qk_weight bigint
 )
-INHERITS (isahl."zc_id_stor-container", isahl.zc_id_weapon);
+INHERITS (isahl."zc_id_stor-container", isahl."zc_id_prod-weapon");
 
 
 
 CREATE TABLE isahl."zc_id_weap-cannon" (
-    id bigint NOT NULL
+    id bigint NOT NULL,
+    fk_user bigint,
+    tk_version bigint,
+    tk_batch_no bigint,
+    fk_previous bigint,
+    ck_branch bigint,
+    timeline jsonb,
+    p_number text,
+    "fk_subj-demand" bigint,
+    "fk_subj-provider" bigint,
+    qk_price bigint,
+    fk_process bigint,
+    ck_variant bigint,
+    qk_length bigint,
+    qk_width bigint,
+    qk_height bigint,
+    qk_volume bigint,
+    qk_weight bigint
 )
-INHERITS (isahl."zc_id_stor-container", isahl.zc_id_weapon);
+INHERITS (isahl."zc_id_stor-container", isahl."zc_id_prod-weapon");
 
 
 
@@ -22032,7 +22198,7 @@ ALTER TABLE ONLY isahl.zc_id_agreement_r_term ALTER COLUMN updated_at SET DEFAUL
 
 
 
-ALTER TABLE ONLY isahl.zc_id_agreement_r_term ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((263)::bigint);
+ALTER TABLE ONLY isahl.zc_id_agreement_r_term ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((269)::bigint);
 
 
 
@@ -22892,7 +23058,7 @@ ALTER TABLE ONLY isahl."zc_id_cate-testing" ALTER COLUMN updated_at SET DEFAULT 
 
 
 
-ALTER TABLE ONLY isahl."zc_id_cate-testing" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((57)::bigint);
+ALTER TABLE ONLY isahl."zc_id_cate-testing" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((59)::bigint);
 
 
 
@@ -22976,7 +23142,7 @@ ALTER TABLE ONLY isahl."zc_id_cate-tsp" ALTER COLUMN updated_at SET DEFAULT now(
 
 
 
-ALTER TABLE ONLY isahl."zc_id_cate-tsp" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((61)::bigint);
+ALTER TABLE ONLY isahl."zc_id_cate-tsp" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((63)::bigint);
 
 
 
@@ -23025,6 +23191,26 @@ ALTER TABLE ONLY isahl."zc_id_cate-variant" ALTER COLUMN updated_by_id SET DEFAU
 
 
 ALTER TABLE ONLY isahl."zc_id_cate-variant" ALTER COLUMN enable SET DEFAULT true;
+
+
+
+ALTER TABLE ONLY isahl."zc_id_cate-weapon" ALTER COLUMN created_at SET DEFAULT now();
+
+
+
+ALTER TABLE ONLY isahl."zc_id_cate-weapon" ALTER COLUMN updated_at SET DEFAULT now();
+
+
+
+ALTER TABLE ONLY isahl."zc_id_cate-weapon" ALTER COLUMN created_by_id SET DEFAULT '1'::bigint;
+
+
+
+ALTER TABLE ONLY isahl."zc_id_cate-weapon" ALTER COLUMN updated_by_id SET DEFAULT '1'::bigint;
+
+
+
+ALTER TABLE ONLY isahl."zc_id_cate-weapon" ALTER COLUMN enable SET DEFAULT true;
 
 
 
@@ -23408,7 +23594,7 @@ ALTER TABLE ONLY isahl.zc_id_container_rr_device ALTER COLUMN updated_at SET DEF
 
 
 
-ALTER TABLE ONLY isahl.zc_id_container_rr_device ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((282)::bigint);
+ALTER TABLE ONLY isahl.zc_id_container_rr_device ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((289)::bigint);
 
 
 
@@ -23428,7 +23614,7 @@ ALTER TABLE ONLY isahl.zc_id_contract_rr_agreement ALTER COLUMN updated_at SET D
 
 
 
-ALTER TABLE ONLY isahl.zc_id_contract_rr_agreement ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((284)::bigint);
+ALTER TABLE ONLY isahl.zc_id_contract_rr_agreement ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((291)::bigint);
 
 
 
@@ -23472,7 +23658,7 @@ ALTER TABLE ONLY isahl.zc_id_contract_rr_standard ALTER COLUMN updated_at SET DE
 
 
 
-ALTER TABLE ONLY isahl.zc_id_contract_rr_standard ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((288)::bigint);
+ALTER TABLE ONLY isahl.zc_id_contract_rr_standard ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((295)::bigint);
 
 
 
@@ -23932,7 +24118,7 @@ ALTER TABLE ONLY isahl."zc_id_form-billing" ALTER COLUMN updated_at SET DEFAULT 
 
 
 
-ALTER TABLE ONLY isahl."zc_id_form-billing" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((412)::bigint);
+ALTER TABLE ONLY isahl."zc_id_form-billing" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((423)::bigint);
 
 
 
@@ -23944,7 +24130,7 @@ ALTER TABLE ONLY isahl."zc_id_form-pricing" ALTER COLUMN updated_at SET DEFAULT 
 
 
 
-ALTER TABLE ONLY isahl."zc_id_form-pricing" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((414)::bigint);
+ALTER TABLE ONLY isahl."zc_id_form-pricing" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((425)::bigint);
 
 
 
@@ -23956,7 +24142,7 @@ ALTER TABLE ONLY isahl."zc_id_form-term" ALTER COLUMN updated_at SET DEFAULT now
 
 
 
-ALTER TABLE ONLY isahl."zc_id_form-term" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((415)::bigint);
+ALTER TABLE ONLY isahl."zc_id_form-term" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((426)::bigint);
 
 
 
@@ -24172,7 +24358,7 @@ ALTER TABLE ONLY isahl."zc_id_leve-health" ALTER COLUMN updated_at SET DEFAULT n
 
 
 
-ALTER TABLE ONLY isahl."zc_id_leve-health" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((431)::bigint);
+ALTER TABLE ONLY isahl."zc_id_leve-health" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((442)::bigint);
 
 
 
@@ -24192,7 +24378,7 @@ ALTER TABLE ONLY isahl."zc_id_leve-kpi" ALTER COLUMN updated_at SET DEFAULT now(
 
 
 
-ALTER TABLE ONLY isahl."zc_id_leve-kpi" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((433)::bigint);
+ALTER TABLE ONLY isahl."zc_id_leve-kpi" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((444)::bigint);
 
 
 
@@ -24236,7 +24422,7 @@ ALTER TABLE ONLY isahl."zc_id_leve-proficiency" ALTER COLUMN updated_at SET DEFA
 
 
 
-ALTER TABLE ONLY isahl."zc_id_leve-proficiency" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((438)::bigint);
+ALTER TABLE ONLY isahl."zc_id_leve-proficiency" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((449)::bigint);
 
 
 
@@ -24248,7 +24434,7 @@ ALTER TABLE ONLY isahl."zc_id_leve-project" ALTER COLUMN updated_at SET DEFAULT 
 
 
 
-ALTER TABLE ONLY isahl."zc_id_leve-project" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((439)::bigint);
+ALTER TABLE ONLY isahl."zc_id_leve-project" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((450)::bigint);
 
 
 
@@ -24268,7 +24454,7 @@ ALTER TABLE ONLY isahl."zc_id_leve-risk" ALTER COLUMN updated_at SET DEFAULT now
 
 
 
-ALTER TABLE ONLY isahl."zc_id_leve-risk" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((441)::bigint);
+ALTER TABLE ONLY isahl."zc_id_leve-risk" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((452)::bigint);
 
 
 
@@ -24280,7 +24466,7 @@ ALTER TABLE ONLY isahl."zc_id_leve-severity" ALTER COLUMN updated_at SET DEFAULT
 
 
 
-ALTER TABLE ONLY isahl."zc_id_leve-severity" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((442)::bigint);
+ALTER TABLE ONLY isahl."zc_id_leve-severity" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((453)::bigint);
 
 
 
@@ -24292,7 +24478,7 @@ ALTER TABLE ONLY isahl."zc_id_leve-standard" ALTER COLUMN updated_at SET DEFAULT
 
 
 
-ALTER TABLE ONLY isahl."zc_id_leve-standard" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((443)::bigint);
+ALTER TABLE ONLY isahl."zc_id_leve-standard" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((454)::bigint);
 
 
 
@@ -24304,7 +24490,7 @@ ALTER TABLE ONLY isahl."zc_id_leve-task" ALTER COLUMN updated_at SET DEFAULT now
 
 
 
-ALTER TABLE ONLY isahl."zc_id_leve-task" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((446)::bigint);
+ALTER TABLE ONLY isahl."zc_id_leve-task" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((457)::bigint);
 
 
 
@@ -24324,7 +24510,7 @@ ALTER TABLE ONLY isahl."zc_id_leve-urgent" ALTER COLUMN updated_at SET DEFAULT n
 
 
 
-ALTER TABLE ONLY isahl."zc_id_leve-urgent" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((448)::bigint);
+ALTER TABLE ONLY isahl."zc_id_leve-urgent" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((459)::bigint);
 
 
 
@@ -24344,7 +24530,7 @@ ALTER TABLE ONLY isahl."zc_id_leve-vote_weight" ALTER COLUMN updated_at SET DEFA
 
 
 
-ALTER TABLE ONLY isahl."zc_id_leve-vote_weight" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((450)::bigint);
+ALTER TABLE ONLY isahl."zc_id_leve-vote_weight" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((461)::bigint);
 
 
 
@@ -24384,7 +24570,7 @@ ALTER TABLE ONLY isahl."zc_id_message_rr_contact-info" ALTER COLUMN updated_at S
 
 
 
-ALTER TABLE ONLY isahl."zc_id_message_rr_contact-info" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((310)::bigint);
+ALTER TABLE ONLY isahl."zc_id_message_rr_contact-info" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((317)::bigint);
 
 
 
@@ -24396,7 +24582,7 @@ ALTER TABLE ONLY isahl.zc_id_message_rr_copy ALTER COLUMN updated_at SET DEFAULT
 
 
 
-ALTER TABLE ONLY isahl.zc_id_message_rr_copy ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((454)::bigint);
+ALTER TABLE ONLY isahl.zc_id_message_rr_copy ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((465)::bigint);
 
 
 
@@ -24408,7 +24594,7 @@ ALTER TABLE ONLY isahl.zc_id_message_rr_recipients ALTER COLUMN updated_at SET D
 
 
 
-ALTER TABLE ONLY isahl.zc_id_message_rr_recipients ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((455)::bigint);
+ALTER TABLE ONLY isahl.zc_id_message_rr_recipients ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((466)::bigint);
 
 
 
@@ -25108,7 +25294,7 @@ ALTER TABLE ONLY isahl.zc_id_plan_rr_dependency ALTER COLUMN updated_at SET DEFA
 
 
 
-ALTER TABLE ONLY isahl.zc_id_plan_rr_dependency ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((333)::bigint);
+ALTER TABLE ONLY isahl.zc_id_plan_rr_dependency ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((341)::bigint);
 
 
 
@@ -25128,7 +25314,7 @@ ALTER TABLE ONLY isahl.zc_id_plan_rr_task ALTER COLUMN updated_at SET DEFAULT no
 
 
 
-ALTER TABLE ONLY isahl.zc_id_plan_rr_task ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((337)::bigint);
+ALTER TABLE ONLY isahl.zc_id_plan_rr_task ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((345)::bigint);
 
 
 
@@ -26436,7 +26622,7 @@ ALTER TABLE ONLY isahl."zc_id_prod-traffic_rr_conveyance" ALTER COLUMN updated_a
 
 
 
-ALTER TABLE ONLY isahl."zc_id_prod-traffic_rr_conveyance" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((349)::bigint);
+ALTER TABLE ONLY isahl."zc_id_prod-traffic_rr_conveyance" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((357)::bigint);
 
 
 
@@ -26712,7 +26898,7 @@ ALTER TABLE ONLY isahl."zc_id_rate-custom" ALTER COLUMN updated_at SET DEFAULT n
 
 
 
-ALTER TABLE ONLY isahl."zc_id_rate-custom" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((499)::bigint);
+ALTER TABLE ONLY isahl."zc_id_rate-custom" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((510)::bigint);
 
 
 
@@ -26728,7 +26914,7 @@ ALTER TABLE ONLY isahl."zc_id_rate-energy" ALTER COLUMN updated_at SET DEFAULT n
 
 
 
-ALTER TABLE ONLY isahl."zc_id_rate-energy" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((504)::bigint);
+ALTER TABLE ONLY isahl."zc_id_rate-energy" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((515)::bigint);
 
 
 
@@ -26776,7 +26962,7 @@ ALTER TABLE ONLY isahl."zc_id_rati-progress" ALTER COLUMN updated_at SET DEFAULT
 
 
 
-ALTER TABLE ONLY isahl."zc_id_rati-progress" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((524)::bigint);
+ALTER TABLE ONLY isahl."zc_id_rati-progress" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((536)::bigint);
 
 
 
@@ -27572,7 +27758,7 @@ ALTER TABLE ONLY isahl."zc_id_stus-inspection" ALTER COLUMN updated_at SET DEFAU
 
 
 
-ALTER TABLE ONLY isahl."zc_id_stus-inspection" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((116)::bigint);
+ALTER TABLE ONLY isahl."zc_id_stus-inspection" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((121)::bigint);
 
 
 
@@ -27616,7 +27802,7 @@ ALTER TABLE ONLY isahl."zc_id_stus-iot" ALTER COLUMN updated_at SET DEFAULT now(
 
 
 
-ALTER TABLE ONLY isahl."zc_id_stus-iot" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((121)::bigint);
+ALTER TABLE ONLY isahl."zc_id_stus-iot" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((126)::bigint);
 
 
 
@@ -28028,7 +28214,7 @@ ALTER TABLE ONLY isahl."zc_id_subj-ministry_rr_servant" ALTER COLUMN updated_at 
 
 
 
-ALTER TABLE ONLY isahl."zc_id_subj-ministry_rr_servant" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((376)::bigint);
+ALTER TABLE ONLY isahl."zc_id_subj-ministry_rr_servant" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((385)::bigint);
 
 
 
@@ -28040,7 +28226,7 @@ ALTER TABLE ONLY isahl."zc_id_subj-sovereign_rr_ministry" ALTER COLUMN updated_a
 
 
 
-ALTER TABLE ONLY isahl."zc_id_subj-sovereign_rr_ministry" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((383)::bigint);
+ALTER TABLE ONLY isahl."zc_id_subj-sovereign_rr_ministry" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((392)::bigint);
 
 
 
@@ -28092,7 +28278,7 @@ ALTER TABLE ONLY isahl."zc_id_tags-event" ALTER COLUMN updated_at SET DEFAULT no
 
 
 
-ALTER TABLE ONLY isahl."zc_id_tags-event" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((165)::bigint);
+ALTER TABLE ONLY isahl."zc_id_tags-event" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((170)::bigint);
 
 
 
@@ -28120,7 +28306,7 @@ ALTER TABLE ONLY isahl."zc_id_tags-parties" ALTER COLUMN updated_at SET DEFAULT 
 
 
 
-ALTER TABLE ONLY isahl."zc_id_tags-parties" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((171)::bigint);
+ALTER TABLE ONLY isahl."zc_id_tags-parties" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((176)::bigint);
 
 
 
@@ -28164,7 +28350,7 @@ ALTER TABLE ONLY isahl."zc_id_tags-skill" ALTER COLUMN updated_at SET DEFAULT no
 
 
 
-ALTER TABLE ONLY isahl."zc_id_tags-skill" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((181)::bigint);
+ALTER TABLE ONLY isahl."zc_id_tags-skill" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((186)::bigint);
 
 
 
@@ -28548,14 +28734,6 @@ ALTER TABLE ONLY isahl."zc_id_weap-cannon" ALTER COLUMN updated_at SET DEFAULT n
 
 
 
-ALTER TABLE ONLY isahl.zc_id_weapon ALTER COLUMN created_at SET DEFAULT now();
-
-
-
-ALTER TABLE ONLY isahl.zc_id_weapon ALTER COLUMN updated_at SET DEFAULT now();
-
-
-
 ALTER TABLE ONLY isahl.zc_ad_dimension
     ADD CONSTRAINT zc_ad_dimension_pkey PRIMARY KEY (id);
 
@@ -28638,6 +28816,11 @@ ALTER TABLE ONLY isahl.zc_id_agreement
 
 ALTER TABLE ONLY isahl.zc_id_agreement_r_calc
     ADD CONSTRAINT zc_id_agreement_r_calc_pkey PRIMARY KEY (id);
+
+
+
+ALTER TABLE ONLY isahl."zc_id_ammo-cartridge"
+    ADD CONSTRAINT "zc_id_ammo-cartridge_pkey" PRIMARY KEY (id);
 
 
 
@@ -29263,6 +29446,11 @@ ALTER TABLE ONLY isahl."zc_id_cate-ver_branch"
 
 ALTER TABLE ONLY isahl."zc_id_cate-warehouse"
     ADD CONSTRAINT "zc_id_cate-warehouse_pkey" PRIMARY KEY (id);
+
+
+
+ALTER TABLE ONLY isahl."zc_id_cate-weapon"
+    ADD CONSTRAINT "zc_id_cate-weapon_pkey" PRIMARY KEY (id);
 
 
 
@@ -34636,11 +34824,6 @@ ALTER TABLE ONLY isahl."zc_id_weap-cannon"
 
 
 
-ALTER TABLE ONLY isahl.zc_id_weapon
-    ADD CONSTRAINT zc_id_weapon_pkey PRIMARY KEY (id);
-
-
-
 CREATE UNIQUE INDEX idx_mv_inventory_id ON isahl.mv_inventory USING btree (id);
 
 
@@ -38725,6 +38908,10 @@ CREATE INDEX idx_zc_id_version_fk_previous ON isahl.zc_id_version USING btree (f
 
 
 
+CREATE UNIQUE INDEX uq_mv_inventory_material_place ON isahl.mv_inventory USING btree (production_id, storage_id);
+
+
+
 CREATE UNIQUE INDEX "uq_seed_id_zc_id_cate-acc-title" ON isahl."zc_id_cate-acc-title" USING btree (id);
 
 
@@ -40065,6 +40252,34 @@ CREATE UNIQUE INDEX "uq_status_code_zc_id_stus-message" ON isahl."zc_id_stus-mes
 
 
 
+CREATE UNIQUE INDEX "uq_status_code_zc_id_stus-mili-attack" ON isahl."zc_id_stus-mili-attack" USING btree (code) WHERE (deleted_at IS NULL);
+
+
+
+CREATE UNIQUE INDEX "uq_status_code_zc_id_stus-mili-command" ON isahl."zc_id_stus-mili-command" USING btree (code) WHERE (deleted_at IS NULL);
+
+
+
+CREATE UNIQUE INDEX "uq_status_code_zc_id_stus-mili-objective" ON isahl."zc_id_stus-mili-objective" USING btree (code) WHERE (deleted_at IS NULL);
+
+
+
+CREATE UNIQUE INDEX "uq_status_code_zc_id_stus-mili-observation" ON isahl."zc_id_stus-mili-observation" USING btree (code) WHERE (deleted_at IS NULL);
+
+
+
+CREATE UNIQUE INDEX "uq_status_code_zc_id_stus-mili-plan" ON isahl."zc_id_stus-mili-plan" USING btree (code) WHERE (deleted_at IS NULL);
+
+
+
+CREATE UNIQUE INDEX "uq_status_code_zc_id_stus-mili-resource" ON isahl."zc_id_stus-mili-resource" USING btree (code) WHERE (deleted_at IS NULL);
+
+
+
+CREATE UNIQUE INDEX "uq_status_code_zc_id_stus-mili-target" ON isahl."zc_id_stus-mili-target" USING btree (code) WHERE (deleted_at IS NULL);
+
+
+
 CREATE UNIQUE INDEX "uq_status_code_zc_id_stus-ministry" ON isahl."zc_id_stus-ministry" USING btree (code) WHERE (deleted_at IS NULL);
 
 
@@ -41180,160 +41395,161 @@ ALTER TABLE ONLY isahl."zc_id_cate-issue" ALTER COLUMN id SET DEFAULT isahl.gen_
 ALTER TABLE ONLY isahl."zc_id_cate-log" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((43)::bigint);
 ALTER TABLE ONLY isahl."zc_id_cate-maintain" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((44)::bigint);
 ALTER TABLE ONLY isahl."zc_id_cate-modify" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((45)::bigint);
-ALTER TABLE ONLY isahl."zc_id_cate-observation" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((644)::bigint);
-ALTER TABLE ONLY isahl."zc_id_cate-op_standard" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((46)::bigint);
-ALTER TABLE ONLY isahl."zc_id_cate-org_system" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((47)::bigint);
-ALTER TABLE ONLY isahl."zc_id_cate-proc_op" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((48)::bigint);
-ALTER TABLE ONLY isahl."zc_id_cate-process" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((49)::bigint);
-ALTER TABLE ONLY isahl."zc_id_cate-project" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((50)::bigint);
-ALTER TABLE ONLY isahl."zc_id_cate-real_rights" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((51)::bigint);
-ALTER TABLE ONLY isahl."zc_id_cate-seal" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((52)::bigint);
-ALTER TABLE ONLY isahl."zc_id_cate-series" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((53)::bigint);
-ALTER TABLE ONLY isahl."zc_id_cate-sto-title" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((54)::bigint);
-ALTER TABLE ONLY isahl."zc_id_cate-subject" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((55)::bigint);
-ALTER TABLE ONLY isahl."zc_id_cate-tax-title" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((56)::bigint);
-ALTER TABLE ONLY isahl."zc_id_cate-team-orga-rlsp" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((620)::bigint);
-ALTER TABLE ONLY isahl."zc_id_cate-tracking" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((58)::bigint);
-ALTER TABLE ONLY isahl."zc_id_cate-traffic" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((59)::bigint);
-ALTER TABLE ONLY isahl."zc_id_cate-training" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((60)::bigint);
-ALTER TABLE ONLY isahl."zc_id_cate-variant" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((62)::bigint);
-ALTER TABLE ONLY isahl."zc_id_cate-ver_branch" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((63)::bigint);
-ALTER TABLE ONLY isahl."zc_id_cate-warehouse" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((64)::bigint);
-ALTER TABLE ONLY isahl."zc_id_cate-wh-title" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((65)::bigint);
-ALTER TABLE ONLY isahl."zc_id_cons-color-cate" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((66)::bigint);
-ALTER TABLE ONLY isahl."zc_id_cons-consanguinity-cate" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((67)::bigint);
-ALTER TABLE ONLY isahl."zc_id_cons-cron-cate" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((68)::bigint);
-ALTER TABLE ONLY isahl."zc_id_cons-date-tags" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((69)::bigint);
-ALTER TABLE ONLY isahl."zc_id_cons-duty-cate" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((608)::bigint);
-ALTER TABLE ONLY isahl."zc_id_cons-ethnic_group-cate" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((70)::bigint);
-ALTER TABLE ONLY isahl."zc_id_cons-factor-cate" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((71)::bigint);
-ALTER TABLE ONLY isahl."zc_id_cons-food-cate" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((599)::bigint);
-ALTER TABLE ONLY isahl."zc_id_cons-fuel-cate" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((72)::bigint);
-ALTER TABLE ONLY isahl."zc_id_cons-function-cate" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((73)::bigint);
-ALTER TABLE ONLY isahl."zc_id_cons-gender-cate" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((74)::bigint);
-ALTER TABLE ONLY isahl."zc_id_cons-geohazard-cate" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((75)::bigint);
-ALTER TABLE ONLY isahl."zc_id_cons-industry-cate" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((76)::bigint);
-ALTER TABLE ONLY isahl."zc_id_cons-license-cate" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((77)::bigint);
-ALTER TABLE ONLY isahl."zc_id_cons-medicine-cate" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((78)::bigint);
-ALTER TABLE ONLY isahl."zc_id_cons-ntl-resource-cate" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((79)::bigint);
-ALTER TABLE ONLY isahl."zc_id_cons-packing-cate" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((80)::bigint);
-ALTER TABLE ONLY isahl."zc_id_cons-polity-cate" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((81)::bigint);
-ALTER TABLE ONLY isahl."zc_id_cons-r-type-cate" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((82)::bigint);
-ALTER TABLE ONLY isahl."zc_id_cons-season-cate" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((83)::bigint);
-ALTER TABLE ONLY isahl."zc_id_cons-size-cate" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((84)::bigint);
-ALTER TABLE ONLY isahl."zc_id_cons-timezone-cate" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((85)::bigint);
-ALTER TABLE ONLY isahl."zc_id_cons-ts_concomitant-tags" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((86)::bigint);
-ALTER TABLE ONLY isahl."zc_id_cons-weather-cate" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((87)::bigint);
-ALTER TABLE ONLY isahl."zc_id_cons-zone-tags" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((88)::bigint);
+ALTER TABLE ONLY isahl."zc_id_cate-observation" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((46)::bigint);
+ALTER TABLE ONLY isahl."zc_id_cate-op_standard" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((47)::bigint);
+ALTER TABLE ONLY isahl."zc_id_cate-org_system" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((48)::bigint);
+ALTER TABLE ONLY isahl."zc_id_cate-proc_op" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((49)::bigint);
+ALTER TABLE ONLY isahl."zc_id_cate-process" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((50)::bigint);
+ALTER TABLE ONLY isahl."zc_id_cate-project" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((51)::bigint);
+ALTER TABLE ONLY isahl."zc_id_cate-real_rights" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((52)::bigint);
+ALTER TABLE ONLY isahl."zc_id_cate-seal" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((53)::bigint);
+ALTER TABLE ONLY isahl."zc_id_cate-series" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((54)::bigint);
+ALTER TABLE ONLY isahl."zc_id_cate-sto-title" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((55)::bigint);
+ALTER TABLE ONLY isahl."zc_id_cate-subject" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((56)::bigint);
+ALTER TABLE ONLY isahl."zc_id_cate-tax-title" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((57)::bigint);
+ALTER TABLE ONLY isahl."zc_id_cate-team-orga-rlsp" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((58)::bigint);
+ALTER TABLE ONLY isahl."zc_id_cate-tracking" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((60)::bigint);
+ALTER TABLE ONLY isahl."zc_id_cate-traffic" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((61)::bigint);
+ALTER TABLE ONLY isahl."zc_id_cate-training" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((62)::bigint);
+ALTER TABLE ONLY isahl."zc_id_cate-variant" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((64)::bigint);
+ALTER TABLE ONLY isahl."zc_id_cate-ver_branch" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((65)::bigint);
+ALTER TABLE ONLY isahl."zc_id_cate-warehouse" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((66)::bigint);
+ALTER TABLE ONLY isahl."zc_id_cate-weapon" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((67)::bigint);
+ALTER TABLE ONLY isahl."zc_id_cate-wh-title" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((68)::bigint);
+ALTER TABLE ONLY isahl."zc_id_cons-color-cate" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((69)::bigint);
+ALTER TABLE ONLY isahl."zc_id_cons-consanguinity-cate" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((70)::bigint);
+ALTER TABLE ONLY isahl."zc_id_cons-cron-cate" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((71)::bigint);
+ALTER TABLE ONLY isahl."zc_id_cons-date-tags" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((72)::bigint);
+ALTER TABLE ONLY isahl."zc_id_cons-duty-cate" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((73)::bigint);
+ALTER TABLE ONLY isahl."zc_id_cons-ethnic_group-cate" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((74)::bigint);
+ALTER TABLE ONLY isahl."zc_id_cons-factor-cate" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((75)::bigint);
+ALTER TABLE ONLY isahl."zc_id_cons-food-cate" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((76)::bigint);
+ALTER TABLE ONLY isahl."zc_id_cons-fuel-cate" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((77)::bigint);
+ALTER TABLE ONLY isahl."zc_id_cons-function-cate" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((78)::bigint);
+ALTER TABLE ONLY isahl."zc_id_cons-gender-cate" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((79)::bigint);
+ALTER TABLE ONLY isahl."zc_id_cons-geohazard-cate" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((80)::bigint);
+ALTER TABLE ONLY isahl."zc_id_cons-industry-cate" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((81)::bigint);
+ALTER TABLE ONLY isahl."zc_id_cons-license-cate" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((82)::bigint);
+ALTER TABLE ONLY isahl."zc_id_cons-medicine-cate" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((83)::bigint);
+ALTER TABLE ONLY isahl."zc_id_cons-ntl-resource-cate" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((84)::bigint);
+ALTER TABLE ONLY isahl."zc_id_cons-packing-cate" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((85)::bigint);
+ALTER TABLE ONLY isahl."zc_id_cons-polity-cate" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((86)::bigint);
+ALTER TABLE ONLY isahl."zc_id_cons-r-type-cate" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((87)::bigint);
+ALTER TABLE ONLY isahl."zc_id_cons-season-cate" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((88)::bigint);
+ALTER TABLE ONLY isahl."zc_id_cons-size-cate" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((89)::bigint);
+ALTER TABLE ONLY isahl."zc_id_cons-timezone-cate" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((90)::bigint);
+ALTER TABLE ONLY isahl."zc_id_cons-ts_concomitant-tags" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((91)::bigint);
+ALTER TABLE ONLY isahl."zc_id_cons-weather-cate" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((92)::bigint);
+ALTER TABLE ONLY isahl."zc_id_cons-zone-tags" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((93)::bigint);
 ALTER TABLE ONLY isahl."zc_id_proc-context" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
-ALTER TABLE ONLY isahl."zc_id_stus-agreement" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((93)::bigint);
-ALTER TABLE ONLY isahl."zc_id_stus-approve" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((94)::bigint);
-ALTER TABLE ONLY isahl."zc_id_stus-audit" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((95)::bigint);
-ALTER TABLE ONLY isahl."zc_id_stus-bill" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((96)::bigint);
-ALTER TABLE ONLY isahl."zc_id_stus-billing" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((97)::bigint);
-ALTER TABLE ONLY isahl."zc_id_stus-billing_verify" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((98)::bigint);
-ALTER TABLE ONLY isahl."zc_id_stus-bom" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((99)::bigint);
-ALTER TABLE ONLY isahl."zc_id_stus-certification" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((100)::bigint);
-ALTER TABLE ONLY isahl."zc_id_stus-channel" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((101)::bigint);
-ALTER TABLE ONLY isahl."zc_id_stus-collect" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((102)::bigint);
-ALTER TABLE ONLY isahl."zc_id_stus-commit" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((103)::bigint);
-ALTER TABLE ONLY isahl."zc_id_stus-contact_infos" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((104)::bigint);
-ALTER TABLE ONLY isahl."zc_id_stus-contacts" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((105)::bigint);
-ALTER TABLE ONLY isahl."zc_id_stus-contract" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((106)::bigint);
-ALTER TABLE ONLY isahl."zc_id_stus-counting" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((107)::bigint);
-ALTER TABLE ONLY isahl."zc_id_stus-detail" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((108)::bigint);
-ALTER TABLE ONLY isahl."zc_id_stus-device" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((109)::bigint);
-ALTER TABLE ONLY isahl."zc_id_stus-duty" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((110)::bigint);
-ALTER TABLE ONLY isahl."zc_id_stus-employ" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((111)::bigint);
-ALTER TABLE ONLY isahl."zc_id_stus-entity" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((112)::bigint);
-ALTER TABLE ONLY isahl."zc_id_stus-event" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((113)::bigint);
-ALTER TABLE ONLY isahl."zc_id_stus-file" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((114)::bigint);
-ALTER TABLE ONLY isahl."zc_id_stus-identity" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((115)::bigint);
-ALTER TABLE ONLY isahl."zc_id_stus-inv-voucher" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((117)::bigint);
-ALTER TABLE ONLY isahl."zc_id_stus-inventory" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((118)::bigint);
-ALTER TABLE ONLY isahl."zc_id_stus-invoice_issue" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((119)::bigint);
-ALTER TABLE ONLY isahl."zc_id_stus-invoice_verify" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((120)::bigint);
-ALTER TABLE ONLY isahl."zc_id_stus-license" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((122)::bigint);
-ALTER TABLE ONLY isahl."zc_id_stus-lock" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((123)::bigint);
-ALTER TABLE ONLY isahl."zc_id_stus-marital" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((124)::bigint);
-ALTER TABLE ONLY isahl."zc_id_stus-message" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((125)::bigint);
-ALTER TABLE ONLY isahl."zc_id_stus-mili-attack" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((126)::bigint);
-ALTER TABLE ONLY isahl."zc_id_stus-mili-command" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((127)::bigint);
-ALTER TABLE ONLY isahl."zc_id_stus-mili-objective" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((128)::bigint);
-ALTER TABLE ONLY isahl."zc_id_stus-mili-observation" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((129)::bigint);
-ALTER TABLE ONLY isahl."zc_id_stus-mili-plan" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((130)::bigint);
-ALTER TABLE ONLY isahl."zc_id_stus-mili-resource" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((131)::bigint);
-ALTER TABLE ONLY isahl."zc_id_stus-mili-target" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((132)::bigint);
-ALTER TABLE ONLY isahl."zc_id_stus-operation" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((133)::bigint);
-ALTER TABLE ONLY isahl."zc_id_stus-payment" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((134)::bigint);
-ALTER TABLE ONLY isahl."zc_id_stus-plan" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((135)::bigint);
-ALTER TABLE ONLY isahl."zc_id_stus-pricing" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((136)::bigint);
-ALTER TABLE ONLY isahl."zc_id_stus-process" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((137)::bigint);
-ALTER TABLE ONLY isahl."zc_id_stus-production" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((138)::bigint);
-ALTER TABLE ONLY isahl."zc_id_stus-project" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((139)::bigint);
-ALTER TABLE ONLY isahl."zc_id_stus-protocol" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((140)::bigint);
-ALTER TABLE ONLY isahl."zc_id_stus-review" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((141)::bigint);
-ALTER TABLE ONLY isahl."zc_id_stus-smt-voucher" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((142)::bigint);
-ALTER TABLE ONLY isahl."zc_id_stus-standard" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((143)::bigint);
-ALTER TABLE ONLY isahl."zc_id_stus-statement" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((144)::bigint);
-ALTER TABLE ONLY isahl."zc_id_stus-storage" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((145)::bigint);
-ALTER TABLE ONLY isahl."zc_id_stus-subject" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((146)::bigint);
-ALTER TABLE ONLY isahl."zc_id_stus-task" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((147)::bigint);
-ALTER TABLE ONLY isahl."zc_id_stus-template" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((148)::bigint);
-ALTER TABLE ONLY isahl."zc_id_stus-threads" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((149)::bigint);
-ALTER TABLE ONLY isahl."zc_id_stus-ticket" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((150)::bigint);
-ALTER TABLE ONLY isahl."zc_id_stus-ticket_verify" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((151)::bigint);
-ALTER TABLE ONLY isahl."zc_id_stus-tracking_log" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((152)::bigint);
-ALTER TABLE ONLY isahl."zc_id_stus-tracking_transport" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((153)::bigint);
-ALTER TABLE ONLY isahl."zc_id_stus-trade" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((154)::bigint);
-ALTER TABLE ONLY isahl."zc_id_stus-training" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((155)::bigint);
-ALTER TABLE ONLY isahl."zc_id_stus-tsk_verify" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((156)::bigint);
-ALTER TABLE ONLY isahl."zc_id_stus-version" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((157)::bigint);
-ALTER TABLE ONLY isahl."zc_id_stus-vessel" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((158)::bigint);
-ALTER TABLE ONLY isahl."zc_id_tags-baseline" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((159)::bigint);
-ALTER TABLE ONLY isahl."zc_id_tags-batch" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((160)::bigint);
-ALTER TABLE ONLY isahl."zc_id_tags-bom_item" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((161)::bigint);
-ALTER TABLE ONLY isahl."zc_id_tags-channel" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((162)::bigint);
-ALTER TABLE ONLY isahl."zc_id_tags-composition" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((163)::bigint);
-ALTER TABLE ONLY isahl."zc_id_tags-contacts" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((164)::bigint);
-ALTER TABLE ONLY isahl."zc_id_tags-fabric" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((166)::bigint);
-ALTER TABLE ONLY isahl."zc_id_tags-finance" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((167)::bigint);
-ALTER TABLE ONLY isahl."zc_id_tags-hscode" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((168)::bigint);
-ALTER TABLE ONLY isahl."zc_id_tags-info_title" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((169)::bigint);
-ALTER TABLE ONLY isahl."zc_id_tags-milestone" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((170)::bigint);
-ALTER TABLE ONLY isahl."zc_id_tags-pay-method" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((172)::bigint);
-ALTER TABLE ONLY isahl."zc_id_tags-plan_action" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((173)::bigint);
-ALTER TABLE ONLY isahl."zc_id_tags-post_view" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((174)::bigint);
-ALTER TABLE ONLY isahl."zc_id_tags-project" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((175)::bigint);
-ALTER TABLE ONLY isahl."zc_id_tags-r-type" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((176)::bigint);
-ALTER TABLE ONLY isahl."zc_id_tags-r-type-alias" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((177)::bigint);
-ALTER TABLE ONLY isahl."zc_id_tags-retail-barcode" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((178)::bigint);
-ALTER TABLE ONLY isahl."zc_id_tags-retail-description" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((179)::bigint);
-ALTER TABLE ONLY isahl."zc_id_tags-scrap" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((180)::bigint);
-ALTER TABLE ONLY isahl."zc_id_tags-style" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((182)::bigint);
-ALTER TABLE ONLY isahl."zc_id_tags-time_off" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((603)::bigint);
-ALTER TABLE ONLY isahl."zc_id_tags-version" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((183)::bigint);
-ALTER TABLE ONLY isahl."zc_id_tags-warehousing" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((184)::bigint);
-ALTER TABLE ONLY isahl."zc_id_unit-angle" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((186)::bigint);
-ALTER TABLE ONLY isahl."zc_id_unit-current" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((187)::bigint);
-ALTER TABLE ONLY isahl."zc_id_unit-density" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((188)::bigint);
-ALTER TABLE ONLY isahl."zc_id_unit-display" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((189)::bigint);
-ALTER TABLE ONLY isahl."zc_id_unit-frequency" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((190)::bigint);
-ALTER TABLE ONLY isahl."zc_id_unit-geo" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((191)::bigint);
-ALTER TABLE ONLY isahl."zc_id_unit-illuminance" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((192)::bigint);
-ALTER TABLE ONLY isahl."zc_id_unit-intensity" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((193)::bigint);
-ALTER TABLE ONLY isahl."zc_id_unit-luminance" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((194)::bigint);
-ALTER TABLE ONLY isahl."zc_id_unit-magnetic_field_strength" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((195)::bigint);
-ALTER TABLE ONLY isahl."zc_id_unit-magnetic_flux" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((196)::bigint);
-ALTER TABLE ONLY isahl."zc_id_unit-power" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((197)::bigint);
-ALTER TABLE ONLY isahl."zc_id_unit-pressure" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((198)::bigint);
-ALTER TABLE ONLY isahl."zc_id_unit-price" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((199)::bigint);
-ALTER TABLE ONLY isahl."zc_id_unit-pricing" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((200)::bigint);
-ALTER TABLE ONLY isahl."zc_id_unit-radiation" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((201)::bigint);
-ALTER TABLE ONLY isahl."zc_id_unit-speed" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((202)::bigint);
-ALTER TABLE ONLY isahl."zc_id_unit-stress" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((203)::bigint);
-ALTER TABLE ONLY isahl."zc_id_unit-temperature" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((204)::bigint);
-ALTER TABLE ONLY isahl."zc_id_unit-voltage" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((205)::bigint);
+ALTER TABLE ONLY isahl."zc_id_stus-agreement" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((98)::bigint);
+ALTER TABLE ONLY isahl."zc_id_stus-approve" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((99)::bigint);
+ALTER TABLE ONLY isahl."zc_id_stus-audit" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((100)::bigint);
+ALTER TABLE ONLY isahl."zc_id_stus-bill" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((101)::bigint);
+ALTER TABLE ONLY isahl."zc_id_stus-billing" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((102)::bigint);
+ALTER TABLE ONLY isahl."zc_id_stus-billing_verify" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((103)::bigint);
+ALTER TABLE ONLY isahl."zc_id_stus-bom" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((104)::bigint);
+ALTER TABLE ONLY isahl."zc_id_stus-certification" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((105)::bigint);
+ALTER TABLE ONLY isahl."zc_id_stus-channel" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((106)::bigint);
+ALTER TABLE ONLY isahl."zc_id_stus-collect" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((107)::bigint);
+ALTER TABLE ONLY isahl."zc_id_stus-commit" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((108)::bigint);
+ALTER TABLE ONLY isahl."zc_id_stus-contact_infos" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((109)::bigint);
+ALTER TABLE ONLY isahl."zc_id_stus-contacts" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((110)::bigint);
+ALTER TABLE ONLY isahl."zc_id_stus-contract" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((111)::bigint);
+ALTER TABLE ONLY isahl."zc_id_stus-counting" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((112)::bigint);
+ALTER TABLE ONLY isahl."zc_id_stus-detail" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((113)::bigint);
+ALTER TABLE ONLY isahl."zc_id_stus-device" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((114)::bigint);
+ALTER TABLE ONLY isahl."zc_id_stus-duty" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((115)::bigint);
+ALTER TABLE ONLY isahl."zc_id_stus-employ" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((116)::bigint);
+ALTER TABLE ONLY isahl."zc_id_stus-entity" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((117)::bigint);
+ALTER TABLE ONLY isahl."zc_id_stus-event" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((118)::bigint);
+ALTER TABLE ONLY isahl."zc_id_stus-file" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((119)::bigint);
+ALTER TABLE ONLY isahl."zc_id_stus-identity" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((120)::bigint);
+ALTER TABLE ONLY isahl."zc_id_stus-inv-voucher" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((122)::bigint);
+ALTER TABLE ONLY isahl."zc_id_stus-inventory" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((123)::bigint);
+ALTER TABLE ONLY isahl."zc_id_stus-invoice_issue" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((124)::bigint);
+ALTER TABLE ONLY isahl."zc_id_stus-invoice_verify" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((125)::bigint);
+ALTER TABLE ONLY isahl."zc_id_stus-license" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((127)::bigint);
+ALTER TABLE ONLY isahl."zc_id_stus-lock" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((128)::bigint);
+ALTER TABLE ONLY isahl."zc_id_stus-marital" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((129)::bigint);
+ALTER TABLE ONLY isahl."zc_id_stus-message" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((130)::bigint);
+ALTER TABLE ONLY isahl."zc_id_stus-mili-attack" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((131)::bigint);
+ALTER TABLE ONLY isahl."zc_id_stus-mili-command" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((132)::bigint);
+ALTER TABLE ONLY isahl."zc_id_stus-mili-objective" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((133)::bigint);
+ALTER TABLE ONLY isahl."zc_id_stus-mili-observation" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((134)::bigint);
+ALTER TABLE ONLY isahl."zc_id_stus-mili-plan" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((135)::bigint);
+ALTER TABLE ONLY isahl."zc_id_stus-mili-resource" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((136)::bigint);
+ALTER TABLE ONLY isahl."zc_id_stus-mili-target" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((137)::bigint);
+ALTER TABLE ONLY isahl."zc_id_stus-operation" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((138)::bigint);
+ALTER TABLE ONLY isahl."zc_id_stus-payment" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((139)::bigint);
+ALTER TABLE ONLY isahl."zc_id_stus-plan" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((140)::bigint);
+ALTER TABLE ONLY isahl."zc_id_stus-pricing" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((141)::bigint);
+ALTER TABLE ONLY isahl."zc_id_stus-process" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((142)::bigint);
+ALTER TABLE ONLY isahl."zc_id_stus-production" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((143)::bigint);
+ALTER TABLE ONLY isahl."zc_id_stus-project" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((144)::bigint);
+ALTER TABLE ONLY isahl."zc_id_stus-protocol" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((145)::bigint);
+ALTER TABLE ONLY isahl."zc_id_stus-review" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((146)::bigint);
+ALTER TABLE ONLY isahl."zc_id_stus-smt-voucher" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((147)::bigint);
+ALTER TABLE ONLY isahl."zc_id_stus-standard" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((148)::bigint);
+ALTER TABLE ONLY isahl."zc_id_stus-statement" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((149)::bigint);
+ALTER TABLE ONLY isahl."zc_id_stus-storage" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((150)::bigint);
+ALTER TABLE ONLY isahl."zc_id_stus-subject" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((151)::bigint);
+ALTER TABLE ONLY isahl."zc_id_stus-task" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((152)::bigint);
+ALTER TABLE ONLY isahl."zc_id_stus-template" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((153)::bigint);
+ALTER TABLE ONLY isahl."zc_id_stus-threads" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((154)::bigint);
+ALTER TABLE ONLY isahl."zc_id_stus-ticket" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((155)::bigint);
+ALTER TABLE ONLY isahl."zc_id_stus-ticket_verify" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((156)::bigint);
+ALTER TABLE ONLY isahl."zc_id_stus-tracking_log" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((157)::bigint);
+ALTER TABLE ONLY isahl."zc_id_stus-tracking_transport" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((158)::bigint);
+ALTER TABLE ONLY isahl."zc_id_stus-trade" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((159)::bigint);
+ALTER TABLE ONLY isahl."zc_id_stus-training" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((160)::bigint);
+ALTER TABLE ONLY isahl."zc_id_stus-tsk_verify" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((161)::bigint);
+ALTER TABLE ONLY isahl."zc_id_stus-version" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((162)::bigint);
+ALTER TABLE ONLY isahl."zc_id_stus-vessel" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((163)::bigint);
+ALTER TABLE ONLY isahl."zc_id_tags-baseline" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((164)::bigint);
+ALTER TABLE ONLY isahl."zc_id_tags-batch" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((165)::bigint);
+ALTER TABLE ONLY isahl."zc_id_tags-bom_item" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((166)::bigint);
+ALTER TABLE ONLY isahl."zc_id_tags-channel" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((167)::bigint);
+ALTER TABLE ONLY isahl."zc_id_tags-composition" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((168)::bigint);
+ALTER TABLE ONLY isahl."zc_id_tags-contacts" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((169)::bigint);
+ALTER TABLE ONLY isahl."zc_id_tags-fabric" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((171)::bigint);
+ALTER TABLE ONLY isahl."zc_id_tags-finance" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((172)::bigint);
+ALTER TABLE ONLY isahl."zc_id_tags-hscode" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((173)::bigint);
+ALTER TABLE ONLY isahl."zc_id_tags-info_title" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((174)::bigint);
+ALTER TABLE ONLY isahl."zc_id_tags-milestone" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((175)::bigint);
+ALTER TABLE ONLY isahl."zc_id_tags-pay-method" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((177)::bigint);
+ALTER TABLE ONLY isahl."zc_id_tags-plan_action" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((178)::bigint);
+ALTER TABLE ONLY isahl."zc_id_tags-post_view" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((179)::bigint);
+ALTER TABLE ONLY isahl."zc_id_tags-project" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((180)::bigint);
+ALTER TABLE ONLY isahl."zc_id_tags-r-type" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((181)::bigint);
+ALTER TABLE ONLY isahl."zc_id_tags-r-type-alias" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((182)::bigint);
+ALTER TABLE ONLY isahl."zc_id_tags-retail-barcode" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((183)::bigint);
+ALTER TABLE ONLY isahl."zc_id_tags-retail-description" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((184)::bigint);
+ALTER TABLE ONLY isahl."zc_id_tags-scrap" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((185)::bigint);
+ALTER TABLE ONLY isahl."zc_id_tags-style" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((187)::bigint);
+ALTER TABLE ONLY isahl."zc_id_tags-time_off" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((188)::bigint);
+ALTER TABLE ONLY isahl."zc_id_tags-version" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((189)::bigint);
+ALTER TABLE ONLY isahl."zc_id_tags-warehousing" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((190)::bigint);
+ALTER TABLE ONLY isahl."zc_id_unit-angle" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((192)::bigint);
+ALTER TABLE ONLY isahl."zc_id_unit-current" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((193)::bigint);
+ALTER TABLE ONLY isahl."zc_id_unit-density" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((194)::bigint);
+ALTER TABLE ONLY isahl."zc_id_unit-display" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((195)::bigint);
+ALTER TABLE ONLY isahl."zc_id_unit-frequency" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((196)::bigint);
+ALTER TABLE ONLY isahl."zc_id_unit-geo" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((197)::bigint);
+ALTER TABLE ONLY isahl."zc_id_unit-illuminance" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((198)::bigint);
+ALTER TABLE ONLY isahl."zc_id_unit-intensity" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((199)::bigint);
+ALTER TABLE ONLY isahl."zc_id_unit-luminance" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((200)::bigint);
+ALTER TABLE ONLY isahl."zc_id_unit-magnetic_field_strength" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((201)::bigint);
+ALTER TABLE ONLY isahl."zc_id_unit-magnetic_flux" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((202)::bigint);
+ALTER TABLE ONLY isahl."zc_id_unit-power" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((203)::bigint);
+ALTER TABLE ONLY isahl."zc_id_unit-pressure" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((204)::bigint);
+ALTER TABLE ONLY isahl."zc_id_unit-price" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((205)::bigint);
+ALTER TABLE ONLY isahl."zc_id_unit-pricing" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((206)::bigint);
+ALTER TABLE ONLY isahl."zc_id_unit-radiation" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((207)::bigint);
+ALTER TABLE ONLY isahl."zc_id_unit-speed" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((208)::bigint);
+ALTER TABLE ONLY isahl."zc_id_unit-stress" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((209)::bigint);
+ALTER TABLE ONLY isahl."zc_id_unit-temperature" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((210)::bigint);
+ALTER TABLE ONLY isahl."zc_id_unit-voltage" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((211)::bigint);
 ALTER TABLE ONLY isahl."zc_ad_relation_r_scalar" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((15)::bigint);
 ALTER TABLE ONLY isahl."zc_ad_tensor_r_dimension" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((17)::bigint);
 ALTER TABLE ONLY isahl."zc_ad_tensor_r_scalar" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((18)::bigint);
@@ -41345,17 +41561,17 @@ ALTER TABLE ONLY isahl."zc_id_contacts" ALTER COLUMN id SET DEFAULT isahl.gen_ne
 ALTER TABLE ONLY isahl."zc_id_contract" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_detail" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_entity" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
-ALTER TABLE ONLY isahl."zc_id_evaluation" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((89)::bigint);
-ALTER TABLE ONLY isahl."zc_id_factor" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((90)::bigint);
-ALTER TABLE ONLY isahl."zc_id_function" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((91)::bigint);
+ALTER TABLE ONLY isahl."zc_id_evaluation" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((94)::bigint);
+ALTER TABLE ONLY isahl."zc_id_factor" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((95)::bigint);
+ALTER TABLE ONLY isahl."zc_id_function" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((96)::bigint);
 ALTER TABLE ONLY isahl."zc_id_identity" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_message" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_place" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_protocol" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
-ALTER TABLE ONLY isahl."zc_id_scene" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((92)::bigint);
+ALTER TABLE ONLY isahl."zc_id_scene" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((97)::bigint);
 ALTER TABLE ONLY isahl."zc_id_statement" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_storage" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
-ALTER TABLE ONLY isahl."zc_id_tags_poi" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((185)::bigint);
+ALTER TABLE ONLY isahl."zc_id_tags_poi" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((191)::bigint);
 ALTER TABLE ONLY isahl."zc_id_threads" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_version" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_audi-contract" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
@@ -41367,17 +41583,17 @@ ALTER TABLE ONLY isahl."zc_id_audi-internal" ALTER COLUMN id SET DEFAULT isahl.g
 ALTER TABLE ONLY isahl."zc_id_audi-physical" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_audi-project" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_audi-purchase" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
-ALTER TABLE ONLY isahl."zc_id_bom-input_item_r_substitution" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((206)::bigint);
-ALTER TABLE ONLY isahl."zc_id_cate-agent" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((207)::bigint);
-ALTER TABLE ONLY isahl."zc_id_cate-department" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((208)::bigint);
-ALTER TABLE ONLY isahl."zc_id_cate-group" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((209)::bigint);
-ALTER TABLE ONLY isahl."zc_id_cate-inv-title" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((210)::bigint);
-ALTER TABLE ONLY isahl."zc_id_cate-natural" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((211)::bigint);
-ALTER TABLE ONLY isahl."zc_id_cate-ope-title" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((212)::bigint);
-ALTER TABLE ONLY isahl."zc_id_cate-organization" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((213)::bigint);
-ALTER TABLE ONLY isahl."zc_id_cate-position" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((214)::bigint);
-ALTER TABLE ONLY isahl."zc_id_cate-society" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((215)::bigint);
-ALTER TABLE ONLY isahl."zc_id_cate-tsp-title" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((216)::bigint);
+ALTER TABLE ONLY isahl."zc_id_bom-input_item_r_substitution" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((212)::bigint);
+ALTER TABLE ONLY isahl."zc_id_cate-agent" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((213)::bigint);
+ALTER TABLE ONLY isahl."zc_id_cate-department" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((214)::bigint);
+ALTER TABLE ONLY isahl."zc_id_cate-group" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((215)::bigint);
+ALTER TABLE ONLY isahl."zc_id_cate-inv-title" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((216)::bigint);
+ALTER TABLE ONLY isahl."zc_id_cate-natural" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((217)::bigint);
+ALTER TABLE ONLY isahl."zc_id_cate-ope-title" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((218)::bigint);
+ALTER TABLE ONLY isahl."zc_id_cate-organization" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((219)::bigint);
+ALTER TABLE ONLY isahl."zc_id_cate-position" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((220)::bigint);
+ALTER TABLE ONLY isahl."zc_id_cate-society" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((221)::bigint);
+ALTER TABLE ONLY isahl."zc_id_cate-tsp-title" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((222)::bigint);
 ALTER TABLE ONLY isahl."zc_id_cont-cooperative" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_cont-guarantee" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_cont-insurance" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
@@ -41405,8 +41621,8 @@ ALTER TABLE ONLY isahl."zc_id_deta-task" ALTER COLUMN id SET DEFAULT isahl.gen_n
 ALTER TABLE ONLY isahl."zc_id_deta-trade_order" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_deta-training" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_deta-tsk" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
-ALTER TABLE ONLY isahl."zc_id_eval-calculable" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((217)::bigint);
-ALTER TABLE ONLY isahl."zc_id_eval-comparable" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((218)::bigint);
+ALTER TABLE ONLY isahl."zc_id_eval-calculable" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((223)::bigint);
+ALTER TABLE ONLY isahl."zc_id_eval-comparable" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((224)::bigint);
 ALTER TABLE ONLY isahl."zc_id_info-email" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_info-im" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_info-isahl" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
@@ -41427,7 +41643,7 @@ ALTER TABLE ONLY isahl."zc_id_msgs-sensor_reading" ALTER COLUMN id SET DEFAULT i
 ALTER TABLE ONLY isahl."zc_id_msgs-system" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_msgs-telephone" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_msgs-zchat" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
-ALTER TABLE ONLY isahl."zc_id_plan-purchase_items_r_prod" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((225)::bigint);
+ALTER TABLE ONLY isahl."zc_id_plan-purchase_items_r_prod" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((231)::bigint);
 ALTER TABLE ONLY isahl."zc_id_prot-form_config" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_prot-im_config" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_prot-openapi_config" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
@@ -41435,12 +41651,12 @@ ALTER TABLE ONLY isahl."zc_id_prot-oss_config" ALTER COLUMN id SET DEFAULT isahl
 ALTER TABLE ONLY isahl."zc_id_prot-page_config" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_prot-report_config" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_prot-webhook_config" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
-ALTER TABLE ONLY isahl."zc_id_relation-bom_item_r_tags" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((226)::bigint);
-ALTER TABLE ONLY isahl."zc_id_relation-cooperation_r_evaluation" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((227)::bigint);
-ALTER TABLE ONLY isahl."zc_id_relation-employ_r_duty-status" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((228)::bigint);
-ALTER TABLE ONLY isahl."zc_id_relation-employee_r_skill-tags" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((229)::bigint);
-ALTER TABLE ONLY isahl."zc_id_relation-plan_smt_r_tags" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((230)::bigint);
-ALTER TABLE ONLY isahl."zc_id_relation-post_view_r_tags" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((231)::bigint);
+ALTER TABLE ONLY isahl."zc_id_relation-bom_item_r_tags" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((232)::bigint);
+ALTER TABLE ONLY isahl."zc_id_relation-cooperation_r_evaluation" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((233)::bigint);
+ALTER TABLE ONLY isahl."zc_id_relation-employ_r_duty-status" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((234)::bigint);
+ALTER TABLE ONLY isahl."zc_id_relation-employee_r_skill-tags" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((235)::bigint);
+ALTER TABLE ONLY isahl."zc_id_relation-plan_smt_r_tags" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((236)::bigint);
+ALTER TABLE ONLY isahl."zc_id_relation-post_view_r_tags" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((237)::bigint);
 ALTER TABLE ONLY isahl."zc_id_stat-appeal" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_stat-engagement_result" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_stat-maintenance" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
@@ -41454,36 +41670,36 @@ ALTER TABLE ONLY isahl."zc_id_stor-container" ALTER COLUMN id SET DEFAULT isahl.
 ALTER TABLE ONLY isahl."zc_id_stor-data" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_stor-place" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_stor-traffic_line" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
-ALTER TABLE ONLY isahl."zc_id_stus-account" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((232)::bigint);
-ALTER TABLE ONLY isahl."zc_id_stus-agent" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((233)::bigint);
-ALTER TABLE ONLY isahl."zc_id_stus-bin_location" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((234)::bigint);
-ALTER TABLE ONLY isahl."zc_id_stus-container" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((235)::bigint);
-ALTER TABLE ONLY isahl."zc_id_stus-country" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((236)::bigint);
-ALTER TABLE ONLY isahl."zc_id_stus-ministry" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((237)::bigint);
-ALTER TABLE ONLY isahl."zc_id_stus-natural" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((238)::bigint);
-ALTER TABLE ONLY isahl."zc_id_stus-org" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((239)::bigint);
-ALTER TABLE ONLY isahl."zc_id_stus-place" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((240)::bigint);
-ALTER TABLE ONLY isahl."zc_id_stus-position" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((241)::bigint);
-ALTER TABLE ONLY isahl."zc_id_stus-prod-made" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((242)::bigint);
-ALTER TABLE ONLY isahl."zc_id_stus-prod-purchase" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((243)::bigint);
-ALTER TABLE ONLY isahl."zc_id_stus-prod-request" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((244)::bigint);
-ALTER TABLE ONLY isahl."zc_id_stus-prod-sales" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((245)::bigint);
-ALTER TABLE ONLY isahl."zc_id_stus-purchase" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((246)::bigint);
-ALTER TABLE ONLY isahl."zc_id_stus-repository" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((247)::bigint);
-ALTER TABLE ONLY isahl."zc_id_stus-retail" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((248)::bigint);
-ALTER TABLE ONLY isahl."zc_id_stus-service" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((249)::bigint);
-ALTER TABLE ONLY isahl."zc_id_stus-supranational" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((250)::bigint);
-ALTER TABLE ONLY isahl."zc_id_unit-area" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((251)::bigint);
-ALTER TABLE ONLY isahl."zc_id_unit-common" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((252)::bigint);
-ALTER TABLE ONLY isahl."zc_id_unit-container" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((253)::bigint);
-ALTER TABLE ONLY isahl."zc_id_unit-currency" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((254)::bigint);
-ALTER TABLE ONLY isahl."zc_id_unit-data" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((255)::bigint);
-ALTER TABLE ONLY isahl."zc_id_unit-distance" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((256)::bigint);
-ALTER TABLE ONLY isahl."zc_id_unit-duration" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((257)::bigint);
-ALTER TABLE ONLY isahl."zc_id_unit-energy" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((258)::bigint);
-ALTER TABLE ONLY isahl."zc_id_unit-volume" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((259)::bigint);
-ALTER TABLE ONLY isahl."zc_id_unit-weight" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((260)::bigint);
-ALTER TABLE ONLY isahl."zc_id_unit-working" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((261)::bigint);
+ALTER TABLE ONLY isahl."zc_id_stus-account" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((238)::bigint);
+ALTER TABLE ONLY isahl."zc_id_stus-agent" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((239)::bigint);
+ALTER TABLE ONLY isahl."zc_id_stus-bin_location" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((240)::bigint);
+ALTER TABLE ONLY isahl."zc_id_stus-container" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((241)::bigint);
+ALTER TABLE ONLY isahl."zc_id_stus-country" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((242)::bigint);
+ALTER TABLE ONLY isahl."zc_id_stus-ministry" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((243)::bigint);
+ALTER TABLE ONLY isahl."zc_id_stus-natural" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((244)::bigint);
+ALTER TABLE ONLY isahl."zc_id_stus-org" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((245)::bigint);
+ALTER TABLE ONLY isahl."zc_id_stus-place" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((246)::bigint);
+ALTER TABLE ONLY isahl."zc_id_stus-position" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((247)::bigint);
+ALTER TABLE ONLY isahl."zc_id_stus-prod-made" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((248)::bigint);
+ALTER TABLE ONLY isahl."zc_id_stus-prod-purchase" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((249)::bigint);
+ALTER TABLE ONLY isahl."zc_id_stus-prod-request" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((250)::bigint);
+ALTER TABLE ONLY isahl."zc_id_stus-prod-sales" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((251)::bigint);
+ALTER TABLE ONLY isahl."zc_id_stus-purchase" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((252)::bigint);
+ALTER TABLE ONLY isahl."zc_id_stus-repository" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((253)::bigint);
+ALTER TABLE ONLY isahl."zc_id_stus-retail" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((254)::bigint);
+ALTER TABLE ONLY isahl."zc_id_stus-service" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((255)::bigint);
+ALTER TABLE ONLY isahl."zc_id_stus-supranational" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((256)::bigint);
+ALTER TABLE ONLY isahl."zc_id_unit-area" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((257)::bigint);
+ALTER TABLE ONLY isahl."zc_id_unit-common" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((258)::bigint);
+ALTER TABLE ONLY isahl."zc_id_unit-container" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((259)::bigint);
+ALTER TABLE ONLY isahl."zc_id_unit-currency" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((260)::bigint);
+ALTER TABLE ONLY isahl."zc_id_unit-data" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((261)::bigint);
+ALTER TABLE ONLY isahl."zc_id_unit-distance" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((262)::bigint);
+ALTER TABLE ONLY isahl."zc_id_unit-duration" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((263)::bigint);
+ALTER TABLE ONLY isahl."zc_id_unit-energy" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((264)::bigint);
+ALTER TABLE ONLY isahl."zc_id_unit-volume" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((265)::bigint);
+ALTER TABLE ONLY isahl."zc_id_unit-weight" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((266)::bigint);
+ALTER TABLE ONLY isahl."zc_id_unit-working" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((267)::bigint);
 ALTER TABLE ONLY isahl."zc_id_vers-context" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_bill" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_bom" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
@@ -41491,14 +41707,14 @@ ALTER TABLE ONLY isahl."zc_id_carrier" ALTER COLUMN id SET DEFAULT isahl.gen_nex
 ALTER TABLE ONLY isahl."zc_id_device" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_document" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_event" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
-ALTER TABLE ONLY isahl."zc_id_formula" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((219)::bigint);
+ALTER TABLE ONLY isahl."zc_id_formula" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((225)::bigint);
 ALTER TABLE ONLY isahl."zc_id_invoice" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_law" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
-ALTER TABLE ONLY isahl."zc_id_lifecycle_r_category" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((220)::bigint);
-ALTER TABLE ONLY isahl."zc_id_lifecycle_r_evaluation" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((221)::bigint);
-ALTER TABLE ONLY isahl."zc_id_lifecycle_r_status" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((222)::bigint);
-ALTER TABLE ONLY isahl."zc_id_lifecycle_r_tags" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((223)::bigint);
-ALTER TABLE ONLY isahl."zc_id_lifecycle_rr_non_self" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((224)::bigint);
+ALTER TABLE ONLY isahl."zc_id_lifecycle_r_category" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((226)::bigint);
+ALTER TABLE ONLY isahl."zc_id_lifecycle_r_evaluation" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((227)::bigint);
+ALTER TABLE ONLY isahl."zc_id_lifecycle_r_status" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((228)::bigint);
+ALTER TABLE ONLY isahl."zc_id_lifecycle_r_tags" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((229)::bigint);
+ALTER TABLE ONLY isahl."zc_id_lifecycle_rr_non_self" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((230)::bigint);
 ALTER TABLE ONLY isahl."zc_id_military" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_operation" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_phenomena" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
@@ -41509,34 +41725,33 @@ ALTER TABLE ONLY isahl."zc_id_project" ALTER COLUMN id SET DEFAULT isahl.gen_nex
 ALTER TABLE ONLY isahl."zc_id_standard" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_subjects" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_task" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
-ALTER TABLE ONLY isahl."zc_id_weapon" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
-ALTER TABLE ONLY isahl."zc_id_appr-payment_rr_invoice" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((264)::bigint);
-ALTER TABLE ONLY isahl."zc_id_appr-payment_rr_smt-voucher" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((265)::bigint);
-ALTER TABLE ONLY isahl."zc_id_appr-req-time_off_r_tags" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((605)::bigint);
+ALTER TABLE ONLY isahl."zc_id_appr-payment_rr_invoice" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((270)::bigint);
+ALTER TABLE ONLY isahl."zc_id_appr-payment_rr_smt-voucher" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((271)::bigint);
+ALTER TABLE ONLY isahl."zc_id_appr-req-time_off_r_tags" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((272)::bigint);
 ALTER TABLE ONLY isahl."zc_id_bill-check" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
-ALTER TABLE ONLY isahl."zc_id_bill-check_rr_invoice" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((268)::bigint);
-ALTER TABLE ONLY isahl."zc_id_bill-check_rr_plan-payment" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((269)::bigint);
-ALTER TABLE ONLY isahl."zc_id_bill-check_rr_smt-voucher" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((270)::bigint);
-ALTER TABLE ONLY isahl."zc_id_bill-check_rr_trade_order" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((271)::bigint);
+ALTER TABLE ONLY isahl."zc_id_bill-check_rr_invoice" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((275)::bigint);
+ALTER TABLE ONLY isahl."zc_id_bill-check_rr_plan-payment" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((276)::bigint);
+ALTER TABLE ONLY isahl."zc_id_bill-check_rr_smt-voucher" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((277)::bigint);
+ALTER TABLE ONLY isahl."zc_id_bill-check_rr_trade_order" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((278)::bigint);
 ALTER TABLE ONLY isahl."zc_id_bill-customs_declaration" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_bill-pricing" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_bill-ticket" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_bom-assemble" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_bom-combine" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
-ALTER TABLE ONLY isahl."zc_id_cate-inv-title-cm" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((274)::bigint);
-ALTER TABLE ONLY isahl."zc_id_cate-inv-title-ns" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((275)::bigint);
-ALTER TABLE ONLY isahl."zc_id_cate-ope-title-cm" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((276)::bigint);
-ALTER TABLE ONLY isahl."zc_id_cate-ope-title-ns" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((277)::bigint);
-ALTER TABLE ONLY isahl."zc_id_cate-tsp-title-cm" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((278)::bigint);
-ALTER TABLE ONLY isahl."zc_id_cate-tsp-title-ns" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((279)::bigint);
+ALTER TABLE ONLY isahl."zc_id_cate-inv-title-cm" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((281)::bigint);
+ALTER TABLE ONLY isahl."zc_id_cate-inv-title-ns" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((282)::bigint);
+ALTER TABLE ONLY isahl."zc_id_cate-ope-title-cm" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((283)::bigint);
+ALTER TABLE ONLY isahl."zc_id_cate-ope-title-ns" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((284)::bigint);
+ALTER TABLE ONLY isahl."zc_id_cate-tsp-title-cm" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((285)::bigint);
+ALTER TABLE ONLY isahl."zc_id_cate-tsp-title-ns" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((286)::bigint);
 ALTER TABLE ONLY isahl."zc_id_cont-employment-purchase" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_cont-marriage" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_cont-transport-purchase" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_cont-transport-sales" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
-ALTER TABLE ONLY isahl."zc_id_cont-transport_rr_stop" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((280)::bigint);
-ALTER TABLE ONLY isahl."zc_id_contract_r_pay-method" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((283)::bigint);
-ALTER TABLE ONLY isahl."zc_id_deta-damage_r_scrap" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((291)::bigint);
-ALTER TABLE ONLY isahl."zc_id_deta-training_rr_matter" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((292)::bigint);
+ALTER TABLE ONLY isahl."zc_id_cont-transport_rr_stop" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((287)::bigint);
+ALTER TABLE ONLY isahl."zc_id_contract_r_pay-method" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((290)::bigint);
+ALTER TABLE ONLY isahl."zc_id_deta-damage_r_scrap" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((298)::bigint);
+ALTER TABLE ONLY isahl."zc_id_deta-training_rr_matter" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((299)::bigint);
 ALTER TABLE ONLY isahl."zc_id_devi-camera" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_devi-cash_register" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_devi-chess" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
@@ -41546,9 +41761,9 @@ ALTER TABLE ONLY isahl."zc_id_devi-measure" ALTER COLUMN id SET DEFAULT isahl.ge
 ALTER TABLE ONLY isahl."zc_id_devi-seal" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_devi-sensor" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_docu-accounting" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
-ALTER TABLE ONLY isahl."zc_id_empl-agent_rr_llm-config" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((294)::bigint);
-ALTER TABLE ONLY isahl."zc_id_empl-natural_rr_consanguinity" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((295)::bigint);
-ALTER TABLE ONLY isahl."zc_id_empl-natural_rr_country" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((296)::bigint);
+ALTER TABLE ONLY isahl."zc_id_empl-agent_rr_llm-config" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((301)::bigint);
+ALTER TABLE ONLY isahl."zc_id_empl-natural_rr_consanguinity" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((302)::bigint);
+ALTER TABLE ONLY isahl."zc_id_empl-natural_rr_country" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((303)::bigint);
 ALTER TABLE ONLY isahl."zc_id_even-approve" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_even-damage" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_even-exception" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
@@ -41557,9 +41772,9 @@ ALTER TABLE ONLY isahl."zc_id_even-modify" ALTER COLUMN id SET DEFAULT isahl.gen
 ALTER TABLE ONLY isahl."zc_id_even-off_duty" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_even-on_duty" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_even-tar_damage" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
-ALTER TABLE ONLY isahl."zc_id_form-calculation" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((299)::bigint);
-ALTER TABLE ONLY isahl."zc_id_form-condition" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((300)::bigint);
-ALTER TABLE ONLY isahl."zc_id_form-mapping" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((301)::bigint);
+ALTER TABLE ONLY isahl."zc_id_form-calculation" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((306)::bigint);
+ALTER TABLE ONLY isahl."zc_id_form-condition" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((307)::bigint);
+ALTER TABLE ONLY isahl."zc_id_form-mapping" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((308)::bigint);
 ALTER TABLE ONLY isahl."zc_id_invo-credit_note" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_invo-tax-list" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_law-civil" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
@@ -41567,15 +41782,15 @@ ALTER TABLE ONLY isahl."zc_id_law-common" ALTER COLUMN id SET DEFAULT isahl.gen_
 ALTER TABLE ONLY isahl."zc_id_law-intl" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_law-mixed" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_law-religious" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
-ALTER TABLE ONLY isahl."zc_id_lifecycle_r_primary-status" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((305)::bigint);
-ALTER TABLE ONLY isahl."zc_id_lifecycle_r_rollback-status" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((306)::bigint);
+ALTER TABLE ONLY isahl."zc_id_lifecycle_r_primary-status" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((312)::bigint);
+ALTER TABLE ONLY isahl."zc_id_lifecycle_r_rollback-status" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((313)::bigint);
 ALTER TABLE ONLY isahl."zc_id_mili-command" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_mili-obejective" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_mili-observation" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
-ALTER TABLE ONLY isahl."zc_id_mili-observation_rr_command" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((311)::bigint);
-ALTER TABLE ONLY isahl."zc_id_mili-observation_rr_mili-unit" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((642)::bigint);
-ALTER TABLE ONLY isahl."zc_id_mili-observation_rr_phenomena" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((312)::bigint);
-ALTER TABLE ONLY isahl."zc_id_mili-observation_rr_repo-msg" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((313)::bigint);
+ALTER TABLE ONLY isahl."zc_id_mili-observation_rr_command" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((318)::bigint);
+ALTER TABLE ONLY isahl."zc_id_mili-observation_rr_mili-unit" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((319)::bigint);
+ALTER TABLE ONLY isahl."zc_id_mili-observation_rr_phenomena" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((320)::bigint);
+ALTER TABLE ONLY isahl."zc_id_mili-observation_rr_repo-msg" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((321)::bigint);
 ALTER TABLE ONLY isahl."zc_id_mili-resource" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_mili-target" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_mili-unit" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
@@ -41632,15 +41847,15 @@ ALTER TABLE ONLY isahl."zc_id_oper-tsp_package" ALTER COLUMN id SET DEFAULT isah
 ALTER TABLE ONLY isahl."zc_id_orde-consult" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_orde-manual" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_orde-payment" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
-ALTER TABLE ONLY isahl."zc_id_orde-payment_rr_cash_register" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((321)::bigint);
+ALTER TABLE ONLY isahl."zc_id_orde-payment_rr_cash_register" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((329)::bigint);
 ALTER TABLE ONLY isahl."zc_id_orde-retail" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_orde-storage" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_orde-traffic" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
-ALTER TABLE ONLY isahl."zc_id_orde-traffic_rr_tsp-voucher" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((322)::bigint);
+ALTER TABLE ONLY isahl."zc_id_orde-traffic_rr_tsp-voucher" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((330)::bigint);
 ALTER TABLE ONLY isahl."zc_id_order-after_sales" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
-ALTER TABLE ONLY isahl."zc_id_order_rr_obj-rep" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((324)::bigint);
-ALTER TABLE ONLY isahl."zc_id_order_rr_subj-rep" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((325)::bigint);
-ALTER TABLE ONLY isahl."zc_id_orga-department_rr_project" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((326)::bigint);
+ALTER TABLE ONLY isahl."zc_id_order_rr_obj-rep" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((332)::bigint);
+ALTER TABLE ONLY isahl."zc_id_order_rr_subj-rep" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((333)::bigint);
+ALTER TABLE ONLY isahl."zc_id_orga-department_rr_project" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((334)::bigint);
 ALTER TABLE ONLY isahl."zc_id_phen-geohazard" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_phen-weather" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_plan-business" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
@@ -41650,9 +41865,9 @@ ALTER TABLE ONLY isahl."zc_id_plan-duty" ALTER COLUMN id SET DEFAULT isahl.gen_n
 ALTER TABLE ONLY isahl."zc_id_plan-inbound" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_plan-maintain" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_plan-making" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
-ALTER TABLE ONLY isahl."zc_id_plan-making_rr_prod" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((329)::bigint);
+ALTER TABLE ONLY isahl."zc_id_plan-making_rr_prod" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((337)::bigint);
 ALTER TABLE ONLY isahl."zc_id_plan-material" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
-ALTER TABLE ONLY isahl."zc_id_plan-material_rr_material" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((330)::bigint);
+ALTER TABLE ONLY isahl."zc_id_plan-material_rr_material" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((338)::bigint);
 ALTER TABLE ONLY isahl."zc_id_plan-mili-attack" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_plan-outbound" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_plan-payment" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
@@ -41660,9 +41875,9 @@ ALTER TABLE ONLY isahl."zc_id_plan-perform" ALTER COLUMN id SET DEFAULT isahl.ge
 ALTER TABLE ONLY isahl."zc_id_plan-project" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_plan-promotion" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_plan-purchase" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
-ALTER TABLE ONLY isahl."zc_id_plan-purchase_rr_material" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((331)::bigint);
+ALTER TABLE ONLY isahl."zc_id_plan-purchase_rr_material" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((339)::bigint);
 ALTER TABLE ONLY isahl."zc_id_plan-recruitment" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
-ALTER TABLE ONLY isahl."zc_id_plan-recruitment_rr_position" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((332)::bigint);
+ALTER TABLE ONLY isahl."zc_id_plan-recruitment_rr_position" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((340)::bigint);
 ALTER TABLE ONLY isahl."zc_id_prjt-inte_ctrl-case" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_prjt-marketing" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_prjt-proc_ctrl" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
@@ -41675,34 +41890,34 @@ ALTER TABLE ONLY isahl."zc_id_proc-project" ALTER COLUMN id SET DEFAULT isahl.ge
 ALTER TABLE ONLY isahl."zc_id_proc-purchase" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_proc-review" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_proc-service" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
-ALTER TABLE ONLY isahl."zc_id_prod-apparel_r_fabric" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((338)::bigint);
-ALTER TABLE ONLY isahl."zc_id_prod-apparel_r_style" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((339)::bigint);
+ALTER TABLE ONLY isahl."zc_id_prod-apparel_r_fabric" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((346)::bigint);
+ALTER TABLE ONLY isahl."zc_id_prod-apparel_r_style" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((347)::bigint);
 ALTER TABLE ONLY isahl."zc_id_prod-combine" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_prod-data" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_prod-investigation" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
-ALTER TABLE ONLY isahl."zc_id_prod-investigation_rr_bill-evidence" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((340)::bigint);
-ALTER TABLE ONLY isahl."zc_id_prod-investigation_rr_event-evidence" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((341)::bigint);
-ALTER TABLE ONLY isahl."zc_id_prod-investigation_rr_smt-evidence" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((342)::bigint);
+ALTER TABLE ONLY isahl."zc_id_prod-investigation_rr_bill-evidence" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((348)::bigint);
+ALTER TABLE ONLY isahl."zc_id_prod-investigation_rr_event-evidence" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((349)::bigint);
+ALTER TABLE ONLY isahl."zc_id_prod-investigation_rr_smt-evidence" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((350)::bigint);
 ALTER TABLE ONLY isahl."zc_id_prod-lease" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
-ALTER TABLE ONLY isahl."zc_id_prod-loading_r_description" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((343)::bigint);
+ALTER TABLE ONLY isahl."zc_id_prod-loading_r_description" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((351)::bigint);
 ALTER TABLE ONLY isahl."zc_id_prod-made" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_prod-operate" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_prod-payload" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_prod-proxy" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
-ALTER TABLE ONLY isahl."zc_id_prod-proxy_rr_principal" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((344)::bigint);
+ALTER TABLE ONLY isahl."zc_id_prod-proxy_rr_principal" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((352)::bigint);
 ALTER TABLE ONLY isahl."zc_id_prod-pub_affairs" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_prod-publicity" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_prod-purchase" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_prod-request" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
-ALTER TABLE ONLY isahl."zc_id_prod-retail_r_barcode" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((345)::bigint);
-ALTER TABLE ONLY isahl."zc_id_prod-retail_r_description" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((346)::bigint);
-ALTER TABLE ONLY isahl."zc_id_prod-retail_r_hscode" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((347)::bigint);
+ALTER TABLE ONLY isahl."zc_id_prod-retail_r_barcode" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((353)::bigint);
+ALTER TABLE ONLY isahl."zc_id_prod-retail_r_description" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((354)::bigint);
+ALTER TABLE ONLY isahl."zc_id_prod-retail_r_hscode" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((355)::bigint);
 ALTER TABLE ONLY isahl."zc_id_prod-sales" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_prod-traffic" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
-ALTER TABLE ONLY isahl."zc_id_prod-traffic_rr_contacts" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((348)::bigint);
+ALTER TABLE ONLY isahl."zc_id_prod-traffic_rr_contacts" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((356)::bigint);
 ALTER TABLE ONLY isahl."zc_id_prod-transform" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
-ALTER TABLE ONLY isahl."zc_id_prod-transform_r_composition" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((350)::bigint);
-ALTER TABLE ONLY isahl."zc_id_prod-transport_rr_stop" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((351)::bigint);
+ALTER TABLE ONLY isahl."zc_id_prod-transform_r_composition" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((358)::bigint);
+ALTER TABLE ONLY isahl."zc_id_prod-transport_rr_stop" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((359)::bigint);
 ALTER TABLE ONLY isahl."zc_id_stan-air" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_stan-clause" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_stan-operation" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
@@ -41716,8 +41931,8 @@ ALTER TABLE ONLY isahl."zc_id_stat-mal-voucher" ALTER COLUMN id SET DEFAULT isah
 ALTER TABLE ONLY isahl."zc_id_stat-ren-voucher" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_stat-slf-voucher" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_stat-smt-voucher" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
-ALTER TABLE ONLY isahl."zc_id_stat-sto-voucher_rr_tsk-meter" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((367)::bigint);
-ALTER TABLE ONLY isahl."zc_id_stat-trade_order_r_pay-method" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((368)::bigint);
+ALTER TABLE ONLY isahl."zc_id_stat-sto-voucher_rr_tsk-meter" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((375)::bigint);
+ALTER TABLE ONLY isahl."zc_id_stat-trade_order_r_pay-method" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((376)::bigint);
 ALTER TABLE ONLY isahl."zc_id_stat-tsk-action" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_stat-tsk-make" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_stat-tsk-meter" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
@@ -41763,29 +41978,29 @@ ALTER TABLE ONLY isahl."zc_id_stor-plc-terminal" ALTER COLUMN id SET DEFAULT isa
 ALTER TABLE ONLY isahl."zc_id_stor-plc-url" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_stor-plc-warehouse" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_stor-plc-yard" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
-ALTER TABLE ONLY isahl."zc_id_stor-traffic_line_rr_stop" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((369)::bigint);
-ALTER TABLE ONLY isahl."zc_id_storage_rr_stock-in" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((370)::bigint);
-ALTER TABLE ONLY isahl."zc_id_stus-department" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((371)::bigint);
-ALTER TABLE ONLY isahl."zc_id_stus-legal_person" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((372)::bigint);
-ALTER TABLE ONLY isahl."zc_id_stus-vehicle" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((373)::bigint);
+ALTER TABLE ONLY isahl."zc_id_stor-traffic_line_rr_stop" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((377)::bigint);
+ALTER TABLE ONLY isahl."zc_id_storage_rr_stock-in" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((378)::bigint);
+ALTER TABLE ONLY isahl."zc_id_stus-department" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((379)::bigint);
+ALTER TABLE ONLY isahl."zc_id_stus-legal_person" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((380)::bigint);
+ALTER TABLE ONLY isahl."zc_id_stus-vehicle" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((381)::bigint);
 ALTER TABLE ONLY isahl."zc_id_subj-bank" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_subj-employee" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_subj-group" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
-ALTER TABLE ONLY isahl."zc_id_subj-group_rr_project" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((374)::bigint);
+ALTER TABLE ONLY isahl."zc_id_subj-group_rr_project" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((382)::bigint);
 ALTER TABLE ONLY isahl."zc_id_subj-hierarchy" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
-ALTER TABLE ONLY isahl."zc_id_subj-hierarchy_rr_subordinate" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((375)::bigint);
-ALTER TABLE ONLY isahl."zc_id_subj-military_rr_position" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((625)::bigint);
-ALTER TABLE ONLY isahl."zc_id_subj-org_rr_employee" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((377)::bigint);
-ALTER TABLE ONLY isahl."zc_id_subj-org_rr_member" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((378)::bigint);
-ALTER TABLE ONLY isahl."zc_id_subj-org_rr_position" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((379)::bigint);
-ALTER TABLE ONLY isahl."zc_id_subj-org_rr_sharehold" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((380)::bigint);
+ALTER TABLE ONLY isahl."zc_id_subj-hierarchy_rr_subordinate" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((383)::bigint);
+ALTER TABLE ONLY isahl."zc_id_subj-military_rr_position" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((384)::bigint);
+ALTER TABLE ONLY isahl."zc_id_subj-org_rr_employee" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((386)::bigint);
+ALTER TABLE ONLY isahl."zc_id_subj-org_rr_member" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((387)::bigint);
+ALTER TABLE ONLY isahl."zc_id_subj-org_rr_position" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((388)::bigint);
+ALTER TABLE ONLY isahl."zc_id_subj-org_rr_sharehold" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((389)::bigint);
 ALTER TABLE ONLY isahl."zc_id_subj-position" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
-ALTER TABLE ONLY isahl."zc_id_subj-post_rr_employee" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((381)::bigint);
-ALTER TABLE ONLY isahl."zc_id_subj-post_rr_view" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((382)::bigint);
+ALTER TABLE ONLY isahl."zc_id_subj-post_rr_employee" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((390)::bigint);
+ALTER TABLE ONLY isahl."zc_id_subj-post_rr_view" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((391)::bigint);
 ALTER TABLE ONLY isahl."zc_id_subj-sovereign" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_subj-team" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
-ALTER TABLE ONLY isahl."zc_id_subj-team_rr_equipment" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((629)::bigint);
-ALTER TABLE ONLY isahl."zc_id_subj-team_rr_member" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((627)::bigint);
+ALTER TABLE ONLY isahl."zc_id_subj-team_rr_equipment" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((393)::bigint);
+ALTER TABLE ONLY isahl."zc_id_subj-team_rr_member" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((394)::bigint);
 ALTER TABLE ONLY isahl."zc_id_task-counting" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_task-design" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_task-develop" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
@@ -41806,64 +42021,62 @@ ALTER TABLE ONLY isahl."zc_id_task-scrap" ALTER COLUMN id SET DEFAULT isahl.gen_
 ALTER TABLE ONLY isahl."zc_id_task-shipment" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_task-storage" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_task-take_off_stock" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
-ALTER TABLE ONLY isahl."zc_id_task_rr_stat-tsk" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((387)::bigint);
-ALTER TABLE ONLY isahl."zc_id_task_rr_sto-voucher" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((388)::bigint);
+ALTER TABLE ONLY isahl."zc_id_task_rr_stat-tsk" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((398)::bigint);
+ALTER TABLE ONLY isahl."zc_id_task_rr_sto-voucher" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((399)::bigint);
 ALTER TABLE ONLY isahl."zc_id_thre-meeting" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
-ALTER TABLE ONLY isahl."zc_id_thread_rr_topic-x" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((389)::bigint);
-ALTER TABLE ONLY isahl."zc_id_vers-context_r_baseline" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((390)::bigint);
-ALTER TABLE ONLY isahl."zc_id_weap-arm" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
-ALTER TABLE ONLY isahl."zc_id_weap-cannon" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
-ALTER TABLE ONLY isahl."zc_id_agreement_r_calc" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((262)::bigint);
-ALTER TABLE ONLY isahl."zc_id_audit_rr_auditee" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((266)::bigint);
-ALTER TABLE ONLY isahl."zc_id_audit_rr_conclusion" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((267)::bigint);
-ALTER TABLE ONLY isahl."zc_id_bill_rr_process" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((272)::bigint);
-ALTER TABLE ONLY isahl."zc_id_bill_rr_recipients" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((273)::bigint);
-ALTER TABLE ONLY isahl."zc_id_contacts_rr_infos" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((281)::bigint);
-ALTER TABLE ONLY isahl."zc_id_contract_rr_law" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((285)::bigint);
-ALTER TABLE ONLY isahl."zc_id_contract_rr_matter" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((286)::bigint);
-ALTER TABLE ONLY isahl."zc_id_contract_rr_party" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((287)::bigint);
-ALTER TABLE ONLY isahl."zc_id_contract_rr_symmetry" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((289)::bigint);
-ALTER TABLE ONLY isahl."zc_id_demand_rr_supply" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((290)::bigint);
-ALTER TABLE ONLY isahl."zc_id_device_rr_protocol" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((293)::bigint);
-ALTER TABLE ONLY isahl."zc_id_entity_rr_contacts" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((297)::bigint);
-ALTER TABLE ONLY isahl."zc_id_entity_rr_identity" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((298)::bigint);
-ALTER TABLE ONLY isahl."zc_id_geometry" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((302)::bigint);
-ALTER TABLE ONLY isahl."zc_id_identity_rr_country" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((303)::bigint);
-ALTER TABLE ONLY isahl."zc_id_level" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((304)::bigint);
-ALTER TABLE ONLY isahl."zc_id_lifecycle_rr_foreign" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((307)::bigint);
-ALTER TABLE ONLY isahl."zc_id_lifecycle_rr_form" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((308)::bigint);
-ALTER TABLE ONLY isahl."zc_id_master_rr_slave" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((309)::bigint);
-ALTER TABLE ONLY isahl."zc_id_operation_rr_approve" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((314)::bigint);
-ALTER TABLE ONLY isahl."zc_id_operation_rr_dependency" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((315)::bigint);
-ALTER TABLE ONLY isahl."zc_id_operation_rr_event" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((316)::bigint);
-ALTER TABLE ONLY isahl."zc_id_operation_rr_post" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((317)::bigint);
-ALTER TABLE ONLY isahl."zc_id_operation_rr_review" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((318)::bigint);
-ALTER TABLE ONLY isahl."zc_id_operation_rr_standard" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((319)::bigint);
-ALTER TABLE ONLY isahl."zc_id_operation_rr_task" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((320)::bigint);
-ALTER TABLE ONLY isahl."zc_id_order_rr_channel" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((323)::bigint);
-ALTER TABLE ONLY isahl."zc_id_place_rr_address" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((327)::bigint);
-ALTER TABLE ONLY isahl."zc_id_place_rr_contacts" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((328)::bigint);
-ALTER TABLE ONLY isahl."zc_id_plan_rr_event" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((334)::bigint);
-ALTER TABLE ONLY isahl."zc_id_plan_rr_participants" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((335)::bigint);
-ALTER TABLE ONLY isahl."zc_id_plan_rr_statement" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((336)::bigint);
-ALTER TABLE ONLY isahl."zc_id_production_r_pricing" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((352)::bigint);
-ALTER TABLE ONLY isahl."zc_id_production_rr_bom" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((353)::bigint);
-ALTER TABLE ONLY isahl."zc_id_production_rr_process" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((354)::bigint);
-ALTER TABLE ONLY isahl."zc_id_production_rr_project" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((355)::bigint);
-ALTER TABLE ONLY isahl."zc_id_production_rr_storage" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((356)::bigint);
-ALTER TABLE ONLY isahl."zc_id_project_r_milestone" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((357)::bigint);
-ALTER TABLE ONLY isahl."zc_id_project_rr_dependency" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((358)::bigint);
-ALTER TABLE ONLY isahl."zc_id_project_rr_process" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((359)::bigint);
-ALTER TABLE ONLY isahl."zc_id_rate" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((360)::bigint);
-ALTER TABLE ONLY isahl."zc_id_ratio" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((361)::bigint);
-ALTER TABLE ONLY isahl."zc_id_scale" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((362)::bigint);
-ALTER TABLE ONLY isahl."zc_id_segment" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((363)::bigint);
-ALTER TABLE ONLY isahl."zc_id_standard_r_formula" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((364)::bigint);
-ALTER TABLE ONLY isahl."zc_id_standard_rr_law" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((365)::bigint);
-ALTER TABLE ONLY isahl."zc_id_standard_rr_reference" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((366)::bigint);
-ALTER TABLE ONLY isahl."zc_id_subjects_rr_partner" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((384)::bigint);
-ALTER TABLE ONLY isahl."zc_id_subjects_rr_storage" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((385)::bigint);
-ALTER TABLE ONLY isahl."zc_id_task_rr_dependency" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((386)::bigint);
+ALTER TABLE ONLY isahl."zc_id_thread_rr_topic-x" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((400)::bigint);
+ALTER TABLE ONLY isahl."zc_id_vers-context_r_baseline" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((401)::bigint);
+ALTER TABLE ONLY isahl."zc_id_agreement_r_calc" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((268)::bigint);
+ALTER TABLE ONLY isahl."zc_id_audit_rr_auditee" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((273)::bigint);
+ALTER TABLE ONLY isahl."zc_id_audit_rr_conclusion" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((274)::bigint);
+ALTER TABLE ONLY isahl."zc_id_bill_rr_process" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((279)::bigint);
+ALTER TABLE ONLY isahl."zc_id_bill_rr_recipients" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((280)::bigint);
+ALTER TABLE ONLY isahl."zc_id_contacts_rr_infos" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((288)::bigint);
+ALTER TABLE ONLY isahl."zc_id_contract_rr_law" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((292)::bigint);
+ALTER TABLE ONLY isahl."zc_id_contract_rr_matter" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((293)::bigint);
+ALTER TABLE ONLY isahl."zc_id_contract_rr_party" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((294)::bigint);
+ALTER TABLE ONLY isahl."zc_id_contract_rr_symmetry" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((296)::bigint);
+ALTER TABLE ONLY isahl."zc_id_demand_rr_supply" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((297)::bigint);
+ALTER TABLE ONLY isahl."zc_id_device_rr_protocol" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((300)::bigint);
+ALTER TABLE ONLY isahl."zc_id_entity_rr_contacts" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((304)::bigint);
+ALTER TABLE ONLY isahl."zc_id_entity_rr_identity" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((305)::bigint);
+ALTER TABLE ONLY isahl."zc_id_geometry" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((309)::bigint);
+ALTER TABLE ONLY isahl."zc_id_identity_rr_country" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((310)::bigint);
+ALTER TABLE ONLY isahl."zc_id_level" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((311)::bigint);
+ALTER TABLE ONLY isahl."zc_id_lifecycle_rr_foreign" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((314)::bigint);
+ALTER TABLE ONLY isahl."zc_id_lifecycle_rr_form" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((315)::bigint);
+ALTER TABLE ONLY isahl."zc_id_master_rr_slave" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((316)::bigint);
+ALTER TABLE ONLY isahl."zc_id_operation_rr_approve" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((322)::bigint);
+ALTER TABLE ONLY isahl."zc_id_operation_rr_dependency" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((323)::bigint);
+ALTER TABLE ONLY isahl."zc_id_operation_rr_event" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((324)::bigint);
+ALTER TABLE ONLY isahl."zc_id_operation_rr_post" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((325)::bigint);
+ALTER TABLE ONLY isahl."zc_id_operation_rr_review" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((326)::bigint);
+ALTER TABLE ONLY isahl."zc_id_operation_rr_standard" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((327)::bigint);
+ALTER TABLE ONLY isahl."zc_id_operation_rr_task" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((328)::bigint);
+ALTER TABLE ONLY isahl."zc_id_order_rr_channel" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((331)::bigint);
+ALTER TABLE ONLY isahl."zc_id_place_rr_address" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((335)::bigint);
+ALTER TABLE ONLY isahl."zc_id_place_rr_contacts" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((336)::bigint);
+ALTER TABLE ONLY isahl."zc_id_plan_rr_event" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((342)::bigint);
+ALTER TABLE ONLY isahl."zc_id_plan_rr_participants" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((343)::bigint);
+ALTER TABLE ONLY isahl."zc_id_plan_rr_statement" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((344)::bigint);
+ALTER TABLE ONLY isahl."zc_id_production_r_pricing" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((360)::bigint);
+ALTER TABLE ONLY isahl."zc_id_production_rr_bom" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((361)::bigint);
+ALTER TABLE ONLY isahl."zc_id_production_rr_process" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((362)::bigint);
+ALTER TABLE ONLY isahl."zc_id_production_rr_project" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((363)::bigint);
+ALTER TABLE ONLY isahl."zc_id_production_rr_storage" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((364)::bigint);
+ALTER TABLE ONLY isahl."zc_id_project_r_milestone" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((365)::bigint);
+ALTER TABLE ONLY isahl."zc_id_project_rr_dependency" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((366)::bigint);
+ALTER TABLE ONLY isahl."zc_id_project_rr_process" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((367)::bigint);
+ALTER TABLE ONLY isahl."zc_id_rate" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((368)::bigint);
+ALTER TABLE ONLY isahl."zc_id_ratio" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((369)::bigint);
+ALTER TABLE ONLY isahl."zc_id_scale" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((370)::bigint);
+ALTER TABLE ONLY isahl."zc_id_segment" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((371)::bigint);
+ALTER TABLE ONLY isahl."zc_id_standard_r_formula" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((372)::bigint);
+ALTER TABLE ONLY isahl."zc_id_standard_rr_law" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((373)::bigint);
+ALTER TABLE ONLY isahl."zc_id_standard_rr_reference" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((374)::bigint);
+ALTER TABLE ONLY isahl."zc_id_subjects_rr_partner" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((395)::bigint);
+ALTER TABLE ONLY isahl."zc_id_subjects_rr_storage" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((396)::bigint);
+ALTER TABLE ONLY isahl."zc_id_task_rr_dependency" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((397)::bigint);
 ALTER TABLE ONLY isahl."zc_id_appr-authorization" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_appr-bid-evaluation" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_appr-code-review" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
@@ -41881,62 +42094,62 @@ ALTER TABLE ONLY isahl."zc_id_appr-purchase" ALTER COLUMN id SET DEFAULT isahl.g
 ALTER TABLE ONLY isahl."zc_id_appr-recruitment" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_appr-req-time_off" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_appr-user_verify" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
-ALTER TABLE ONLY isahl."zc_id_bill-check_r_verify-status" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((391)::bigint);
-ALTER TABLE ONLY isahl."zc_id_bill-ticket_r_verify-status" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((392)::bigint);
+ALTER TABLE ONLY isahl."zc_id_bill-check_r_verify-status" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((402)::bigint);
+ALTER TABLE ONLY isahl."zc_id_bill-ticket_r_verify-status" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((403)::bigint);
 ALTER TABLE ONLY isahl."zc_id_bom-equipment" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_bom-file" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_bom-gift_set" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_bom-solution" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
-ALTER TABLE ONLY isahl."zc_id_calc-prod_pricing" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((394)::bigint);
-ALTER TABLE ONLY isahl."zc_id_calc-sales_bonus" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((395)::bigint);
-ALTER TABLE ONLY isahl."zc_id_deta-bill-check_r_verify-status" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((399)::bigint);
-ALTER TABLE ONLY isahl."zc_id_deta-tsk_r_verify-status" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((400)::bigint);
-ALTER TABLE ONLY isahl."zc_id_device_r_iot-status" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((401)::bigint);
-ALTER TABLE ONLY isahl."zc_id_docu-accounting_rr_bills" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((402)::bigint);
-ALTER TABLE ONLY isahl."zc_id_docu-accounting_rr_smt-voucher" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((403)::bigint);
+ALTER TABLE ONLY isahl."zc_id_calc-prod_pricing" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((405)::bigint);
+ALTER TABLE ONLY isahl."zc_id_calc-sales_bonus" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((406)::bigint);
+ALTER TABLE ONLY isahl."zc_id_deta-bill-check_r_verify-status" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((410)::bigint);
+ALTER TABLE ONLY isahl."zc_id_deta-tsk_r_verify-status" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((411)::bigint);
+ALTER TABLE ONLY isahl."zc_id_device_r_iot-status" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((412)::bigint);
+ALTER TABLE ONLY isahl."zc_id_docu-accounting_rr_bills" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((413)::bigint);
+ALTER TABLE ONLY isahl."zc_id_docu-accounting_rr_smt-voucher" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((414)::bigint);
 ALTER TABLE ONLY isahl."zc_id_empl-agent" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_empl-natural" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
-ALTER TABLE ONLY isahl."zc_id_empl-natural_r_marital-status" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((404)::bigint);
-ALTER TABLE ONLY isahl."zc_id_form-access" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((411)::bigint);
-ALTER TABLE ONLY isahl."zc_id_form-calc_tax" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((413)::bigint);
-ALTER TABLE ONLY isahl."zc_id_geog-area" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((416)::bigint);
-ALTER TABLE ONLY isahl."zc_id_geog-circle" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((417)::bigint);
-ALTER TABLE ONLY isahl."zc_id_geog-path" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((418)::bigint);
-ALTER TABLE ONLY isahl."zc_id_geog-point" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((419)::bigint);
-ALTER TABLE ONLY isahl."zc_id_geog-polygon" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((420)::bigint);
-ALTER TABLE ONLY isahl."zc_id_geom-area" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((421)::bigint);
-ALTER TABLE ONLY isahl."zc_id_geom-circle" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((422)::bigint);
-ALTER TABLE ONLY isahl."zc_id_geom-coordinate" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((423)::bigint);
-ALTER TABLE ONLY isahl."zc_id_geom-path" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((424)::bigint);
-ALTER TABLE ONLY isahl."zc_id_geom-polygon" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((425)::bigint);
+ALTER TABLE ONLY isahl."zc_id_empl-natural_r_marital-status" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((415)::bigint);
+ALTER TABLE ONLY isahl."zc_id_form-access" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((422)::bigint);
+ALTER TABLE ONLY isahl."zc_id_form-calc_tax" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((424)::bigint);
+ALTER TABLE ONLY isahl."zc_id_geog-area" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((427)::bigint);
+ALTER TABLE ONLY isahl."zc_id_geog-circle" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((428)::bigint);
+ALTER TABLE ONLY isahl."zc_id_geog-path" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((429)::bigint);
+ALTER TABLE ONLY isahl."zc_id_geog-point" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((430)::bigint);
+ALTER TABLE ONLY isahl."zc_id_geog-polygon" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((431)::bigint);
+ALTER TABLE ONLY isahl."zc_id_geom-area" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((432)::bigint);
+ALTER TABLE ONLY isahl."zc_id_geom-circle" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((433)::bigint);
+ALTER TABLE ONLY isahl."zc_id_geom-coordinate" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((434)::bigint);
+ALTER TABLE ONLY isahl."zc_id_geom-path" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((435)::bigint);
+ALTER TABLE ONLY isahl."zc_id_geom-polygon" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((436)::bigint);
 ALTER TABLE ONLY isahl."zc_id_invo-electric" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_invo-form" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_invo-proforma" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
-ALTER TABLE ONLY isahl."zc_id_invoice_r_verify-status" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((426)::bigint);
+ALTER TABLE ONLY isahl."zc_id_invoice_r_verify-status" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((437)::bigint);
 ALTER TABLE ONLY isahl."zc_id_law-civil-code" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_law-common-case" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_law-common-statute" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_law-intl-custom" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_law-intl-treaty" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
-ALTER TABLE ONLY isahl."zc_id_leve-applicable" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((427)::bigint);
-ALTER TABLE ONLY isahl."zc_id_leve-bom_satisfy" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((428)::bigint);
-ALTER TABLE ONLY isahl."zc_id_leve-criticality" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((429)::bigint);
-ALTER TABLE ONLY isahl."zc_id_leve-diploma" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((430)::bigint);
-ALTER TABLE ONLY isahl."zc_id_leve-impact" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((432)::bigint);
-ALTER TABLE ONLY isahl."zc_id_leve-log" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((434)::bigint);
-ALTER TABLE ONLY isahl."zc_id_leve-loyalty" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((435)::bigint);
-ALTER TABLE ONLY isahl."zc_id_leve-plan" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((436)::bigint);
-ALTER TABLE ONLY isahl."zc_id_leve-post-seq" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((437)::bigint);
-ALTER TABLE ONLY isahl."zc_id_leve-qualification" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((440)::bigint);
-ALTER TABLE ONLY isahl."zc_id_leve-structure" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((444)::bigint);
-ALTER TABLE ONLY isahl."zc_id_leve-substitute" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((445)::bigint);
-ALTER TABLE ONLY isahl."zc_id_leve-threat" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((447)::bigint);
-ALTER TABLE ONLY isahl."zc_id_leve-value" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((449)::bigint);
-ALTER TABLE ONLY isahl."zc_id_leve-vulnerability" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((451)::bigint);
-ALTER TABLE ONLY isahl."zc_id_lifecycle_r_appraval-status" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((452)::bigint);
-ALTER TABLE ONLY isahl."zc_id_lifecycle_r_lock-status" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((453)::bigint);
-ALTER TABLE ONLY isahl."zc_id_oper-sign_rr_agreement" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((457)::bigint);
-ALTER TABLE ONLY isahl."zc_id_oper-sign_rr_contract" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((458)::bigint);
+ALTER TABLE ONLY isahl."zc_id_leve-applicable" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((438)::bigint);
+ALTER TABLE ONLY isahl."zc_id_leve-bom_satisfy" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((439)::bigint);
+ALTER TABLE ONLY isahl."zc_id_leve-criticality" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((440)::bigint);
+ALTER TABLE ONLY isahl."zc_id_leve-diploma" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((441)::bigint);
+ALTER TABLE ONLY isahl."zc_id_leve-impact" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((443)::bigint);
+ALTER TABLE ONLY isahl."zc_id_leve-log" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((445)::bigint);
+ALTER TABLE ONLY isahl."zc_id_leve-loyalty" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((446)::bigint);
+ALTER TABLE ONLY isahl."zc_id_leve-plan" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((447)::bigint);
+ALTER TABLE ONLY isahl."zc_id_leve-post-seq" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((448)::bigint);
+ALTER TABLE ONLY isahl."zc_id_leve-qualification" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((451)::bigint);
+ALTER TABLE ONLY isahl."zc_id_leve-structure" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((455)::bigint);
+ALTER TABLE ONLY isahl."zc_id_leve-substitute" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((456)::bigint);
+ALTER TABLE ONLY isahl."zc_id_leve-threat" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((458)::bigint);
+ALTER TABLE ONLY isahl."zc_id_leve-value" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((460)::bigint);
+ALTER TABLE ONLY isahl."zc_id_leve-vulnerability" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((462)::bigint);
+ALTER TABLE ONLY isahl."zc_id_lifecycle_r_appraval-status" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((463)::bigint);
+ALTER TABLE ONLY isahl."zc_id_lifecycle_r_lock-status" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((464)::bigint);
+ALTER TABLE ONLY isahl."zc_id_oper-sign_rr_agreement" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((468)::bigint);
+ALTER TABLE ONLY isahl."zc_id_oper-sign_rr_contract" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((469)::bigint);
 ALTER TABLE ONLY isahl."zc_id_orde-ahbl" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_orde-airlift" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_orde-hbl" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
@@ -41946,12 +42159,12 @@ ALTER TABLE ONLY isahl."zc_id_orde-multimodal" ALTER COLUMN id SET DEFAULT isahl
 ALTER TABLE ONLY isahl."zc_id_orde-railway" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_orde-rbl" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_orde-shipping" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
-ALTER TABLE ONLY isahl."zc_id_orde-traffic_rr_devi-seal" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((462)::bigint);
-ALTER TABLE ONLY isahl."zc_id_orde-traffic_rr_ticket" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((463)::bigint);
-ALTER TABLE ONLY isahl."zc_id_plan-payment_rr_smt-voucher" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((466)::bigint);
-ALTER TABLE ONLY isahl."zc_id_plan-perform_rr_tsk-make" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((467)::bigint);
-ALTER TABLE ONLY isahl."zc_id_plan-perform_rr_tsp-voucher" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((468)::bigint);
-ALTER TABLE ONLY isahl."zc_id_plan-perform_rr_whs-voucher" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((469)::bigint);
+ALTER TABLE ONLY isahl."zc_id_orde-traffic_rr_devi-seal" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((473)::bigint);
+ALTER TABLE ONLY isahl."zc_id_orde-traffic_rr_ticket" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((474)::bigint);
+ALTER TABLE ONLY isahl."zc_id_plan-payment_rr_smt-voucher" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((477)::bigint);
+ALTER TABLE ONLY isahl."zc_id_plan-perform_rr_tsk-make" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((478)::bigint);
+ALTER TABLE ONLY isahl."zc_id_plan-perform_rr_tsp-voucher" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((479)::bigint);
+ALTER TABLE ONLY isahl."zc_id_plan-perform_rr_whs-voucher" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((480)::bigint);
 ALTER TABLE ONLY isahl."zc_id_prod-ammunition" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_prod-channel_cost-sales" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_prod-conclusion" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
@@ -41995,9 +42208,9 @@ ALTER TABLE ONLY isahl."zc_id_prod-inquiry-sales" ALTER COLUMN id SET DEFAULT is
 ALTER TABLE ONLY isahl."zc_id_prod-insurance" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_prod-legal_tender" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_prod-loading" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
-ALTER TABLE ONLY isahl."zc_id_prod-made_rr_prod-purchase" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((473)::bigint);
-ALTER TABLE ONLY isahl."zc_id_prod-made_rr_project" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((474)::bigint);
-ALTER TABLE ONLY isahl."zc_id_prod-made_rr_stor-place" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((475)::bigint);
+ALTER TABLE ONLY isahl."zc_id_prod-made_rr_prod-purchase" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((484)::bigint);
+ALTER TABLE ONLY isahl."zc_id_prod-made_rr_project" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((485)::bigint);
+ALTER TABLE ONLY isahl."zc_id_prod-made_rr_stor-place" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((486)::bigint);
 ALTER TABLE ONLY isahl."zc_id_prod-manual" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_prod-marks_labeling-made" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_prod-marks_labeling-purchase" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
@@ -42017,7 +42230,7 @@ ALTER TABLE ONLY isahl."zc_id_prod-openapi-purchase" ALTER COLUMN id SET DEFAULT
 ALTER TABLE ONLY isahl."zc_id_prod-openapi-request" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_prod-openapi-sales" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_prod-passenger" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
-ALTER TABLE ONLY isahl."zc_id_prod-payload_rr_stor-container" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((476)::bigint);
+ALTER TABLE ONLY isahl."zc_id_prod-payload_rr_stor-container" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((487)::bigint);
 ALTER TABLE ONLY isahl."zc_id_prod-ports-purchase" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_prod-ports-request" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_prod-ports-sales" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
@@ -42025,7 +42238,7 @@ ALTER TABLE ONLY isahl."zc_id_prod-prj_data-made" ALTER COLUMN id SET DEFAULT is
 ALTER TABLE ONLY isahl."zc_id_prod-prj_data-purchase" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_prod-prj_data-request" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_prod-prj_data-sales" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
-ALTER TABLE ONLY isahl."zc_id_prod-prj_data_rr_project" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((477)::bigint);
+ALTER TABLE ONLY isahl."zc_id_prod-prj_data_rr_project" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((488)::bigint);
 ALTER TABLE ONLY isahl."zc_id_prod-project-made" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_prod-project-purchase" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_prod-project-request" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
@@ -42034,7 +42247,7 @@ ALTER TABLE ONLY isahl."zc_id_prod-publicity-made" ALTER COLUMN id SET DEFAULT i
 ALTER TABLE ONLY isahl."zc_id_prod-publicity-purchase" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_prod-publicity-request" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_prod-publicity-sales" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
-ALTER TABLE ONLY isahl."zc_id_prod-purchase_rr_project" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((478)::bigint);
+ALTER TABLE ONLY isahl."zc_id_prod-purchase_rr_project" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((489)::bigint);
 ALTER TABLE ONLY isahl."zc_id_prod-pxy-auto_mfg-made" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_prod-pxy-components-made" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_prod-pxy-fo_express-made" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
@@ -42051,12 +42264,12 @@ ALTER TABLE ONLY isahl."zc_id_prod-rdc_express-sales" ALTER COLUMN id SET DEFAUL
 ALTER TABLE ONLY isahl."zc_id_prod-rdc_pickup-purchase" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_prod-rdc_pickup-request" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_prod-rdc_pickup-sales" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
-ALTER TABLE ONLY isahl."zc_id_prod-request_rr_prod-sales" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((479)::bigint);
-ALTER TABLE ONLY isahl."zc_id_prod-request_rr_project" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((480)::bigint);
+ALTER TABLE ONLY isahl."zc_id_prod-request_rr_prod-sales" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((490)::bigint);
+ALTER TABLE ONLY isahl."zc_id_prod-request_rr_project" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((491)::bigint);
 ALTER TABLE ONLY isahl."zc_id_prod-retail" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
-ALTER TABLE ONLY isahl."zc_id_prod-sales_rr_prod-made" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((481)::bigint);
-ALTER TABLE ONLY isahl."zc_id_prod-sales_rr_project" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((482)::bigint);
-ALTER TABLE ONLY isahl."zc_id_prod-sales_rr_stor-place" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((483)::bigint);
+ALTER TABLE ONLY isahl."zc_id_prod-sales_rr_prod-made" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((492)::bigint);
+ALTER TABLE ONLY isahl."zc_id_prod-sales_rr_project" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((493)::bigint);
+ALTER TABLE ONLY isahl."zc_id_prod-sales_rr_stor-place" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((494)::bigint);
 ALTER TABLE ONLY isahl."zc_id_prod-stor_labeling-made" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_prod-stor_labeling-purchase" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_prod-stor_labeling-request" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
@@ -42078,96 +42291,96 @@ ALTER TABLE ONLY isahl."zc_id_prod-transfer_p2p-purchase" ALTER COLUMN id SET DE
 ALTER TABLE ONLY isahl."zc_id_prod-transfer_p2p-request" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_prod-transfer_p2p-sales" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_prod-weapon" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
-ALTER TABLE ONLY isahl."zc_id_production_r_log-status" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((484)::bigint);
-ALTER TABLE ONLY isahl."zc_id_production_r_transport-status" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((486)::bigint);
-ALTER TABLE ONLY isahl."zc_id_project_r_review-status" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((491)::bigint);
-ALTER TABLE ONLY isahl."zc_id_rate-angle" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((494)::bigint);
-ALTER TABLE ONLY isahl."zc_id_rate-area" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((495)::bigint);
-ALTER TABLE ONLY isahl."zc_id_rate-attrition" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((496)::bigint);
-ALTER TABLE ONLY isahl."zc_id_rate-container" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((497)::bigint);
-ALTER TABLE ONLY isahl."zc_id_rate-current" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((498)::bigint);
-ALTER TABLE ONLY isahl."zc_id_rate-data" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((500)::bigint);
-ALTER TABLE ONLY isahl."zc_id_rate-density" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((501)::bigint);
-ALTER TABLE ONLY isahl."zc_id_rate-distance" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((502)::bigint);
-ALTER TABLE ONLY isahl."zc_id_rate-duration" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((503)::bigint);
-ALTER TABLE ONLY isahl."zc_id_rate-exchange" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((505)::bigint);
-ALTER TABLE ONLY isahl."zc_id_rate-frequency" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((506)::bigint);
-ALTER TABLE ONLY isahl."zc_id_rate-illuminance" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((507)::bigint);
-ALTER TABLE ONLY isahl."zc_id_rate-intensity" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((508)::bigint);
-ALTER TABLE ONLY isahl."zc_id_rate-luminance" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((509)::bigint);
-ALTER TABLE ONLY isahl."zc_id_rate-magnetic_field_strength" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((510)::bigint);
-ALTER TABLE ONLY isahl."zc_id_rate-magnetic_flux" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((511)::bigint);
-ALTER TABLE ONLY isahl."zc_id_rate-power" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((512)::bigint);
-ALTER TABLE ONLY isahl."zc_id_rate-pressure" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((513)::bigint);
-ALTER TABLE ONLY isahl."zc_id_rate-radiation" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((514)::bigint);
-ALTER TABLE ONLY isahl."zc_id_rate-readiness" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((646)::bigint);
-ALTER TABLE ONLY isahl."zc_id_rate-speed" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((515)::bigint);
-ALTER TABLE ONLY isahl."zc_id_rate-stress" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((516)::bigint);
-ALTER TABLE ONLY isahl."zc_id_rate-temperature" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((517)::bigint);
-ALTER TABLE ONLY isahl."zc_id_rate-voltage" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((518)::bigint);
-ALTER TABLE ONLY isahl."zc_id_rate-volume" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((519)::bigint);
-ALTER TABLE ONLY isahl."zc_id_rate-weight" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((520)::bigint);
-ALTER TABLE ONLY isahl."zc_id_rati-discount" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((521)::bigint);
-ALTER TABLE ONLY isahl."zc_id_rati-formula" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((522)::bigint);
-ALTER TABLE ONLY isahl."zc_id_rati-probability" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((523)::bigint);
-ALTER TABLE ONLY isahl."zc_id_rati-tax" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((525)::bigint);
-ALTER TABLE ONLY isahl."zc_id_rati-weight" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((526)::bigint);
-ALTER TABLE ONLY isahl."zc_id_scal-amount" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((527)::bigint);
-ALTER TABLE ONLY isahl."zc_id_scal-angle" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((528)::bigint);
-ALTER TABLE ONLY isahl."zc_id_scal-area" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((529)::bigint);
-ALTER TABLE ONLY isahl."zc_id_scal-common" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((530)::bigint);
-ALTER TABLE ONLY isahl."zc_id_scal-container" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((531)::bigint);
-ALTER TABLE ONLY isahl."zc_id_scal-cpe" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((532)::bigint);
-ALTER TABLE ONLY isahl."zc_id_scal-data" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((533)::bigint);
-ALTER TABLE ONLY isahl."zc_id_scal-date" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((534)::bigint);
-ALTER TABLE ONLY isahl."zc_id_scal-distance" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((535)::bigint);
-ALTER TABLE ONLY isahl."zc_id_scal-duration" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((536)::bigint);
-ALTER TABLE ONLY isahl."zc_id_scal-energy" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((537)::bigint);
-ALTER TABLE ONLY isahl."zc_id_scal-frequency" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((538)::bigint);
-ALTER TABLE ONLY isahl."zc_id_scal-momentum" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((539)::bigint);
-ALTER TABLE ONLY isahl."zc_id_scal-oper_effect-damage" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((540)::bigint);
-ALTER TABLE ONLY isahl."zc_id_scal-oper_effect-exposure" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((541)::bigint);
-ALTER TABLE ONLY isahl."zc_id_scal-oper_effect-readiness" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((542)::bigint);
-ALTER TABLE ONLY isahl."zc_id_scal-oper_effect-suppress" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((543)::bigint);
-ALTER TABLE ONLY isahl."zc_id_scal-price" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((544)::bigint);
-ALTER TABLE ONLY isahl."zc_id_scal-speed" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((545)::bigint);
-ALTER TABLE ONLY isahl."zc_id_scal-temperature" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((546)::bigint);
-ALTER TABLE ONLY isahl."zc_id_scal-volume" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((547)::bigint);
-ALTER TABLE ONLY isahl."zc_id_scal-weight" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((548)::bigint);
-ALTER TABLE ONLY isahl."zc_id_segm-amount" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((549)::bigint);
-ALTER TABLE ONLY isahl."zc_id_segm-area" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((550)::bigint);
-ALTER TABLE ONLY isahl."zc_id_segm-common" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((551)::bigint);
-ALTER TABLE ONLY isahl."zc_id_segm-confidence" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((552)::bigint);
-ALTER TABLE ONLY isahl."zc_id_segm-container" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((553)::bigint);
-ALTER TABLE ONLY isahl."zc_id_segm-date" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((554)::bigint);
-ALTER TABLE ONLY isahl."zc_id_segm-distance" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((555)::bigint);
-ALTER TABLE ONLY isahl."zc_id_segm-duration" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((556)::bigint);
-ALTER TABLE ONLY isahl."zc_id_segm-frequency" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((557)::bigint);
-ALTER TABLE ONLY isahl."zc_id_segm-power" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((558)::bigint);
-ALTER TABLE ONLY isahl."zc_id_segm-prediction" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((559)::bigint);
-ALTER TABLE ONLY isahl."zc_id_segm-speed" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((560)::bigint);
-ALTER TABLE ONLY isahl."zc_id_segm-temperature" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((561)::bigint);
-ALTER TABLE ONLY isahl."zc_id_segm-tolerance" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((562)::bigint);
-ALTER TABLE ONLY isahl."zc_id_segm-volume" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((563)::bigint);
-ALTER TABLE ONLY isahl."zc_id_segm-weight" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((564)::bigint);
+ALTER TABLE ONLY isahl."zc_id_production_r_log-status" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((495)::bigint);
+ALTER TABLE ONLY isahl."zc_id_production_r_transport-status" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((497)::bigint);
+ALTER TABLE ONLY isahl."zc_id_project_r_review-status" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((502)::bigint);
+ALTER TABLE ONLY isahl."zc_id_rate-angle" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((505)::bigint);
+ALTER TABLE ONLY isahl."zc_id_rate-area" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((506)::bigint);
+ALTER TABLE ONLY isahl."zc_id_rate-attrition" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((507)::bigint);
+ALTER TABLE ONLY isahl."zc_id_rate-container" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((508)::bigint);
+ALTER TABLE ONLY isahl."zc_id_rate-current" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((509)::bigint);
+ALTER TABLE ONLY isahl."zc_id_rate-data" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((511)::bigint);
+ALTER TABLE ONLY isahl."zc_id_rate-density" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((512)::bigint);
+ALTER TABLE ONLY isahl."zc_id_rate-distance" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((513)::bigint);
+ALTER TABLE ONLY isahl."zc_id_rate-duration" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((514)::bigint);
+ALTER TABLE ONLY isahl."zc_id_rate-exchange" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((516)::bigint);
+ALTER TABLE ONLY isahl."zc_id_rate-frequency" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((517)::bigint);
+ALTER TABLE ONLY isahl."zc_id_rate-illuminance" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((518)::bigint);
+ALTER TABLE ONLY isahl."zc_id_rate-intensity" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((519)::bigint);
+ALTER TABLE ONLY isahl."zc_id_rate-luminance" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((520)::bigint);
+ALTER TABLE ONLY isahl."zc_id_rate-magnetic_field_strength" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((521)::bigint);
+ALTER TABLE ONLY isahl."zc_id_rate-magnetic_flux" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((522)::bigint);
+ALTER TABLE ONLY isahl."zc_id_rate-power" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((523)::bigint);
+ALTER TABLE ONLY isahl."zc_id_rate-pressure" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((524)::bigint);
+ALTER TABLE ONLY isahl."zc_id_rate-radiation" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((525)::bigint);
+ALTER TABLE ONLY isahl."zc_id_rate-readiness" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((526)::bigint);
+ALTER TABLE ONLY isahl."zc_id_rate-speed" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((527)::bigint);
+ALTER TABLE ONLY isahl."zc_id_rate-stress" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((528)::bigint);
+ALTER TABLE ONLY isahl."zc_id_rate-temperature" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((529)::bigint);
+ALTER TABLE ONLY isahl."zc_id_rate-voltage" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((530)::bigint);
+ALTER TABLE ONLY isahl."zc_id_rate-volume" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((531)::bigint);
+ALTER TABLE ONLY isahl."zc_id_rate-weight" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((532)::bigint);
+ALTER TABLE ONLY isahl."zc_id_rati-discount" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((533)::bigint);
+ALTER TABLE ONLY isahl."zc_id_rati-formula" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((534)::bigint);
+ALTER TABLE ONLY isahl."zc_id_rati-probability" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((535)::bigint);
+ALTER TABLE ONLY isahl."zc_id_rati-tax" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((537)::bigint);
+ALTER TABLE ONLY isahl."zc_id_rati-weight" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((538)::bigint);
+ALTER TABLE ONLY isahl."zc_id_scal-amount" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((539)::bigint);
+ALTER TABLE ONLY isahl."zc_id_scal-angle" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((540)::bigint);
+ALTER TABLE ONLY isahl."zc_id_scal-area" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((541)::bigint);
+ALTER TABLE ONLY isahl."zc_id_scal-common" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((542)::bigint);
+ALTER TABLE ONLY isahl."zc_id_scal-container" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((543)::bigint);
+ALTER TABLE ONLY isahl."zc_id_scal-cpe" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((544)::bigint);
+ALTER TABLE ONLY isahl."zc_id_scal-data" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((545)::bigint);
+ALTER TABLE ONLY isahl."zc_id_scal-date" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((546)::bigint);
+ALTER TABLE ONLY isahl."zc_id_scal-distance" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((547)::bigint);
+ALTER TABLE ONLY isahl."zc_id_scal-duration" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((548)::bigint);
+ALTER TABLE ONLY isahl."zc_id_scal-energy" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((549)::bigint);
+ALTER TABLE ONLY isahl."zc_id_scal-frequency" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((550)::bigint);
+ALTER TABLE ONLY isahl."zc_id_scal-momentum" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((551)::bigint);
+ALTER TABLE ONLY isahl."zc_id_scal-oper_effect-damage" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((552)::bigint);
+ALTER TABLE ONLY isahl."zc_id_scal-oper_effect-exposure" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((553)::bigint);
+ALTER TABLE ONLY isahl."zc_id_scal-oper_effect-readiness" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((554)::bigint);
+ALTER TABLE ONLY isahl."zc_id_scal-oper_effect-suppress" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((555)::bigint);
+ALTER TABLE ONLY isahl."zc_id_scal-price" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((556)::bigint);
+ALTER TABLE ONLY isahl."zc_id_scal-speed" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((557)::bigint);
+ALTER TABLE ONLY isahl."zc_id_scal-temperature" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((558)::bigint);
+ALTER TABLE ONLY isahl."zc_id_scal-volume" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((559)::bigint);
+ALTER TABLE ONLY isahl."zc_id_scal-weight" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((560)::bigint);
+ALTER TABLE ONLY isahl."zc_id_segm-amount" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((561)::bigint);
+ALTER TABLE ONLY isahl."zc_id_segm-area" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((562)::bigint);
+ALTER TABLE ONLY isahl."zc_id_segm-common" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((563)::bigint);
+ALTER TABLE ONLY isahl."zc_id_segm-confidence" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((564)::bigint);
+ALTER TABLE ONLY isahl."zc_id_segm-container" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((565)::bigint);
+ALTER TABLE ONLY isahl."zc_id_segm-date" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((566)::bigint);
+ALTER TABLE ONLY isahl."zc_id_segm-distance" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((567)::bigint);
+ALTER TABLE ONLY isahl."zc_id_segm-duration" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((568)::bigint);
+ALTER TABLE ONLY isahl."zc_id_segm-frequency" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((569)::bigint);
+ALTER TABLE ONLY isahl."zc_id_segm-power" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((570)::bigint);
+ALTER TABLE ONLY isahl."zc_id_segm-prediction" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((571)::bigint);
+ALTER TABLE ONLY isahl."zc_id_segm-speed" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((572)::bigint);
+ALTER TABLE ONLY isahl."zc_id_segm-temperature" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((573)::bigint);
+ALTER TABLE ONLY isahl."zc_id_segm-tolerance" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((574)::bigint);
+ALTER TABLE ONLY isahl."zc_id_segm-volume" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((575)::bigint);
+ALTER TABLE ONLY isahl."zc_id_segm-weight" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((576)::bigint);
 ALTER TABLE ONLY isahl."zc_id_stat-smt-bank" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_stat-smt-cash" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_stat-smt-channel" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
-ALTER TABLE ONLY isahl."zc_id_stat-task_r_verify-status" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((565)::bigint);
-ALTER TABLE ONLY isahl."zc_id_stat-trade_order_rr_bill-pricing" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((566)::bigint);
+ALTER TABLE ONLY isahl."zc_id_stat-task_r_verify-status" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((577)::bigint);
+ALTER TABLE ONLY isahl."zc_id_stat-trade_order_rr_bill-pricing" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((578)::bigint);
 ALTER TABLE ONLY isahl."zc_id_stat-tsk-m_volume" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_stat-tsk-m_weight" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
-ALTER TABLE ONLY isahl."zc_id_stor-container_r_tracking-status" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((568)::bigint);
-ALTER TABLE ONLY isahl."zc_id_storage_r_cnt-status" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((569)::bigint);
+ALTER TABLE ONLY isahl."zc_id_stor-container_r_tracking-status" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((580)::bigint);
+ALTER TABLE ONLY isahl."zc_id_storage_r_cnt-status" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((581)::bigint);
 ALTER TABLE ONLY isahl."zc_id_subj-country" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
-ALTER TABLE ONLY isahl."zc_id_subj-employee_r_employ-status" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((570)::bigint);
-ALTER TABLE ONLY isahl."zc_id_subj-group_rr_member" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((571)::bigint);
+ALTER TABLE ONLY isahl."zc_id_subj-employee_r_employ-status" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((582)::bigint);
+ALTER TABLE ONLY isahl."zc_id_subj-group_rr_member" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((583)::bigint);
 ALTER TABLE ONLY isahl."zc_id_subj-military" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
-ALTER TABLE ONLY isahl."zc_id_subj-military_rr_subordinate" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((623)::bigint);
-ALTER TABLE ONLY isahl."zc_id_subj-ministry_rr_subordinate" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((572)::bigint);
+ALTER TABLE ONLY isahl."zc_id_subj-military_rr_subordinate" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((584)::bigint);
+ALTER TABLE ONLY isahl."zc_id_subj-ministry_rr_subordinate" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((585)::bigint);
 ALTER TABLE ONLY isahl."zc_id_subj-org" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
-ALTER TABLE ONLY isahl."zc_id_subj-org_rr_subordinate" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((573)::bigint);
-ALTER TABLE ONLY isahl."zc_id_subj-post_rr_subordinate" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((574)::bigint);
+ALTER TABLE ONLY isahl."zc_id_subj-org_rr_subordinate" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((586)::bigint);
+ALTER TABLE ONLY isahl."zc_id_subj-post_rr_subordinate" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((587)::bigint);
 ALTER TABLE ONLY isahl."zc_id_subj-supranational" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_task-mili-covering" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_task-mili-seize" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
@@ -42177,45 +42390,46 @@ ALTER TABLE ONLY isahl."zc_id_team-project" ALTER COLUMN id SET DEFAULT isahl.ge
 ALTER TABLE ONLY isahl."zc_id_tick-admission" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_tick-discount" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_tick-lading" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
-ALTER TABLE ONLY isahl."zc_id_vers-context_r_ver-status" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((580)::bigint);
-ALTER TABLE ONLY isahl."zc_id_bom_rr_item" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((393)::bigint);
-ALTER TABLE ONLY isahl."zc_id_contract_rr_deal" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((396)::bigint);
-ALTER TABLE ONLY isahl."zc_id_contract_rr_demand" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((397)::bigint);
-ALTER TABLE ONLY isahl."zc_id_contract_rr_goods" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((398)::bigint);
-ALTER TABLE ONLY isahl."zc_id_event_rr_bill" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((405)::bigint);
-ALTER TABLE ONLY isahl."zc_id_event_rr_container" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((406)::bigint);
-ALTER TABLE ONLY isahl."zc_id_event_rr_matter" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((407)::bigint);
-ALTER TABLE ONLY isahl."zc_id_event_rr_reason" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((408)::bigint);
-ALTER TABLE ONLY isahl."zc_id_event_rr_standard" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((409)::bigint);
-ALTER TABLE ONLY isahl."zc_id_file_rr_url" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((410)::bigint);
-ALTER TABLE ONLY isahl."zc_id_military_rr_reason" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((456)::bigint);
-ALTER TABLE ONLY isahl."zc_id_operation_rr_bill" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((459)::bigint);
-ALTER TABLE ONLY isahl."zc_id_operation_rr_bom" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((460)::bigint);
-ALTER TABLE ONLY isahl."zc_id_operation_rr_statement" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((461)::bigint);
-ALTER TABLE ONLY isahl."zc_id_order_rr_issue_invoice" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((464)::bigint);
-ALTER TABLE ONLY isahl."zc_id_order_rr_recv_invoice" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((465)::bigint);
-ALTER TABLE ONLY isahl."zc_id_plan_combat_rr_opord" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((470)::bigint);
-ALTER TABLE ONLY isahl."zc_id_process_rr_context" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((471)::bigint);
-ALTER TABLE ONLY isahl."zc_id_process_rr_operation" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((472)::bigint);
-ALTER TABLE ONLY isahl."zc_id_production_r_period" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((485)::bigint);
-ALTER TABLE ONLY isahl."zc_id_production_r_ts_concomitant" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((487)::bigint);
-ALTER TABLE ONLY isahl."zc_id_production_r_zone" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((488)::bigint);
-ALTER TABLE ONLY isahl."zc_id_production_rr_manual" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((489)::bigint);
-ALTER TABLE ONLY isahl."zc_id_production_rr_standard" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((490)::bigint);
-ALTER TABLE ONLY isahl."zc_id_project_rr_other" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((492)::bigint);
-ALTER TABLE ONLY isahl."zc_id_project_rr_task" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((493)::bigint);
-ALTER TABLE ONLY isahl."zc_id_statement_rr_reason" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((567)::bigint);
-ALTER TABLE ONLY isahl."zc_id_subjects_rr_account" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((575)::bigint);
-ALTER TABLE ONLY isahl."zc_id_subjects_rr_container" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((576)::bigint);
-ALTER TABLE ONLY isahl."zc_id_subjects_rr_place" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((577)::bigint);
-ALTER TABLE ONLY isahl."zc_id_task_rr_bill" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((578)::bigint);
-ALTER TABLE ONLY isahl."zc_id_task_rr_reason" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((579)::bigint);
-ALTER TABLE ONLY isahl."zc_id_bom-input_rr_item" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((581)::bigint);
-ALTER TABLE ONLY isahl."zc_id_bom-output_rr_item" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((582)::bigint);
-ALTER TABLE ONLY isahl."zc_id_calc-zone_qty" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((583)::bigint);
-ALTER TABLE ONLY isahl."zc_id_even-modify_rr_matter" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((584)::bigint);
-ALTER TABLE ONLY isahl."zc_id_event_rr_ind-matter" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((585)::bigint);
-ALTER TABLE ONLY isahl."zc_id_event_rr_prod-obj" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((586)::bigint);
+ALTER TABLE ONLY isahl."zc_id_vers-context_r_ver-status" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((593)::bigint);
+ALTER TABLE ONLY isahl."zc_id_bom_rr_item" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((404)::bigint);
+ALTER TABLE ONLY isahl."zc_id_contract_rr_deal" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((407)::bigint);
+ALTER TABLE ONLY isahl."zc_id_contract_rr_demand" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((408)::bigint);
+ALTER TABLE ONLY isahl."zc_id_contract_rr_goods" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((409)::bigint);
+ALTER TABLE ONLY isahl."zc_id_event_rr_bill" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((416)::bigint);
+ALTER TABLE ONLY isahl."zc_id_event_rr_container" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((417)::bigint);
+ALTER TABLE ONLY isahl."zc_id_event_rr_matter" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((418)::bigint);
+ALTER TABLE ONLY isahl."zc_id_event_rr_reason" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((419)::bigint);
+ALTER TABLE ONLY isahl."zc_id_event_rr_standard" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((420)::bigint);
+ALTER TABLE ONLY isahl."zc_id_file_rr_url" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((421)::bigint);
+ALTER TABLE ONLY isahl."zc_id_military_rr_reason" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((467)::bigint);
+ALTER TABLE ONLY isahl."zc_id_operation_rr_bill" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((470)::bigint);
+ALTER TABLE ONLY isahl."zc_id_operation_rr_bom" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((471)::bigint);
+ALTER TABLE ONLY isahl."zc_id_operation_rr_statement" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((472)::bigint);
+ALTER TABLE ONLY isahl."zc_id_order_rr_issue_invoice" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((475)::bigint);
+ALTER TABLE ONLY isahl."zc_id_order_rr_recv_invoice" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((476)::bigint);
+ALTER TABLE ONLY isahl."zc_id_plan_combat_rr_opord" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((481)::bigint);
+ALTER TABLE ONLY isahl."zc_id_process_rr_context" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((482)::bigint);
+ALTER TABLE ONLY isahl."zc_id_process_rr_operation" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((483)::bigint);
+ALTER TABLE ONLY isahl."zc_id_production_r_period" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((496)::bigint);
+ALTER TABLE ONLY isahl."zc_id_production_r_ts_concomitant" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((498)::bigint);
+ALTER TABLE ONLY isahl."zc_id_production_r_zone" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((499)::bigint);
+ALTER TABLE ONLY isahl."zc_id_production_rr_manual" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((500)::bigint);
+ALTER TABLE ONLY isahl."zc_id_production_rr_standard" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((501)::bigint);
+ALTER TABLE ONLY isahl."zc_id_project_rr_other" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((503)::bigint);
+ALTER TABLE ONLY isahl."zc_id_project_rr_task" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((504)::bigint);
+ALTER TABLE ONLY isahl."zc_id_statement_rr_reason" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((579)::bigint);
+ALTER TABLE ONLY isahl."zc_id_subjects_rr_account" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((588)::bigint);
+ALTER TABLE ONLY isahl."zc_id_subjects_rr_container" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((589)::bigint);
+ALTER TABLE ONLY isahl."zc_id_subjects_rr_place" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((590)::bigint);
+ALTER TABLE ONLY isahl."zc_id_task_rr_bill" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((591)::bigint);
+ALTER TABLE ONLY isahl."zc_id_task_rr_reason" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((592)::bigint);
+ALTER TABLE ONLY isahl."zc_id_ammo-cartridge" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
+ALTER TABLE ONLY isahl."zc_id_bom-input_rr_item" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((594)::bigint);
+ALTER TABLE ONLY isahl."zc_id_bom-output_rr_item" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((595)::bigint);
+ALTER TABLE ONLY isahl."zc_id_calc-zone_qty" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((596)::bigint);
+ALTER TABLE ONLY isahl."zc_id_even-modify_rr_matter" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((597)::bigint);
+ALTER TABLE ONLY isahl."zc_id_event_rr_ind-matter" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((598)::bigint);
+ALTER TABLE ONLY isahl."zc_id_event_rr_prod-obj" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((599)::bigint);
 ALTER TABLE ONLY isahl."zc_id_file-document" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_file-image" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_file-manual" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
@@ -42225,10 +42439,10 @@ ALTER TABLE ONLY isahl."zc_id_law-civil-book" ALTER COLUMN id SET DEFAULT isahl.
 ALTER TABLE ONLY isahl."zc_id_law-common-holding" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_law-common-title" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_law-intl-part" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
-ALTER TABLE ONLY isahl."zc_id_leve-group_member" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((587)::bigint);
-ALTER TABLE ONLY isahl."zc_id_leve-mili-org" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((634)::bigint);
-ALTER TABLE ONLY isahl."zc_id_leve-org" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((588)::bigint);
-ALTER TABLE ONLY isahl."zc_id_leve-post-resp" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((589)::bigint);
+ALTER TABLE ONLY isahl."zc_id_leve-group_member" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((600)::bigint);
+ALTER TABLE ONLY isahl."zc_id_leve-mili-org" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((601)::bigint);
+ALTER TABLE ONLY isahl."zc_id_leve-org" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((602)::bigint);
+ALTER TABLE ONLY isahl."zc_id_leve-post-resp" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((603)::bigint);
 ALTER TABLE ONLY isahl."zc_id_orga-department" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_orga-legal" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_prod-ammunition-made" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
@@ -42291,10 +42505,12 @@ ALTER TABLE ONLY isahl."zc_id_prod-weapon-made" ALTER COLUMN id SET DEFAULT isah
 ALTER TABLE ONLY isahl."zc_id_prod-weapon-purchase" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_prod-weapon-request" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_prod-weapon-sales" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
-ALTER TABLE ONLY isahl."zc_id_stat-sto-voucher_rr_order" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((592)::bigint);
+ALTER TABLE ONLY isahl."zc_id_stat-sto-voucher_rr_order" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((606)::bigint);
 ALTER TABLE ONLY isahl."zc_id_team-military" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
-ALTER TABLE ONLY isahl."zc_id_order_rr_contract" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((590)::bigint);
-ALTER TABLE ONLY isahl."zc_id_order_rr_foreign" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((591)::bigint);
+ALTER TABLE ONLY isahl."zc_id_weap-arm" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
+ALTER TABLE ONLY isahl."zc_id_weap-cannon" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
+ALTER TABLE ONLY isahl."zc_id_order_rr_contract" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((604)::bigint);
+ALTER TABLE ONLY isahl."zc_id_order_rr_foreign" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((605)::bigint);
 ALTER TABLE ONLY isahl."zc_id_bank-commercial" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_file-avatar" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_file-srm" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
@@ -42330,7 +42546,7 @@ ALTER TABLE ONLY isahl."zc_id_prod-tsp_land-license-sales" ALTER COLUMN id SET D
 ALTER TABLE ONLY isahl."zc_id_prod-type_cert-sales" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_subj-mili-ministry" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_subj-ministry" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
-ALTER TABLE ONLY isahl."zc_id_order_rr_demand" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((593)::bigint);
+ALTER TABLE ONLY isahl."zc_id_order_rr_demand" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((607)::bigint);
 ALTER TABLE ONLY isahl."zc_id_bank-central" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_law-civil-section" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_law-common-section" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
