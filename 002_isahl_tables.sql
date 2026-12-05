@@ -7546,6 +7546,13 @@ INHERITS (isahl.zc_id_lifecycle_rr_non_self);
 
 
 
+CREATE TABLE isahl."zc_id_mili-observation_rr_mili-unit" (
+    id bigint NOT NULL
+)
+INHERITS (isahl.zc_id_lifecycle_rr_non_self);
+
+
+
 CREATE TABLE isahl."zc_id_mili-observation_rr_phenomena" (
     id bigint NOT NULL
 )
@@ -7568,6 +7575,13 @@ INHERITS (isahl.zc_id_military);
 
 
 CREATE TABLE isahl."zc_id_mili-target" (
+    id bigint NOT NULL
+)
+INHERITS (isahl.zc_id_military);
+
+
+
+CREATE TABLE isahl."zc_id_mili-unit" (
     id bigint NOT NULL
 )
 INHERITS (isahl.zc_id_military);
@@ -9591,9 +9605,13 @@ INHERITS (isahl."zc_id_orga-legal");
 CREATE TABLE isahl.zc_id_phenomena (
     id bigint NOT NULL,
     fk_place bigint,
-    qk_date bigint
+    qk_date bigint,
+    tk_version bigint,
+    tk_batch_no bigint,
+    fk_previous bigint,
+    ck_branch bigint
 )
-INHERITS (isahl."zc_id_proc-context");
+INHERITS (isahl."zc_id_proc-context", isahl.zc_id_version);
 
 
 
@@ -12355,6 +12373,34 @@ INHERITS (isahl."zc_id_prod-legal_tender", isahl."zc_id_prod-made");
 
 
 
+CREATE TABLE isahl."zc_id_prod-legal_tender-purchase" (
+    id bigint NOT NULL
+)
+INHERITS (isahl."zc_id_prod-legal_tender", isahl."zc_id_prod-purchase");
+
+
+
+CREATE TABLE isahl."zc_id_prod-legal_tender-request" (
+    id bigint NOT NULL
+)
+INHERITS (isahl."zc_id_prod-legal_tender", isahl."zc_id_prod-request");
+
+
+
+CREATE TABLE isahl."zc_id_prod-legal_tender-sales" (
+    id bigint NOT NULL
+)
+INHERITS (isahl."zc_id_prod-legal_tender", isahl."zc_id_prod-sales");
+
+
+
+CREATE TABLE isahl."zc_id_prod-license-made" (
+    id bigint NOT NULL
+)
+INHERITS (isahl."zc_id_prod-license", isahl."zc_id_prod-made");
+
+
+
 CREATE TABLE isahl."zc_id_prod-license-purchase" (
     qk_qty bigint
 )
@@ -12362,10 +12408,18 @@ INHERITS (isahl."zc_id_prod-license", isahl."zc_id_prod-purchase");
 
 
 
-CREATE TABLE isahl."zc_id_prod-license-sales" (
+CREATE TABLE isahl."zc_id_prod-license-request" (
     id bigint NOT NULL
 )
-INHERITS (isahl."zc_id_prod-license");
+INHERITS (isahl."zc_id_prod-license", isahl."zc_id_prod-request");
+
+
+
+CREATE TABLE isahl."zc_id_prod-license-sales" (
+    id bigint NOT NULL,
+    "qk_calc-rule" bigint
+)
+INHERITS (isahl."zc_id_prod-license", isahl."zc_id_prod-sales");
 
 
 
@@ -24334,6 +24388,14 @@ ALTER TABLE ONLY isahl."zc_id_mili-observation_rr_command" ALTER COLUMN updated_
 
 
 
+ALTER TABLE ONLY isahl."zc_id_mili-observation_rr_mili-unit" ALTER COLUMN created_at SET DEFAULT now();
+
+
+
+ALTER TABLE ONLY isahl."zc_id_mili-observation_rr_mili-unit" ALTER COLUMN updated_at SET DEFAULT now();
+
+
+
 ALTER TABLE ONLY isahl."zc_id_mili-observation_rr_phenomena" ALTER COLUMN created_at SET DEFAULT now();
 
 
@@ -24363,6 +24425,14 @@ ALTER TABLE ONLY isahl."zc_id_mili-target" ALTER COLUMN created_at SET DEFAULT n
 
 
 ALTER TABLE ONLY isahl."zc_id_mili-target" ALTER COLUMN updated_at SET DEFAULT now();
+
+
+
+ALTER TABLE ONLY isahl."zc_id_mili-unit" ALTER COLUMN created_at SET DEFAULT now();
+
+
+
+ALTER TABLE ONLY isahl."zc_id_mili-unit" ALTER COLUMN updated_at SET DEFAULT now();
 
 
 
@@ -25630,6 +25700,30 @@ ALTER TABLE ONLY isahl."zc_id_prod-investigation_rr_smt-evidence" ALTER COLUMN u
 
 
 
+ALTER TABLE ONLY isahl."zc_id_prod-legal_tender-purchase" ALTER COLUMN created_at SET DEFAULT now();
+
+
+
+ALTER TABLE ONLY isahl."zc_id_prod-legal_tender-purchase" ALTER COLUMN updated_at SET DEFAULT now();
+
+
+
+ALTER TABLE ONLY isahl."zc_id_prod-legal_tender-request" ALTER COLUMN created_at SET DEFAULT now();
+
+
+
+ALTER TABLE ONLY isahl."zc_id_prod-legal_tender-request" ALTER COLUMN updated_at SET DEFAULT now();
+
+
+
+ALTER TABLE ONLY isahl."zc_id_prod-legal_tender-sales" ALTER COLUMN created_at SET DEFAULT now();
+
+
+
+ALTER TABLE ONLY isahl."zc_id_prod-legal_tender-sales" ALTER COLUMN updated_at SET DEFAULT now();
+
+
+
 ALTER TABLE ONLY isahl."zc_id_prod-license" ALTER COLUMN created_at SET DEFAULT now();
 
 
@@ -25642,6 +25736,14 @@ ALTER TABLE ONLY isahl."zc_id_prod-license" ALTER COLUMN id SET DEFAULT isahl.ge
 
 
 
+ALTER TABLE ONLY isahl."zc_id_prod-license-made" ALTER COLUMN created_at SET DEFAULT now();
+
+
+
+ALTER TABLE ONLY isahl."zc_id_prod-license-made" ALTER COLUMN updated_at SET DEFAULT now();
+
+
+
 ALTER TABLE ONLY isahl."zc_id_prod-license-purchase" ALTER COLUMN created_at SET DEFAULT now();
 
 
@@ -25651,6 +25753,14 @@ ALTER TABLE ONLY isahl."zc_id_prod-license-purchase" ALTER COLUMN updated_at SET
 
 
 ALTER TABLE ONLY isahl."zc_id_prod-license-purchase" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
+
+
+
+ALTER TABLE ONLY isahl."zc_id_prod-license-request" ALTER COLUMN created_at SET DEFAULT now();
+
+
+
+ALTER TABLE ONLY isahl."zc_id_prod-license-request" ALTER COLUMN updated_at SET DEFAULT now();
 
 
 
@@ -30234,6 +30344,11 @@ ALTER TABLE ONLY isahl."zc_id_mili-observation_rr_command"
 
 
 
+ALTER TABLE ONLY isahl."zc_id_mili-observation_rr_mili-unit"
+    ADD CONSTRAINT "zc_id_mili-observation_rr_mili-unit_pkey" PRIMARY KEY (id);
+
+
+
 ALTER TABLE ONLY isahl."zc_id_mili-observation_rr_phenomena"
     ADD CONSTRAINT "zc_id_mili-observation_rr_phenomena_pkey" PRIMARY KEY (id);
 
@@ -30251,6 +30366,11 @@ ALTER TABLE ONLY isahl."zc_id_mili-resource"
 
 ALTER TABLE ONLY isahl."zc_id_mili-target"
     ADD CONSTRAINT "zc_id_mili-target_pkey" PRIMARY KEY (id);
+
+
+
+ALTER TABLE ONLY isahl."zc_id_mili-unit"
+    ADD CONSTRAINT "zc_id_mili-unit_pkey" PRIMARY KEY (id);
 
 
 
@@ -31544,13 +31664,38 @@ ALTER TABLE ONLY isahl."zc_id_prod-legal_tender-made"
 
 
 
+ALTER TABLE ONLY isahl."zc_id_prod-legal_tender-purchase"
+    ADD CONSTRAINT "zc_id_prod-legal_tender-purchase_pkey" PRIMARY KEY (id);
+
+
+
+ALTER TABLE ONLY isahl."zc_id_prod-legal_tender-request"
+    ADD CONSTRAINT "zc_id_prod-legal_tender-request_pkey" PRIMARY KEY (id);
+
+
+
+ALTER TABLE ONLY isahl."zc_id_prod-legal_tender-sales"
+    ADD CONSTRAINT "zc_id_prod-legal_tender-sales_pkey" PRIMARY KEY (id);
+
+
+
 ALTER TABLE ONLY isahl."zc_id_prod-legal_tender"
     ADD CONSTRAINT "zc_id_prod-legal_tender_pkey" PRIMARY KEY (id);
 
 
 
+ALTER TABLE ONLY isahl."zc_id_prod-license-made"
+    ADD CONSTRAINT "zc_id_prod-license-made_pkey" PRIMARY KEY (id);
+
+
+
 ALTER TABLE ONLY isahl."zc_id_prod-license-purchase"
     ADD CONSTRAINT "zc_id_prod-license-purchase_pkey" PRIMARY KEY (id);
+
+
+
+ALTER TABLE ONLY isahl."zc_id_prod-license-request"
+    ADD CONSTRAINT "zc_id_prod-license-request_pkey" PRIMARY KEY (id);
 
 
 
@@ -40295,6 +40440,10 @@ CREATE UNIQUE INDEX "uq_zc_id_mili-observation_rr_command_ref_left_ref_right_qk_
 
 
 
+CREATE UNIQUE INDEX "uq_zc_id_mili-observation_rr_mili-unit_ref_left_ref_right_qk_pe" ON isahl."zc_id_mili-observation_rr_mili-unit" USING btree (ref_left, ref_right, COALESCE(qk_period, ('-1'::integer)::bigint)) WHERE (deleted_at IS NULL);
+
+
+
 CREATE UNIQUE INDEX "uq_zc_id_mili-observation_rr_phenomena_ref_left_ref_right_qk_pe" ON isahl."zc_id_mili-observation_rr_phenomena" USING btree (ref_left, ref_right, COALESCE(qk_period, ('-1'::integer)::bigint)) WHERE (deleted_at IS NULL);
 
 
@@ -41305,10 +41454,12 @@ ALTER TABLE ONLY isahl."zc_id_mili-command" ALTER COLUMN id SET DEFAULT isahl.ge
 ALTER TABLE ONLY isahl."zc_id_mili-obejective" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_mili-observation" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_mili-observation_rr_command" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((311)::bigint);
+ALTER TABLE ONLY isahl."zc_id_mili-observation_rr_mili-unit" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((642)::bigint);
 ALTER TABLE ONLY isahl."zc_id_mili-observation_rr_phenomena" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((312)::bigint);
 ALTER TABLE ONLY isahl."zc_id_mili-observation_rr_repo-msg" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((313)::bigint);
 ALTER TABLE ONLY isahl."zc_id_mili-resource" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_mili-target" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
+ALTER TABLE ONLY isahl."zc_id_mili-unit" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_oper-action_prj" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_oper-amend" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_oper-approve" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
@@ -41985,6 +42136,11 @@ ALTER TABLE ONLY isahl."zc_id_prod-foods-request" ALTER COLUMN id SET DEFAULT is
 ALTER TABLE ONLY isahl."zc_id_prod-foods-sales" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_prod-grocery" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_prod-legal_tender-made" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
+ALTER TABLE ONLY isahl."zc_id_prod-legal_tender-purchase" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
+ALTER TABLE ONLY isahl."zc_id_prod-legal_tender-request" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
+ALTER TABLE ONLY isahl."zc_id_prod-legal_tender-sales" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
+ALTER TABLE ONLY isahl."zc_id_prod-license-made" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
+ALTER TABLE ONLY isahl."zc_id_prod-license-request" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_prod-license-sales" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_prod-loading-made" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_prod-loading-purchase" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();

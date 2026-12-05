@@ -306,7 +306,7 @@
     "zc_id_unit-weight": 7,
     "zc_id_unit-working": 3
   },
-  "published_at": "2026-12-04T02:56:02.156244+00:00",
+  "published_at": "2026-12-05T06:35:56.931673+00:00",
   "row_layer": {
     "zc_id_cate-inv-title": "carry",
     "zc_id_cate-ope-title": "carry",
@@ -642,5 +642,5 @@
     "zc_id_unit-weight",
     "zc_id_unit-working"
   ],
-  "version": "v10.1.11"
+  "version": "v10.1.12"
 }
