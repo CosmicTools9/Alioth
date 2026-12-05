@@ -7,19 +7,19 @@
     },
     {
       "name": "002_isahl_tables.sql",
-      "size_bytes": 1148210
+      "size_bytes": 1151093
     },
     {
       "name": "model-contract.json",
-      "size_bytes": 18366
+      "size_bytes": 18488
     },
     {
       "name": "seed-dimensions.meta.json",
-      "size_bytes": 8653
+      "size_bytes": 8713
     },
     {
       "name": "seed-dimensions.sql",
-      "size_bytes": 1406874
+      "size_bytes": 1406880
     },
     {
       "name": "seed-model-contract.sql",
@@ -27,7 +27,7 @@
     }
   ],
   "pg_dump_version": "pg_dump (PostgreSQL) 18.7 (Homebrew)",
-  "published_at": "2026-12-05T06:35:56.931673+00:00",
+  "published_at": "2026-12-05T08:06:18.279791+00:00",
   "tables": {
     "zc_id_cate-acc-title": 13,
     "zc_id_cate-agent": 0,
@@ -60,6 +60,7 @@
     "zc_id_cate-maintain": 6,
     "zc_id_cate-modify": 12,
     "zc_id_cate-natural": 0,
+    "zc_id_cate-observation": 0,
     "zc_id_cate-op_standard": 0,
     "zc_id_cate-ope-title": 2,
     "zc_id_cate-ope-title-cm": 8,
@@ -168,6 +169,7 @@
     "zc_id_rate-power": 4,
     "zc_id_rate-pressure": 7,
     "zc_id_rate-radiation": 4,
+    "zc_id_rate-readiness": 0,
     "zc_id_rate-speed": 6,
     "zc_id_rate-stress": 3,
     "zc_id_rate-temperature": 0,
@@ -335,5 +337,5 @@
     "zc_id_unit-weight": 7,
     "zc_id_unit-working": 3
   },
-  "version": "v10.1.12"
+  "version": "v10.1.13"
 }

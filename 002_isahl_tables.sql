@@ -3630,6 +3630,13 @@ INHERITS (isahl."zc_id_cate-subject");
 
 
 
+CREATE TABLE isahl."zc_id_cate-observation" (
+    id bigint NOT NULL
+)
+INHERITS (isahl.zc_id_category);
+
+
+
 CREATE TABLE isahl."zc_id_cate-op_standard" (
     created_at timestamp with time zone DEFAULT now() NOT NULL,
     updated_at timestamp with time zone DEFAULT now() NOT NULL,
@@ -7533,7 +7540,8 @@ INHERITS (isahl.zc_id_military);
 
 
 CREATE TABLE isahl."zc_id_mili-observation" (
-    id bigint NOT NULL
+    id bigint NOT NULL,
+    ck_category bigint
 )
 INHERITS (isahl.zc_id_military);
 
@@ -15682,6 +15690,13 @@ INHERITS (isahl.zc_id_rate);
 
 
 
+CREATE TABLE isahl."zc_id_rate-readiness" (
+    id bigint NOT NULL
+)
+INHERITS (isahl.zc_id_rate);
+
+
+
 CREATE TABLE isahl."zc_id_rate-speed" (
     created_at timestamp with time zone DEFAULT now() NOT NULL,
     updated_at timestamp with time zone DEFAULT now() NOT NULL,
@@ -21937,6 +21952,27 @@ INHERITS (isahl."zc_id_lifecycle_r_rollback-status");
 
 
 
+CREATE TABLE isahl.zc_id_weapon (
+    id bigint NOT NULL
+)
+INHERITS (isahl.zc_id_entity);
+
+
+
+CREATE TABLE isahl."zc_id_weap-arm" (
+    id bigint NOT NULL
+)
+INHERITS (isahl."zc_id_stor-container", isahl.zc_id_weapon);
+
+
+
+CREATE TABLE isahl."zc_id_weap-cannon" (
+    id bigint NOT NULL
+)
+INHERITS (isahl."zc_id_stor-container", isahl.zc_id_weapon);
+
+
+
 CREATE SEQUENCE isahl.zuid_seq
     START WITH 1
     INCREMENT BY 1
@@ -22697,6 +22733,26 @@ ALTER TABLE ONLY isahl."zc_id_cate-natural" ALTER COLUMN updated_by_id SET DEFAU
 
 
 ALTER TABLE ONLY isahl."zc_id_cate-natural" ALTER COLUMN enable SET DEFAULT true;
+
+
+
+ALTER TABLE ONLY isahl."zc_id_cate-observation" ALTER COLUMN created_at SET DEFAULT now();
+
+
+
+ALTER TABLE ONLY isahl."zc_id_cate-observation" ALTER COLUMN updated_at SET DEFAULT now();
+
+
+
+ALTER TABLE ONLY isahl."zc_id_cate-observation" ALTER COLUMN created_by_id SET DEFAULT '1'::bigint;
+
+
+
+ALTER TABLE ONLY isahl."zc_id_cate-observation" ALTER COLUMN updated_by_id SET DEFAULT '1'::bigint;
+
+
+
+ALTER TABLE ONLY isahl."zc_id_cate-observation" ALTER COLUMN enable SET DEFAULT true;
 
 
 
@@ -26692,6 +26748,18 @@ ALTER TABLE ONLY isahl."zc_id_rate-illuminance" ALTER COLUMN intrinsic SET DEFAU
 
 
 
+ALTER TABLE ONLY isahl."zc_id_rate-readiness" ALTER COLUMN created_at SET DEFAULT now();
+
+
+
+ALTER TABLE ONLY isahl."zc_id_rate-readiness" ALTER COLUMN updated_at SET DEFAULT now();
+
+
+
+ALTER TABLE ONLY isahl."zc_id_rate-readiness" ALTER COLUMN intrinsic SET DEFAULT true;
+
+
+
 ALTER TABLE ONLY isahl."zc_id_rati-probability" ALTER COLUMN created_at SET DEFAULT now();
 
 
@@ -28464,6 +28532,30 @@ ALTER TABLE ONLY isahl."zc_id_vers-context_r_ver-status" ALTER COLUMN "recovery-
 
 
 
+ALTER TABLE ONLY isahl."zc_id_weap-arm" ALTER COLUMN created_at SET DEFAULT now();
+
+
+
+ALTER TABLE ONLY isahl."zc_id_weap-arm" ALTER COLUMN updated_at SET DEFAULT now();
+
+
+
+ALTER TABLE ONLY isahl."zc_id_weap-cannon" ALTER COLUMN created_at SET DEFAULT now();
+
+
+
+ALTER TABLE ONLY isahl."zc_id_weap-cannon" ALTER COLUMN updated_at SET DEFAULT now();
+
+
+
+ALTER TABLE ONLY isahl.zc_id_weapon ALTER COLUMN created_at SET DEFAULT now();
+
+
+
+ALTER TABLE ONLY isahl.zc_id_weapon ALTER COLUMN updated_at SET DEFAULT now();
+
+
+
 ALTER TABLE ONLY isahl.zc_ad_dimension
     ADD CONSTRAINT zc_ad_dimension_pkey PRIMARY KEY (id);
 
@@ -29031,6 +29123,11 @@ ALTER TABLE ONLY isahl."zc_id_cate-modify"
 
 ALTER TABLE ONLY isahl."zc_id_cate-natural"
     ADD CONSTRAINT "zc_id_cate-natural_pkey" PRIMARY KEY (id);
+
+
+
+ALTER TABLE ONLY isahl."zc_id_cate-observation"
+    ADD CONSTRAINT "zc_id_cate-observation_pkey" PRIMARY KEY (id);
 
 
 
@@ -32689,6 +32786,11 @@ ALTER TABLE ONLY isahl."zc_id_rate-radiation"
 
 
 
+ALTER TABLE ONLY isahl."zc_id_rate-readiness"
+    ADD CONSTRAINT "zc_id_rate-readiness_pkey" PRIMARY KEY (id);
+
+
+
 ALTER TABLE ONLY isahl."zc_id_rate-speed"
     ADD CONSTRAINT "zc_id_rate-speed_pkey" PRIMARY KEY (id);
 
@@ -34521,6 +34623,21 @@ ALTER TABLE ONLY isahl."zc_id_vers-context_r_ver-status"
 
 ALTER TABLE ONLY isahl.zc_id_version
     ADD CONSTRAINT zc_id_version_pkey PRIMARY KEY (id);
+
+
+
+ALTER TABLE ONLY isahl."zc_id_weap-arm"
+    ADD CONSTRAINT "zc_id_weap-arm_pkey" PRIMARY KEY (id);
+
+
+
+ALTER TABLE ONLY isahl."zc_id_weap-cannon"
+    ADD CONSTRAINT "zc_id_weap-cannon_pkey" PRIMARY KEY (id);
+
+
+
+ALTER TABLE ONLY isahl.zc_id_weapon
+    ADD CONSTRAINT zc_id_weapon_pkey PRIMARY KEY (id);
 
 
 
@@ -41063,6 +41180,7 @@ ALTER TABLE ONLY isahl."zc_id_cate-issue" ALTER COLUMN id SET DEFAULT isahl.gen_
 ALTER TABLE ONLY isahl."zc_id_cate-log" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((43)::bigint);
 ALTER TABLE ONLY isahl."zc_id_cate-maintain" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((44)::bigint);
 ALTER TABLE ONLY isahl."zc_id_cate-modify" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((45)::bigint);
+ALTER TABLE ONLY isahl."zc_id_cate-observation" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((644)::bigint);
 ALTER TABLE ONLY isahl."zc_id_cate-op_standard" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((46)::bigint);
 ALTER TABLE ONLY isahl."zc_id_cate-org_system" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((47)::bigint);
 ALTER TABLE ONLY isahl."zc_id_cate-proc_op" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((48)::bigint);
@@ -41391,6 +41509,7 @@ ALTER TABLE ONLY isahl."zc_id_project" ALTER COLUMN id SET DEFAULT isahl.gen_nex
 ALTER TABLE ONLY isahl."zc_id_standard" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_subjects" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_task" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
+ALTER TABLE ONLY isahl."zc_id_weapon" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_appr-payment_rr_invoice" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((264)::bigint);
 ALTER TABLE ONLY isahl."zc_id_appr-payment_rr_smt-voucher" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((265)::bigint);
 ALTER TABLE ONLY isahl."zc_id_appr-req-time_off_r_tags" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((605)::bigint);
@@ -41692,6 +41811,8 @@ ALTER TABLE ONLY isahl."zc_id_task_rr_sto-voucher" ALTER COLUMN id SET DEFAULT i
 ALTER TABLE ONLY isahl."zc_id_thre-meeting" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_thread_rr_topic-x" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((389)::bigint);
 ALTER TABLE ONLY isahl."zc_id_vers-context_r_baseline" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((390)::bigint);
+ALTER TABLE ONLY isahl."zc_id_weap-arm" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
+ALTER TABLE ONLY isahl."zc_id_weap-cannon" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_agreement_r_calc" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((262)::bigint);
 ALTER TABLE ONLY isahl."zc_id_audit_rr_auditee" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((266)::bigint);
 ALTER TABLE ONLY isahl."zc_id_audit_rr_conclusion" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((267)::bigint);
@@ -41979,6 +42100,7 @@ ALTER TABLE ONLY isahl."zc_id_rate-magnetic_flux" ALTER COLUMN id SET DEFAULT is
 ALTER TABLE ONLY isahl."zc_id_rate-power" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((512)::bigint);
 ALTER TABLE ONLY isahl."zc_id_rate-pressure" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((513)::bigint);
 ALTER TABLE ONLY isahl."zc_id_rate-radiation" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((514)::bigint);
+ALTER TABLE ONLY isahl."zc_id_rate-readiness" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((646)::bigint);
 ALTER TABLE ONLY isahl."zc_id_rate-speed" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((515)::bigint);
 ALTER TABLE ONLY isahl."zc_id_rate-stress" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((516)::bigint);
 ALTER TABLE ONLY isahl."zc_id_rate-temperature" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((517)::bigint);

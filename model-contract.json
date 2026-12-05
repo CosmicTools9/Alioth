@@ -31,6 +31,7 @@
     "zc_id_cate-maintain": 6,
     "zc_id_cate-modify": 12,
     "zc_id_cate-natural": 0,
+    "zc_id_cate-observation": 0,
     "zc_id_cate-op_standard": 0,
     "zc_id_cate-ope-title": 2,
     "zc_id_cate-ope-title-cm": 8,
@@ -139,6 +140,7 @@
     "zc_id_rate-power": 4,
     "zc_id_rate-pressure": 7,
     "zc_id_rate-radiation": 4,
+    "zc_id_rate-readiness": 0,
     "zc_id_rate-speed": 6,
     "zc_id_rate-stress": 3,
     "zc_id_rate-temperature": 0,
@@ -306,7 +308,7 @@
     "zc_id_unit-weight": 7,
     "zc_id_unit-working": 3
   },
-  "published_at": "2026-12-05T06:35:56.931673+00:00",
+  "published_at": "2026-12-05T08:06:18.279791+00:00",
   "row_layer": {
     "zc_id_cate-inv-title": "carry",
     "zc_id_cate-ope-title": "carry",
@@ -367,6 +369,7 @@
     "zc_id_cate-maintain",
     "zc_id_cate-modify",
     "zc_id_cate-natural",
+    "zc_id_cate-observation",
     "zc_id_cate-op_standard",
     "zc_id_cate-ope-title",
     "zc_id_cate-ope-title-cm",
@@ -475,6 +478,7 @@
     "zc_id_rate-power",
     "zc_id_rate-pressure",
     "zc_id_rate-radiation",
+    "zc_id_rate-readiness",
     "zc_id_rate-speed",
     "zc_id_rate-stress",
     "zc_id_rate-temperature",
@@ -642,5 +646,5 @@
     "zc_id_unit-weight",
     "zc_id_unit-working"
   ],
-  "version": "v10.1.12"
+  "version": "v10.1.13"
 }

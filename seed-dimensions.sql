@@ -1,5 +1,5 @@
 
-\restrict C8svyfk7YFyizD4herO13LCsejZRFksEAogejgtmAqske9z2uM1sO766I64kPy8
+\restrict BqVannQnzAsuqaNlYQYccwhwjSrPE3071sTpFUufnZLKAsu90LuVQfzqSWvXZ0A
 
 
 SET statement_timeout = 0;
@@ -304,6 +304,9 @@ INSERT INTO isahl."zc_id_cate-modify" (created_at, updated_at, id, created_by_id
 INSERT INTO isahl."zc_id_cate-modify" (created_at, updated_at, id, created_by_id, updated_by_id, notice, t_color_, deleted_at, deleted_by_id, operated_by_id, code, o_number, comments, ak_benefit_user, ak_permit_user, ak_access_user, enable) VALUES ('2026-09-07 22:02:07.548622+08', '2026-09-07 22:02:07.548622+08', 12666373951981402, 343596428788625, 1, '供应商', NULL, NULL, NULL, NULL, 'cat-modify-supplier', '20260907_140207548_bad2ff6e', 'AVIC-CAASEC 设计变更类别字典', NULL, NULL, NULL, true) ON CONFLICT DO NOTHING;
 INSERT INTO isahl."zc_id_cate-modify" (created_at, updated_at, id, created_by_id, updated_by_id, notice, t_color_, deleted_at, deleted_by_id, operated_by_id, code, o_number, comments, ak_benefit_user, ak_permit_user, ak_access_user, enable) VALUES ('2026-09-07 22:02:07.548622+08', '2026-09-07 22:02:07.548622+08', 12666373951981403, 343596428788625, 1, '设计', NULL, NULL, NULL, NULL, 'cat-modify-design', '20260907_140207548_5c0cb570', 'AVIC-CAASEC 设计变更类别字典', NULL, NULL, NULL, true) ON CONFLICT DO NOTHING;
 INSERT INTO isahl."zc_id_cate-modify" (created_at, updated_at, id, created_by_id, updated_by_id, notice, t_color_, deleted_at, deleted_by_id, operated_by_id, code, o_number, comments, ak_benefit_user, ak_permit_user, ak_access_user, enable) VALUES ('2026-09-07 22:02:07.548622+08', '2026-09-07 22:02:07.548622+08', 12666373951981404, 343596428788625, 1, '原材料', NULL, NULL, NULL, NULL, 'cat-modify-material', '20260907_140207548_2fef8528', 'AVIC-CAASEC 设计变更类别字典', NULL, NULL, NULL, true) ON CONFLICT DO NOTHING;
+
+
+
 
 
 
@@ -2020,6 +2023,9 @@ INSERT INTO isahl."zc_id_rate-radiation" (created_at, updated_at, id, created_by
 
 
 
+
+
+
 INSERT INTO isahl."zc_id_rate-speed" (created_at, updated_at, id, created_by_id, updated_by_id, notice, t_color_, deleted_at, deleted_by_id, operated_by_id, code, o_number, comments, ak_benefit_user, ak_permit_user, ak_access_user, ref_count, multiply, division, ck_left, ck_right, precision_, intrinsic, uncertainty) VALUES ('2026-09-07 13:40:54.420294+08', '2026-09-07 13:40:54.420294+08', 144959613005988876, 343596428788625, 1, '千米/时 → 英里/时', NULL, '2026-09-07 22:18:02.696398+08', NULL, NULL, 'kmh/mph', '20260907_054054420_ac17f690', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, true, NULL) ON CONFLICT DO NOTHING;
 INSERT INTO isahl."zc_id_rate-speed" (created_at, updated_at, id, created_by_id, updated_by_id, notice, t_color_, deleted_at, deleted_by_id, operated_by_id, code, o_number, comments, ak_benefit_user, ak_permit_user, ak_access_user, ref_count, multiply, division, ck_left, ck_right, precision_, intrinsic, uncertainty) VALUES ('2026-09-07 13:40:54.420294+08', '2026-09-07 13:40:54.420294+08', 144959613005988877, 343596428788625, 1, '英里/时 → 千米/时', NULL, '2026-09-07 22:18:02.696398+08', NULL, NULL, 'mph/kmh', '20260907_054054420_c96335ca', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, true, NULL) ON CONFLICT DO NOTHING;
 INSERT INTO isahl."zc_id_rate-speed" (created_at, updated_at, id, created_by_id, updated_by_id, notice, t_color_, deleted_at, deleted_by_id, operated_by_id, code, o_number, comments, ak_benefit_user, ak_permit_user, ak_access_user, ref_count, multiply, division, ck_left, ck_right, precision_, intrinsic, uncertainty) VALUES ('2026-08-29 22:53:09.773239+08', '2026-08-29 22:53:09.773239+08', 144959613005988878, 343596428788625, NULL, '千米每小时 → 米每秒', NULL, NULL, NULL, NULL, 'km_h/m_s', '20260829_145309773_bad3f91a', NULL, NULL, NULL, NULL, NULL, 0.2777777778, NULL, 44239523561231515, 44204160382319892, NULL, true, NULL) ON CONFLICT DO NOTHING;
@@ -3520,5 +3526,5 @@ INSERT INTO isahl."zc_id_unit-working" (created_at, updated_at, id, created_by_i
 
 
 
-\unrestrict C8svyfk7YFyizD4herO13LCsejZRFksEAogejgtmAqske9z2uM1sO766I64kPy8
+\unrestrict BqVannQnzAsuqaNlYQYccwhwjSrPE3071sTpFUufnZLKAsu90LuVQfzqSWvXZ0A
 
