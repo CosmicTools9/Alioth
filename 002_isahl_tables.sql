@@ -9838,12 +9838,12 @@ INHERITS (isahl."zc_id_orga-legal");
 
 CREATE TABLE isahl.zc_id_phenomena (
     id bigint NOT NULL,
-    fk_place bigint,
-    qk_date bigint,
     tk_version bigint,
     tk_batch_no bigint,
     fk_previous bigint,
-    ck_branch bigint
+    ck_branch bigint,
+    fk_place bigint,
+    qk_date bigint
 )
 INHERITS (isahl."zc_id_proc-context", isahl.zc_id_version);
 
@@ -22093,7 +22093,6 @@ INHERITS (isahl."zc_id_lifecycle_r_rollback-status");
 
 CREATE TABLE isahl."zc_id_weap-arm" (
     id bigint NOT NULL,
-    fk_user bigint,
     tk_version bigint,
     tk_batch_no bigint,
     fk_previous bigint,
@@ -22109,7 +22108,8 @@ CREATE TABLE isahl."zc_id_weap-arm" (
     qk_width bigint,
     qk_height bigint,
     qk_volume bigint,
-    qk_weight bigint
+    qk_weight bigint,
+    fk_user bigint
 )
 INHERITS (isahl."zc_id_stor-container", isahl."zc_id_prod-weapon");
 
@@ -22117,7 +22117,6 @@ INHERITS (isahl."zc_id_stor-container", isahl."zc_id_prod-weapon");
 
 CREATE TABLE isahl."zc_id_weap-cannon" (
     id bigint NOT NULL,
-    fk_user bigint,
     tk_version bigint,
     tk_batch_no bigint,
     fk_previous bigint,
@@ -22133,7 +22132,8 @@ CREATE TABLE isahl."zc_id_weap-cannon" (
     qk_width bigint,
     qk_height bigint,
     qk_volume bigint,
-    qk_weight bigint
+    qk_weight bigint,
+    fk_user bigint
 )
 INHERITS (isahl."zc_id_stor-container", isahl."zc_id_prod-weapon");
 
@@ -38924,6 +38924,10 @@ CREATE UNIQUE INDEX "uq_seed_id_zc_id_cate-alert" ON isahl."zc_id_cate-alert" US
 
 
 
+CREATE UNIQUE INDEX "uq_seed_id_zc_id_cate-ammunition" ON isahl."zc_id_cate-ammunition" USING btree (id);
+
+
+
 CREATE UNIQUE INDEX "uq_seed_id_zc_id_cate-approve" ON isahl."zc_id_cate-approve" USING btree (id);
 
 
@@ -39036,6 +39040,10 @@ CREATE UNIQUE INDEX "uq_seed_id_zc_id_cate-natural" ON isahl."zc_id_cate-natural
 
 
 
+CREATE UNIQUE INDEX "uq_seed_id_zc_id_cate-observation" ON isahl."zc_id_cate-observation" USING btree (id);
+
+
+
 CREATE UNIQUE INDEX "uq_seed_id_zc_id_cate-op_standard" ON isahl."zc_id_cate-op_standard" USING btree (id);
 
 
@@ -39104,6 +39112,10 @@ CREATE UNIQUE INDEX "uq_seed_id_zc_id_cate-tax-title" ON isahl."zc_id_cate-tax-t
 
 
 
+CREATE UNIQUE INDEX "uq_seed_id_zc_id_cate-team-orga-rlsp" ON isahl."zc_id_cate-team-orga-rlsp" USING btree (id);
+
+
+
 CREATE UNIQUE INDEX "uq_seed_id_zc_id_cate-testing" ON isahl."zc_id_cate-testing" USING btree (id);
 
 
@@ -39148,6 +39160,10 @@ CREATE UNIQUE INDEX "uq_seed_id_zc_id_cate-warehouse" ON isahl."zc_id_cate-wareh
 
 
 
+CREATE UNIQUE INDEX "uq_seed_id_zc_id_cate-weapon" ON isahl."zc_id_cate-weapon" USING btree (id);
+
+
+
 CREATE UNIQUE INDEX "uq_seed_id_zc_id_cate-wh-title" ON isahl."zc_id_cate-wh-title" USING btree (id);
 
 
@@ -39172,11 +39188,23 @@ CREATE UNIQUE INDEX "uq_seed_id_zc_id_cons-date-tags" ON isahl."zc_id_cons-date-
 
 
 
+CREATE UNIQUE INDEX "uq_seed_id_zc_id_cons-duty-cate" ON isahl."zc_id_cons-duty-cate" USING btree (id);
+
+
+
 CREATE UNIQUE INDEX "uq_seed_id_zc_id_cons-ethnic_group-cate" ON isahl."zc_id_cons-ethnic_group-cate" USING btree (id);
 
 
 
 CREATE UNIQUE INDEX "uq_seed_id_zc_id_cons-factor-cate" ON isahl."zc_id_cons-factor-cate" USING btree (id);
+
+
+
+CREATE UNIQUE INDEX "uq_seed_id_zc_id_cons-food-cate" ON isahl."zc_id_cons-food-cate" USING btree (id);
+
+
+
+CREATE UNIQUE INDEX "uq_seed_id_zc_id_cons-fuel-cate" ON isahl."zc_id_cons-fuel-cate" USING btree (id);
 
 
 
@@ -39197,6 +39225,14 @@ CREATE UNIQUE INDEX "uq_seed_id_zc_id_cons-industry-cate" ON isahl."zc_id_cons-i
 
 
 CREATE UNIQUE INDEX "uq_seed_id_zc_id_cons-license-cate" ON isahl."zc_id_cons-license-cate" USING btree (id);
+
+
+
+CREATE UNIQUE INDEX "uq_seed_id_zc_id_cons-medicine-cate" ON isahl."zc_id_cons-medicine-cate" USING btree (id);
+
+
+
+CREATE UNIQUE INDEX "uq_seed_id_zc_id_cons-ntl-resource-cate" ON isahl."zc_id_cons-ntl-resource-cate" USING btree (id);
 
 
 
@@ -39281,6 +39317,10 @@ CREATE UNIQUE INDEX "uq_seed_id_zc_id_leve-log" ON isahl."zc_id_leve-log" USING 
 
 
 CREATE UNIQUE INDEX "uq_seed_id_zc_id_leve-loyalty" ON isahl."zc_id_leve-loyalty" USING btree (id);
+
+
+
+CREATE UNIQUE INDEX "uq_seed_id_zc_id_leve-mili-org" ON isahl."zc_id_leve-mili-org" USING btree (id);
 
 
 
@@ -39449,6 +39489,10 @@ CREATE UNIQUE INDEX "uq_seed_id_zc_id_rate-pressure" ON isahl."zc_id_rate-pressu
 
 
 CREATE UNIQUE INDEX "uq_seed_id_zc_id_rate-radiation" ON isahl."zc_id_rate-radiation" USING btree (id);
+
+
+
+CREATE UNIQUE INDEX "uq_seed_id_zc_id_rate-readiness" ON isahl."zc_id_rate-readiness" USING btree (id);
 
 
 
@@ -39908,6 +39952,10 @@ CREATE UNIQUE INDEX "uq_seed_id_zc_id_tags-parties" ON isahl."zc_id_tags-parties
 
 
 
+CREATE UNIQUE INDEX "uq_seed_id_zc_id_tags-pay-method" ON isahl."zc_id_tags-pay-method" USING btree (id);
+
+
+
 CREATE UNIQUE INDEX "uq_seed_id_zc_id_tags-plan_action" ON isahl."zc_id_tags-plan_action" USING btree (id);
 
 
@@ -39945,6 +39993,10 @@ CREATE UNIQUE INDEX "uq_seed_id_zc_id_tags-skill" ON isahl."zc_id_tags-skill" US
 
 
 CREATE UNIQUE INDEX "uq_seed_id_zc_id_tags-style" ON isahl."zc_id_tags-style" USING btree (id);
+
+
+
+CREATE UNIQUE INDEX "uq_seed_id_zc_id_tags-time_off" ON isahl."zc_id_tags-time_off" USING btree (id);
 
 
 
