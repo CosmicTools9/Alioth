@@ -9856,6 +9856,13 @@ INHERITS (isahl.zc_id_phenomena);
 
 
 
+CREATE TABLE isahl."zc_id_phen-terrain" (
+    id bigint NOT NULL
+)
+INHERITS (isahl.zc_id_phenomena);
+
+
+
 CREATE TABLE isahl."zc_id_phen-weather" (
     id bigint NOT NULL,
     ck_category bigint
@@ -17231,6 +17238,13 @@ INHERITS (isahl.zc_id_statement);
 
 
 CREATE TABLE isahl."zc_id_stat-mal-voucher" (
+    id bigint NOT NULL
+)
+INHERITS (isahl."zc_id_stat-sto-voucher");
+
+
+
+CREATE TABLE isahl."zc_id_stat-mmc-voucher" (
     id bigint NOT NULL
 )
 INHERITS (isahl."zc_id_stat-sto-voucher");
@@ -25146,6 +25160,14 @@ ALTER TABLE ONLY isahl."zc_id_phen-geohazard" ALTER COLUMN updated_at SET DEFAUL
 
 
 
+ALTER TABLE ONLY isahl."zc_id_phen-terrain" ALTER COLUMN created_at SET DEFAULT now();
+
+
+
+ALTER TABLE ONLY isahl."zc_id_phen-terrain" ALTER COLUMN updated_at SET DEFAULT now();
+
+
+
 ALTER TABLE ONLY isahl."zc_id_phen-weather" ALTER COLUMN created_at SET DEFAULT now();
 
 
@@ -27331,6 +27353,14 @@ ALTER TABLE ONLY isahl."zc_id_stat-mal-voucher" ALTER COLUMN created_at SET DEFA
 
 
 ALTER TABLE ONLY isahl."zc_id_stat-mal-voucher" ALTER COLUMN updated_at SET DEFAULT now();
+
+
+
+ALTER TABLE ONLY isahl."zc_id_stat-mmc-voucher" ALTER COLUMN created_at SET DEFAULT now();
+
+
+
+ALTER TABLE ONLY isahl."zc_id_stat-mmc-voucher" ALTER COLUMN updated_at SET DEFAULT now();
 
 
 
@@ -31229,6 +31259,11 @@ ALTER TABLE ONLY isahl."zc_id_phen-geohazard"
 
 
 
+ALTER TABLE ONLY isahl."zc_id_phen-terrain"
+    ADD CONSTRAINT "zc_id_phen-terrain_pkey" PRIMARY KEY (id);
+
+
+
 ALTER TABLE ONLY isahl."zc_id_phen-weather"
     ADD CONSTRAINT "zc_id_phen-weather_pkey" PRIMARY KEY (id);
 
@@ -33361,6 +33396,11 @@ ALTER TABLE ONLY isahl."zc_id_stat-maintenance"
 
 ALTER TABLE ONLY isahl."zc_id_stat-mal-voucher"
     ADD CONSTRAINT "zc_id_stat-mal-voucher_pkey" PRIMARY KEY (id);
+
+
+
+ALTER TABLE ONLY isahl."zc_id_stat-mmc-voucher"
+    ADD CONSTRAINT "zc_id_stat-mmc-voucher_pkey" PRIMARY KEY (id);
 
 
 
@@ -41909,6 +41949,7 @@ ALTER TABLE ONLY isahl."zc_id_order_rr_obj-rep" ALTER COLUMN id SET DEFAULT isah
 ALTER TABLE ONLY isahl."zc_id_order_rr_subj-rep" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((333)::bigint);
 ALTER TABLE ONLY isahl."zc_id_orga-department_rr_project" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((334)::bigint);
 ALTER TABLE ONLY isahl."zc_id_phen-geohazard" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
+ALTER TABLE ONLY isahl."zc_id_phen-terrain" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_phen-weather" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_plan-business" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_plan-certification" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
@@ -41980,6 +42021,7 @@ ALTER TABLE ONLY isahl."zc_id_stat-bok-voucher" ALTER COLUMN id SET DEFAULT isah
 ALTER TABLE ONLY isahl."zc_id_stat-cnt-voucher" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_stat-com-voucher" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_stat-mal-voucher" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
+ALTER TABLE ONLY isahl."zc_id_stat-mmc-voucher" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_stat-ren-voucher" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_stat-slf-voucher" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_stat-smt-voucher" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
