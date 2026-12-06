@@ -329,13 +329,38 @@ BEGIN
     ),
     gen_uid AS (
         SELECT
-            u.table_name, u.schema_name, u.table_code,
+            u.table_name, u.schema_name,
+            -- 字面量不可解析 ⇒ NULL；以 0 标记「表码空漏」而非让调用方 i64 解码失败
+            COALESCE(u.table_code, 0) AS table_code,
             u.default_expr,
-            (c.cnt > 1) AS is_duplicate,
-            c.cnt AS conflict_count,
+            COALESCE(c.cnt > 1, false) AS is_duplicate,
+            COALESCE(c.cnt, 0) AS conflict_count,
             false::boolean AS missing_default
         FROM uid_defaults u
         LEFT JOIN code_counts c ON c.table_code = u.table_code
+    ),
+    no_uid_code AS (
+        -- 表码空漏：有 id 默认值，但既非 gen_next_uid（无可解析表码）也非 gen_next_zuid
+        -- （生命周期链透传），即该表未走 uid 表码分配。元数据异常巡检据此显示空漏清单。
+        SELECT
+            c.relname::name AS table_name,
+            'isahl'::name AS schema_name,
+            0::bigint AS table_code,
+            pg_get_expr(d.adbin, d.adrelid)::text AS default_expr,
+            false::boolean AS is_duplicate,
+            0::bigint AS conflict_count,
+            false::boolean AS missing_default
+        FROM pg_class c
+        JOIN pg_namespace n ON n.oid = c.relnamespace
+        JOIN pg_attrdef d ON d.adrelid = c.oid
+            AND d.adnum = (
+                SELECT a.attnum FROM pg_attribute a
+                WHERE a.attrelid = c.oid AND a.attname = 'id'
+            )
+        WHERE c.relkind = 'r'
+          AND n.nspname = 'isahl'
+          AND pg_get_expr(d.adbin, d.adrelid) NOT LIKE '%gen_next_uid(%'
+          AND pg_get_expr(d.adbin, d.adrelid) NOT LIKE '%gen_next_zuid%'
     ),
     inherit_all AS (
         SELECT c.oid AS leaf_oid, c.oid AS node_oid, c.relname AS leaf_name
@@ -368,6 +393,8 @@ BEGIN
         FROM no_default m
     )
     SELECT * FROM gen_uid
+    UNION ALL
+    SELECT * FROM no_uid_code
     UNION ALL
     SELECT * FROM missing_id
     ORDER BY conflict_count DESC, table_code, table_name;
@@ -7747,29 +7774,119 @@ CREATE TABLE isahl.zc_id_military (
     "fk_eval-std" bigint,
     qk_period bigint
 )
-INHERITS (isahl."zc_id_proc-context", isahl.zc_id_version);
+INHERITS (isahl.zc_id_version);
+
+
+
+CREATE TABLE isahl.zc_id_task (
+    created_at timestamp with time zone DEFAULT now() NOT NULL,
+    updated_at timestamp with time zone DEFAULT now() NOT NULL,
+    id bigint NOT NULL,
+    created_by_id bigint,
+    updated_by_id bigint,
+    notice text,
+    t_color_ text,
+    code text,
+    o_number text,
+    comments text,
+    projection text,
+    _f_ text,
+    _t_ text,
+    dk_scene bigint,
+    dk_factor bigint,
+    dk_function bigint,
+    tpl_id bigint,
+    tk_version bigint,
+    tk_batch_no bigint,
+    fk_previous bigint,
+    ck_branch bigint,
+    fk_subject bigint,
+    fk_place bigint,
+    qk_period bigint,
+    lk_priority bigint,
+    fk_parent bigint
+)
+INHERITS (isahl.zc_id_version, isahl."zc_id_proc-context");
 
 
 
 CREATE TABLE isahl."zc_id_mili-command" (
-    id bigint NOT NULL
+    id bigint NOT NULL,
+    fk_subject bigint,
+    fk_place bigint,
+    lk_priority bigint,
+    fk_parent bigint
 )
-INHERITS (isahl.zc_id_military);
+INHERITS (isahl.zc_id_military, isahl.zc_id_task);
+
+
+
+CREATE TABLE isahl.zc_id_project (
+    created_at timestamp with time zone DEFAULT now() NOT NULL,
+    updated_at timestamp with time zone DEFAULT now() NOT NULL,
+    id bigint NOT NULL,
+    created_by_id bigint,
+    updated_by_id bigint,
+    notice text,
+    t_color_ text,
+    code text,
+    o_number text,
+    comments text,
+    projection text,
+    _f_ text,
+    _t_ text,
+    dk_scene bigint,
+    dk_factor bigint,
+    dk_function bigint,
+    tpl_id bigint,
+    tk_version bigint,
+    tk_batch_no bigint,
+    fk_previous bigint,
+    ck_branch bigint,
+    timeline jsonb,
+    fk_launcher bigint,
+    fk_group bigint,
+    ck_category bigint,
+    qk_progress bigint,
+    lk_health bigint,
+    lk_priority bigint,
+    qk_amount bigint,
+    fk_parent bigint,
+    lk_kpi bigint,
+    qk_target bigint,
+    "fk_eval-std" bigint
+)
+INHERITS (isahl.zc_id_version, isahl."zc_id_proc-context");
 
 
 
 CREATE TABLE isahl."zc_id_mili-obejective" (
-    id bigint NOT NULL
+    id bigint NOT NULL,
+    fk_launcher bigint,
+    fk_group bigint,
+    ck_category bigint,
+    qk_progress bigint,
+    lk_health bigint,
+    lk_priority bigint,
+    qk_amount bigint,
+    fk_parent bigint,
+    lk_kpi bigint,
+    qk_target bigint
 )
-INHERITS (isahl.zc_id_military);
+INHERITS (isahl.zc_id_military, isahl.zc_id_project);
 
 
 
 CREATE TABLE isahl."zc_id_mili-observation" (
     id bigint NOT NULL,
-    ck_category bigint
+    ck_category bigint,
+    qk_date bigint,
+    fk_place bigint,
+    fk_subject bigint,
+    lk_urgent bigint,
+    lk_health bigint
 )
-INHERITS (isahl.zc_id_military);
+INHERITS (isahl.zc_id_military, isahl.zc_id_event);
 
 
 
@@ -7801,24 +7918,80 @@ INHERITS (isahl.zc_id_lifecycle_rr_non_self);
 
 
 
-CREATE TABLE isahl."zc_id_mili-resource" (
-    id bigint NOT NULL
+CREATE TABLE isahl.zc_id_process (
+    created_at timestamp with time zone DEFAULT now() NOT NULL,
+    updated_at timestamp with time zone DEFAULT now() NOT NULL,
+    id bigint NOT NULL,
+    created_by_id bigint,
+    updated_by_id bigint,
+    notice text,
+    t_color_ text,
+    code text,
+    o_number text,
+    comments text,
+    projection text,
+    _f_ text,
+    _t_ text,
+    dk_scene bigint,
+    dk_factor bigint,
+    dk_function bigint,
+    tpl_id bigint,
+    tk_version bigint,
+    tk_batch_no bigint,
+    fk_previous bigint,
+    ck_branch bigint,
+    fk_subject bigint,
+    "fk_subj-define" bigint,
+    p_number text,
+    mermaid text,
+    ck_category bigint,
+    meta jsonb
 )
-INHERITS (isahl.zc_id_military);
+INHERITS (isahl.zc_id_version);
+
+
+
+CREATE TABLE isahl."zc_id_mili-resource" (
+    id bigint NOT NULL,
+    fk_subject bigint,
+    "fk_subj-define" bigint,
+    p_number text,
+    mermaid text,
+    ck_category bigint,
+    meta jsonb
+)
+INHERITS (isahl.zc_id_military, isahl.zc_id_process);
 
 
 
 CREATE TABLE isahl."zc_id_mili-target" (
-    id bigint NOT NULL
+    id bigint NOT NULL,
+    fk_launcher bigint,
+    fk_group bigint,
+    ck_category bigint,
+    qk_progress bigint,
+    lk_health bigint,
+    lk_priority bigint,
+    qk_amount bigint,
+    fk_parent bigint,
+    lk_kpi bigint,
+    qk_target bigint
 )
-INHERITS (isahl.zc_id_military);
+INHERITS (isahl.zc_id_military, isahl.zc_id_project);
 
 
 
 CREATE TABLE isahl."zc_id_mili-unit" (
-    id bigint NOT NULL
+    id bigint NOT NULL,
+    p_number text,
+    "fk_subj-demand" bigint,
+    "fk_subj-provider" bigint,
+    qk_price bigint,
+    fk_process bigint,
+    sk_currency bigint,
+    ck_variant bigint
 )
-INHERITS (isahl.zc_id_military);
+INHERITS (isahl.zc_id_military, isahl.zc_id_production);
 
 
 
@@ -10471,45 +10644,6 @@ INHERITS (isahl.zc_id_lifecycle_rr_non_self);
 
 
 
-CREATE TABLE isahl.zc_id_project (
-    created_at timestamp with time zone DEFAULT now() NOT NULL,
-    updated_at timestamp with time zone DEFAULT now() NOT NULL,
-    id bigint NOT NULL,
-    created_by_id bigint,
-    updated_by_id bigint,
-    notice text,
-    t_color_ text,
-    code text,
-    o_number text,
-    comments text,
-    projection text,
-    _f_ text,
-    _t_ text,
-    dk_scene bigint,
-    dk_factor bigint,
-    dk_function bigint,
-    tpl_id bigint,
-    tk_version bigint,
-    tk_batch_no bigint,
-    fk_previous bigint,
-    ck_branch bigint,
-    timeline jsonb,
-    fk_launcher bigint,
-    fk_group bigint,
-    ck_category bigint,
-    qk_progress bigint,
-    lk_health bigint,
-    lk_priority bigint,
-    qk_amount bigint,
-    fk_parent bigint,
-    lk_kpi bigint,
-    qk_target bigint,
-    "fk_eval-std" bigint
-)
-INHERITS (isahl.zc_id_version, isahl."zc_id_proc-context");
-
-
-
 CREATE TABLE isahl."zc_id_prjt-inte_ctrl-case" (
     id bigint NOT NULL
 )
@@ -10551,39 +10685,6 @@ CREATE TABLE isahl."zc_id_prjt-proc_ctrl" (
     ck_category bigint
 )
 INHERITS (isahl.zc_id_project);
-
-
-
-CREATE TABLE isahl.zc_id_process (
-    created_at timestamp with time zone DEFAULT now() NOT NULL,
-    updated_at timestamp with time zone DEFAULT now() NOT NULL,
-    id bigint NOT NULL,
-    created_by_id bigint,
-    updated_by_id bigint,
-    notice text,
-    t_color_ text,
-    code text,
-    o_number text,
-    comments text,
-    projection text,
-    _f_ text,
-    _t_ text,
-    dk_scene bigint,
-    dk_factor bigint,
-    dk_function bigint,
-    tpl_id bigint,
-    tk_version bigint,
-    tk_batch_no bigint,
-    fk_previous bigint,
-    ck_branch bigint,
-    fk_subject bigint,
-    "fk_subj-define" bigint,
-    p_number text,
-    mermaid text,
-    ck_category bigint,
-    meta jsonb
-)
-INHERITS (isahl.zc_id_version);
 
 
 
@@ -20958,38 +21059,6 @@ INHERITS (isahl.zc_id_tags);
 
 
 
-CREATE TABLE isahl.zc_id_task (
-    created_at timestamp with time zone DEFAULT now() NOT NULL,
-    updated_at timestamp with time zone DEFAULT now() NOT NULL,
-    id bigint NOT NULL,
-    created_by_id bigint,
-    updated_by_id bigint,
-    notice text,
-    t_color_ text,
-    code text,
-    o_number text,
-    comments text,
-    projection text,
-    _f_ text,
-    _t_ text,
-    dk_scene bigint,
-    dk_factor bigint,
-    dk_function bigint,
-    tpl_id bigint,
-    tk_version bigint,
-    tk_batch_no bigint,
-    fk_previous bigint,
-    ck_branch bigint,
-    fk_subject bigint,
-    fk_place bigint,
-    qk_period bigint,
-    lk_priority bigint,
-    fk_parent bigint
-)
-INHERITS (isahl.zc_id_version, isahl."zc_id_proc-context");
-
-
-
 CREATE TABLE isahl."zc_id_task-commission" (
 )
 INHERITS (isahl.zc_id_task);
@@ -21049,7 +21118,7 @@ INHERITS (isahl.zc_id_task);
 CREATE TABLE isahl."zc_id_task-mili-covering" (
     id bigint NOT NULL
 )
-INHERITS (isahl."zc_id_mili-command", isahl.zc_id_task);
+INHERITS (isahl."zc_id_mili-command");
 
 
 
@@ -21062,7 +21131,7 @@ CREATE TABLE isahl."zc_id_task-mili-seize" (
     lk_value bigint,
     "fk_eval-std" bigint
 )
-INHERITS (isahl.zc_id_task, isahl."zc_id_mili-command");
+INHERITS (isahl."zc_id_mili-command");
 
 
 
@@ -21075,14 +21144,14 @@ CREATE TABLE isahl."zc_id_task-mili-suppressive" (
     lk_value bigint,
     "fk_eval-std" bigint
 )
-INHERITS (isahl.zc_id_task, isahl."zc_id_mili-command");
+INHERITS (isahl."zc_id_mili-command");
 
 
 
 CREATE TABLE isahl."zc_id_task-mili-terminate" (
     id bigint NOT NULL
 )
-INHERITS (isahl."zc_id_mili-command", isahl.zc_id_task);
+INHERITS (isahl."zc_id_mili-command");
 
 
 
@@ -38945,6 +39014,818 @@ CREATE INDEX "idx_zc_id_vers-context_r_ver-status_ref_right" ON isahl."zc_id_ver
 
 
 CREATE INDEX idx_zc_id_version_fk_previous ON isahl.zc_id_version USING btree (fk_previous);
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_cate_acc_title_3106a9c3 ON isahl."zc_id_cate-acc-title" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_cate_agent_d5fd867e ON isahl."zc_id_cate-agent" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_cate_alert_1a96e30a ON isahl."zc_id_cate-alert" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_cate_ammunition_0aa031db ON isahl."zc_id_cate-ammunition" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_cate_approve_9012ff3f ON isahl."zc_id_cate-approve" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_cate_approve_role_27e333dc ON isahl."zc_id_cate-approve_role" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_cate_auth_6818e754 ON isahl."zc_id_cate-auth" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_cate_bom_item_e3a7bb29 ON isahl."zc_id_cate-bom-item" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_cate_certification_d4657ae4 ON isahl."zc_id_cate-certification" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_cate_clause_6e50a0ad ON isahl."zc_id_cate-clause" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_cate_config_6b288d7d ON isahl."zc_id_cate-config" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_cate_contacts_3eaa464d ON isahl."zc_id_cate-contacts" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_cate_cooperation_d7b4843b ON isahl."zc_id_cate-cooperation" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_cate_defect_2ab7c7d5 ON isahl."zc_id_cate-defect" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_cate_department_bf18b291 ON isahl."zc_id_cate-department" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_cate_document_738809dc ON isahl."zc_id_cate-document" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_cate_eco_idu_c5486c45 ON isahl."zc_id_cate-eco_idu" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_cate_employment_66e5721d ON isahl."zc_id_cate-employment" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_cate_file_44d9816c ON isahl."zc_id_cate-file" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_cate_group_3600d69f ON isahl."zc_id_cate-group" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_cate_group_member_597d1b8b ON isahl."zc_id_cate-group_member" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_cate_identity_bf211fc1 ON isahl."zc_id_cate-identity" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_cate_inspection_13f45057 ON isahl."zc_id_cate-inspection" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_cate_inv_title_3da76c0d ON isahl."zc_id_cate-inv-title" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_cate_inv_title_cm_dc609a19 ON isahl."zc_id_cate-inv-title-cm" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_cate_inve_trasnfer_4fea09fe ON isahl."zc_id_cate-inve-trasnfer" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_cate_issue_f62f3826 ON isahl."zc_id_cate-issue" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_cate_log_bbfb20e5 ON isahl."zc_id_cate-log" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_cate_maintain_231be873 ON isahl."zc_id_cate-maintain" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_cate_modify_7d4dae62 ON isahl."zc_id_cate-modify" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_cate_natural_32e2d103 ON isahl."zc_id_cate-natural" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_cate_observation_9e2089ff ON isahl."zc_id_cate-observation" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_cate_op_standard_f1848fc5 ON isahl."zc_id_cate-op_standard" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_cate_ope_title_7f5c911b ON isahl."zc_id_cate-ope-title" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_cate_ope_title_cm_3cf92503 ON isahl."zc_id_cate-ope-title-cm" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_cate_org_system_cb9ee9f5 ON isahl."zc_id_cate-org_system" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_cate_organization_be1011cc ON isahl."zc_id_cate-organization" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_cate_position_f6f1e27e ON isahl."zc_id_cate-position" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_cate_process_798a11f1 ON isahl."zc_id_cate-process" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_cate_project_aaac0dfd ON isahl."zc_id_cate-project" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_cate_real_rights_61b9e708 ON isahl."zc_id_cate-real_rights" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_cate_seal_cb235eac ON isahl."zc_id_cate-seal" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_cate_series_925b47b5 ON isahl."zc_id_cate-series" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_cate_society_3024f857 ON isahl."zc_id_cate-society" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_cate_sto_title_15672b3f ON isahl."zc_id_cate-sto-title" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_cate_subject_0b92ad57 ON isahl."zc_id_cate-subject" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_cate_tax_title_5ad5b441 ON isahl."zc_id_cate-tax-title" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_cate_team_orga_rlsp_5b732ba7 ON isahl."zc_id_cate-team-orga-rlsp" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_cate_testing_802a9e34 ON isahl."zc_id_cate-testing" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_cate_tracking_d253d86b ON isahl."zc_id_cate-tracking" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_cate_traffic_72dcb38e ON isahl."zc_id_cate-traffic" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_cate_training_b019cdd4 ON isahl."zc_id_cate-training" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_cate_tsp_80b1a2c4 ON isahl."zc_id_cate-tsp" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_cate_tsp_title_6bf34de5 ON isahl."zc_id_cate-tsp-title" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_cate_tsp_title_cm_3aa159ff ON isahl."zc_id_cate-tsp-title-cm" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_cate_variant_08691d8f ON isahl."zc_id_cate-variant" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_cate_ver_branch_020aabda ON isahl."zc_id_cate-ver_branch" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_cate_warehouse_52302b4b ON isahl."zc_id_cate-warehouse" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_cate_weapon_f11e4f68 ON isahl."zc_id_cate-weapon" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_cate_wh_title_610bbf69 ON isahl."zc_id_cate-wh-title" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_cons_color_cate_ae1facbd ON isahl."zc_id_cons-color-cate" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_cons_consanguinity_cate_cf875226 ON isahl."zc_id_cons-consanguinity-cate" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_cons_cron_cate_546fb255 ON isahl."zc_id_cons-cron-cate" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_cons_date_tags_f81e2138 ON isahl."zc_id_cons-date-tags" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_cons_duty_cate_08420376 ON isahl."zc_id_cons-duty-cate" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_cons_ethnic_group_cate_4b71edf9 ON isahl."zc_id_cons-ethnic_group-cate" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_cons_factor_cate_c8c6e2fa ON isahl."zc_id_cons-factor-cate" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_cons_food_cate_2729c4ab ON isahl."zc_id_cons-food-cate" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_cons_fuel_cate_4c0f8a8f ON isahl."zc_id_cons-fuel-cate" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_cons_function_cate_e2ce7880 ON isahl."zc_id_cons-function-cate" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_cons_gender_cate_fd20fbf4 ON isahl."zc_id_cons-gender-cate" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_cons_geohazard_cate_b11ee34a ON isahl."zc_id_cons-geohazard-cate" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_cons_industry_cate_13d53640 ON isahl."zc_id_cons-industry-cate" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_cons_license_cate_282502af ON isahl."zc_id_cons-license-cate" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_cons_medicine_cate_5a27de7d ON isahl."zc_id_cons-medicine-cate" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_cons_ntl_resource_cate_b334b34d ON isahl."zc_id_cons-ntl-resource-cate" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_cons_packing_cate_4c91daab ON isahl."zc_id_cons-packing-cate" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_cons_polity_cate_81c87c65 ON isahl."zc_id_cons-polity-cate" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_cons_season_cate_b88ccdd8 ON isahl."zc_id_cons-season-cate" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_cons_size_cate_a044baf4 ON isahl."zc_id_cons-size-cate" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_cons_timezone_cate_083cc15d ON isahl."zc_id_cons-timezone-cate" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_cons_ts_concomitant_tags_86869777 ON isahl."zc_id_cons-ts_concomitant-tags" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_cons_weather_cate_b6e37e9e ON isahl."zc_id_cons-weather-cate" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_cons_zone_tags_6ea034d5 ON isahl."zc_id_cons-zone-tags" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_factor_5b762c78 ON isahl.zc_id_factor USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_function_7a57717e ON isahl.zc_id_function USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_leve_applicable_b142fef7 ON isahl."zc_id_leve-applicable" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_leve_bom_satisfy_d15cb383 ON isahl."zc_id_leve-bom_satisfy" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_leve_criticality_fbabbd79 ON isahl."zc_id_leve-criticality" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_leve_diploma_573fb774 ON isahl."zc_id_leve-diploma" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_leve_group_member_191a602f ON isahl."zc_id_leve-group_member" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_leve_health_0cbee240 ON isahl."zc_id_leve-health" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_leve_impact_ccb52438 ON isahl."zc_id_leve-impact" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_leve_kpi_ee7054b8 ON isahl."zc_id_leve-kpi" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_leve_log_757d5f2a ON isahl."zc_id_leve-log" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_leve_loyalty_8d895c48 ON isahl."zc_id_leve-loyalty" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_leve_mili_org_ccef86b8 ON isahl."zc_id_leve-mili-org" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_leve_org_4b1963af ON isahl."zc_id_leve-org" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_leve_plan_655b069f ON isahl."zc_id_leve-plan" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_leve_post_resp_e9c04bce ON isahl."zc_id_leve-post-resp" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_leve_post_seq_6fa6c5f1 ON isahl."zc_id_leve-post-seq" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_leve_proficiency_d1faa40d ON isahl."zc_id_leve-proficiency" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_leve_project_0cbbeb38 ON isahl."zc_id_leve-project" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_leve_qualification_9051be01 ON isahl."zc_id_leve-qualification" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_leve_risk_84b8b71f ON isahl."zc_id_leve-risk" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_leve_severity_1136c622 ON isahl."zc_id_leve-severity" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_leve_standard_7939e958 ON isahl."zc_id_leve-standard" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_leve_structure_82d616ca ON isahl."zc_id_leve-structure" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_leve_substitute_70f42918 ON isahl."zc_id_leve-substitute" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_leve_task_8f73fbf3 ON isahl."zc_id_leve-task" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_leve_threat_f4f2643f ON isahl."zc_id_leve-threat" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_leve_urgent_5c21fd84 ON isahl."zc_id_leve-urgent" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_leve_value_c2951629 ON isahl."zc_id_leve-value" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_leve_vote_weight_10ee9259 ON isahl."zc_id_leve-vote_weight" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_leve_vulnerability_af06d3fc ON isahl."zc_id_leve-vulnerability" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_level_8a5a8c3f ON isahl.zc_id_level USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_rate_angle_500e157e ON isahl."zc_id_rate-angle" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_rate_area_548838ec ON isahl."zc_id_rate-area" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_rate_attrition_ec9331a5 ON isahl."zc_id_rate-attrition" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_rate_container_c4f08aae ON isahl."zc_id_rate-container" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_rate_current_85259019 ON isahl."zc_id_rate-current" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_rate_custom_3b704b5c ON isahl."zc_id_rate-custom" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_rate_data_9b5e3a40 ON isahl."zc_id_rate-data" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_rate_density_29a366ac ON isahl."zc_id_rate-density" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_rate_distance_bc94c6a4 ON isahl."zc_id_rate-distance" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_rate_duration_c1806289 ON isahl."zc_id_rate-duration" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_rate_energy_2b7bc340 ON isahl."zc_id_rate-energy" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_rate_frequency_54e68c8f ON isahl."zc_id_rate-frequency" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_rate_illuminance_7d74c133 ON isahl."zc_id_rate-illuminance" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_rate_intensity_ac42a19b ON isahl."zc_id_rate-intensity" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_rate_luminance_c7ff8ebe ON isahl."zc_id_rate-luminance" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_rate_magnetic_field_strength_e88fda96 ON isahl."zc_id_rate-magnetic_field_strength" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_rate_magnetic_flux_299c366b ON isahl."zc_id_rate-magnetic_flux" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_rate_power_651e68a1 ON isahl."zc_id_rate-power" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_rate_pressure_d4bea24c ON isahl."zc_id_rate-pressure" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_rate_radiation_bf043fed ON isahl."zc_id_rate-radiation" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_rate_readiness_dfe305c9 ON isahl."zc_id_rate-readiness" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_rate_speed_b48af3b2 ON isahl."zc_id_rate-speed" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_rate_stress_55986d31 ON isahl."zc_id_rate-stress" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_rate_temperature_dcde0fc5 ON isahl."zc_id_rate-temperature" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_rate_voltage_a479a7a4 ON isahl."zc_id_rate-voltage" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_rate_volume_202494d4 ON isahl."zc_id_rate-volume" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_rate_weight_976d1403 ON isahl."zc_id_rate-weight" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_rati_tax_2cee2ca2 ON isahl."zc_id_rati-tax" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_scene_03b50ec9 ON isahl.zc_id_scene USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_tags_baseline_df98b8da ON isahl."zc_id_tags-baseline" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_tags_batch_ee4bfc74 ON isahl."zc_id_tags-batch" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_tags_bom_item_4dd73176 ON isahl."zc_id_tags-bom_item" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_tags_channel_36f9e906 ON isahl."zc_id_tags-channel" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_tags_composition_59b33153 ON isahl."zc_id_tags-composition" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_tags_contacts_967207d8 ON isahl."zc_id_tags-contacts" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_tags_event_e97d45f6 ON isahl."zc_id_tags-event" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_tags_fabric_d5adc66b ON isahl."zc_id_tags-fabric" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_tags_finance_7b9cb4a9 ON isahl."zc_id_tags-finance" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_tags_hscode_e9042de9 ON isahl."zc_id_tags-hscode" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_tags_info_title_0e99bf6a ON isahl."zc_id_tags-info_title" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_tags_milestone_903d635f ON isahl."zc_id_tags-milestone" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_tags_parties_7ea17515 ON isahl."zc_id_tags-parties" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_tags_pay_method_991900df ON isahl."zc_id_tags-pay-method" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_tags_plan_action_422ffef0 ON isahl."zc_id_tags-plan_action" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_tags_post_view_d1d42e8e ON isahl."zc_id_tags-post_view" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_tags_project_cdb6659a ON isahl."zc_id_tags-project" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_tags_r_type_a0da6f0f ON isahl."zc_id_tags-r-type" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_tags_r_type_alias_d974078a ON isahl."zc_id_tags-r-type-alias" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_tags_retail_barcode_85b0d6b1 ON isahl."zc_id_tags-retail-barcode" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_tags_retail_description_f6a97809 ON isahl."zc_id_tags-retail-description" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_tags_scrap_cdad23d2 ON isahl."zc_id_tags-scrap" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_tags_skill_66c5be98 ON isahl."zc_id_tags-skill" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_tags_style_bf13d8af ON isahl."zc_id_tags-style" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_tags_time_off_a15b5b82 ON isahl."zc_id_tags-time_off" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_tags_version_cc02cc13 ON isahl."zc_id_tags-version" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_tags_warehousing_b87518c9 ON isahl."zc_id_tags-warehousing" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_unit_angle_26897607 ON isahl."zc_id_unit-angle" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_unit_area_5a28910d ON isahl."zc_id_unit-area" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_unit_common_cd50e4ef ON isahl."zc_id_unit-common" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_unit_container_830b5721 ON isahl."zc_id_unit-container" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_unit_currency_23bb888e ON isahl."zc_id_unit-currency" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_unit_current_a4ef67d7 ON isahl."zc_id_unit-current" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_unit_data_528439ed ON isahl."zc_id_unit-data" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_unit_density_d2a748f5 ON isahl."zc_id_unit-density" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_unit_display_848315c6 ON isahl."zc_id_unit-display" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_unit_distance_990ba510 ON isahl."zc_id_unit-distance" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_unit_duration_059a29cd ON isahl."zc_id_unit-duration" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_unit_energy_32478d2b ON isahl."zc_id_unit-energy" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_unit_frequency_470b723c ON isahl."zc_id_unit-frequency" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_unit_geo_978543a8 ON isahl."zc_id_unit-geo" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_unit_illuminance_43316d52 ON isahl."zc_id_unit-illuminance" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_unit_intensity_6e6cd43c ON isahl."zc_id_unit-intensity" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_unit_luminance_f3094bc6 ON isahl."zc_id_unit-luminance" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_unit_magnetic_field_strength_17574197 ON isahl."zc_id_unit-magnetic_field_strength" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_unit_magnetic_flux_5c51b6e2 ON isahl."zc_id_unit-magnetic_flux" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_unit_power_8cd5be2e ON isahl."zc_id_unit-power" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_unit_pressure_43f8ed2b ON isahl."zc_id_unit-pressure" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_unit_price_25b5bf1c ON isahl."zc_id_unit-price" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_unit_pricing_c4d6eccd ON isahl."zc_id_unit-pricing" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_unit_radiation_4807f3ff ON isahl."zc_id_unit-radiation" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_unit_speed_1b2d27bc ON isahl."zc_id_unit-speed" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_unit_stress_705b61c3 ON isahl."zc_id_unit-stress" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_unit_temperature_73944e98 ON isahl."zc_id_unit-temperature" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_unit_voltage_c3443139 ON isahl."zc_id_unit-voltage" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_unit_volume_93849e46 ON isahl."zc_id_unit-volume" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_unit_weight_ea35a7e7 ON isahl."zc_id_unit-weight" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
+
+
+
+CREATE UNIQUE INDEX uq_dict_code_zc_id_unit_working_52fc491c ON isahl."zc_id_unit-working" USING btree (code) WHERE ((deleted_at IS NULL) AND (code IS NOT NULL));
 
 
 

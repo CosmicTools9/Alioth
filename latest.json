@@ -1,5 +1,5 @@
 {
-  "description": "状态字典族降级：模型种子声明与基线刷新",
+  "description": "字典表 code partial unique 索引与引用重指",
   "files": [
     {
       "name": "001_schema.sql",
@@ -7,7 +7,7 @@
     },
     {
       "name": "002_isahl_tables.sql",
-      "size_bytes": 1173879
+      "size_bytes": 1210406
     },
     {
       "name": "model-contract.json",
@@ -27,7 +27,7 @@
     }
   ],
   "pg_dump_version": "pg_dump (PostgreSQL) 18.7 (Homebrew)",
-  "published_at": "2026-12-06T16:49:18.011589+00:00",
+  "published_at": "2026-12-06T18:08:07.195196+00:00",
   "tables": {
     "zc_id_cate-acc-title": 13,
     "zc_id_cate-agent": 0,
@@ -250,5 +250,5 @@
     "zc_id_unit-weight": 7,
     "zc_id_unit-working": 3
   },
-  "version": "v10.1.17"
+  "version": "v10.1.18"
 }
