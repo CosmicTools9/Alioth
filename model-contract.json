@@ -64,6 +64,7 @@
     "zc_id_category": 1,
     "zc_id_cons-color-cate": 0,
     "zc_id_cons-consanguinity-cate": 9,
+    "zc_id_cons-correlation-cate": 0,
     "zc_id_cons-cron-cate": 7,
     "zc_id_cons-date-tags": 6,
     "zc_id_cons-duty-cate": 6,
@@ -148,6 +149,7 @@
     "zc_id_rate-voltage": 2,
     "zc_id_rate-volume": 8,
     "zc_id_rate-weight": 8,
+    "zc_id_rati-correlation-coeff": 0,
     "zc_id_rati-discount": 0,
     "zc_id_rati-formula": 0,
     "zc_id_rati-probability": 0,
@@ -221,7 +223,7 @@
     "zc_id_unit-weight": 7,
     "zc_id_unit-working": 3
   },
-  "published_at": "2026-12-06T22:57:44.035708+00:00",
+  "published_at": "2026-12-07T22:02:46.264756+00:00",
   "row_layer": {
     "zc_id_cate-inv-title": "carry",
     "zc_id_cate-ope-title": "carry",
@@ -310,6 +312,7 @@
     "zc_id_category",
     "zc_id_cons-color-cate",
     "zc_id_cons-consanguinity-cate",
+    "zc_id_cons-correlation-cate",
     "zc_id_cons-cron-cate",
     "zc_id_cons-date-tags",
     "zc_id_cons-duty-cate",
@@ -394,6 +397,7 @@
     "zc_id_rate-voltage",
     "zc_id_rate-volume",
     "zc_id_rate-weight",
+    "zc_id_rati-correlation-coeff",
     "zc_id_rati-discount",
     "zc_id_rati-formula",
     "zc_id_rati-probability",
@@ -467,5 +471,5 @@
     "zc_id_unit-weight",
     "zc_id_unit-working"
   ],
-  "version": "v10.1.19"
+  "version": "v10.1.20"
 }

@@ -1,5 +1,5 @@
 
-\restrict fQpqiIbjnoiL2wPICaYZblZB86oAT42KczsJvP2HOD2IyMO4g7lbun6Gjkbovxr
+\restrict Og0dmWjQMDVDecq8p83m8fPaZR5gc9NzY6VOkbhOTVrgxElH3RBhQOEqCZ9007r
 
 
 SET statement_timeout = 0;
@@ -551,6 +551,9 @@ INSERT INTO isahl."zc_id_cons-consanguinity-cate" (created_at, updated_at, id, c
 INSERT INTO isahl."zc_id_cons-consanguinity-cate" (created_at, updated_at, id, created_by_id, updated_by_id, notice, t_color_, deleted_at, deleted_by_id, operated_by_id, code, o_number, comments, ak_benefit_user, ak_permit_user, ak_access_user, enable) VALUES ('2026-09-06 23:44:45.380309+08', '2026-09-06 23:44:45.380309+08', 19703248369747250, 356485495131602, 1, '祖父母/外祖父母', NULL, NULL, NULL, NULL, 'GRANDPARENT', '20260906_154445380_dc96cc33', NULL, NULL, NULL, NULL, true) ON CONFLICT DO NOTHING;
 INSERT INTO isahl."zc_id_cons-consanguinity-cate" (created_at, updated_at, id, created_by_id, updated_by_id, notice, t_color_, deleted_at, deleted_by_id, operated_by_id, code, o_number, comments, ak_benefit_user, ak_permit_user, ak_access_user, enable) VALUES ('2026-09-06 23:44:45.380309+08', '2026-09-06 23:44:45.380309+08', 19703248369747251, 356485495131602, 1, '其他血亲', NULL, NULL, NULL, NULL, 'OTHER-BLOOD', '20260906_154445380_8d29c267', NULL, NULL, NULL, NULL, true) ON CONFLICT DO NOTHING;
 INSERT INTO isahl."zc_id_cons-consanguinity-cate" (created_at, updated_at, id, created_by_id, updated_by_id, notice, t_color_, deleted_at, deleted_by_id, operated_by_id, code, o_number, comments, ak_benefit_user, ak_permit_user, ak_access_user, enable) VALUES ('2026-09-06 23:44:45.380309+08', '2026-09-06 23:44:45.380309+08', 19703248369747252, 356485495131602, 1, '子女', NULL, NULL, NULL, NULL, 'CHILD', '20260906_154445380_d5ac344b', NULL, NULL, NULL, NULL, true) ON CONFLICT DO NOTHING;
+
+
+
 
 
 
@@ -2114,6 +2117,9 @@ INSERT INTO isahl."zc_id_rate-weight" (created_at, updated_at, id, created_by_id
 
 
 
+
+
+
 INSERT INTO isahl."zc_id_rati-tax" (created_at, updated_at, id, created_by_id, updated_by_id, notice, t_color_, deleted_at, deleted_by_id, operated_by_id, code, o_number, comments, ak_benefit_user, ak_permit_user, ak_access_user, ref_count, percent, percent_, ck_title, qk_threshold, sk_currency) VALUES ('2026-08-30 02:32:55.575333+08', '2026-08-30 02:32:55.575333+08', 151152062493623335, 356485495131602, 1, '增值税标准税率（13%）', NULL, NULL, NULL, NULL, 'RATE-VAT-STD', '20260829_183255575_61026557', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL) ON CONFLICT DO NOTHING;
 INSERT INTO isahl."zc_id_rati-tax" (created_at, updated_at, id, created_by_id, updated_by_id, notice, t_color_, deleted_at, deleted_by_id, operated_by_id, code, o_number, comments, ak_benefit_user, ak_permit_user, ak_access_user, ref_count, percent, percent_, ck_title, qk_threshold, sk_currency) VALUES ('2026-08-30 02:32:55.575333+08', '2026-08-30 02:32:55.575333+08', 151152062493623336, 356485495131602, 1, '个人所得税综合所得月度税率', NULL, NULL, NULL, NULL, 'RATE-IIT-MONTHLY', '20260829_183255575_989029a1', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL) ON CONFLICT DO NOTHING;
 INSERT INTO isahl."zc_id_rati-tax" (created_at, updated_at, id, created_by_id, updated_by_id, notice, t_color_, deleted_at, deleted_by_id, operated_by_id, code, o_number, comments, ak_benefit_user, ak_permit_user, ak_access_user, ref_count, percent, percent_, ck_title, qk_threshold, sk_currency) VALUES ('2026-08-30 02:32:55.575333+08', '2026-08-30 02:32:55.575333+08', 151152062493623337, 356485495131602, 1, '特许权使用费预提所得税率（10%）', NULL, NULL, NULL, NULL, 'RATE-WHT-ROYALTY', '20260829_183255575_8c867eb6', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL) ON CONFLICT DO NOTHING;
@@ -2979,5 +2985,5 @@ INSERT INTO isahl."zc_id_unit-working" (created_at, updated_at, id, created_by_i
 
 
 
-\unrestrict fQpqiIbjnoiL2wPICaYZblZB86oAT42KczsJvP2HOD2IyMO4g7lbun6Gjkbovxr
+\unrestrict Og0dmWjQMDVDecq8p83m8fPaZR5gc9NzY6VOkbhOTVrgxElH3RBhQOEqCZ9007r
 

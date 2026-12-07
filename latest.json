@@ -7,19 +7,19 @@
     },
     {
       "name": "002_isahl_tables.sql",
-      "size_bytes": 1210406
+      "size_bytes": 1213527
     },
     {
       "name": "model-contract.json",
-      "size_bytes": 13304
+      "size_bytes": 13452
     },
     {
       "name": "seed-dimensions.meta.json",
-      "size_bytes": 6239
+      "size_bytes": 6312
     },
     {
       "name": "seed-dimensions.sql",
-      "size_bytes": 1263161
+      "size_bytes": 1263167
     },
     {
       "name": "seed-model-contract.sql",
@@ -27,7 +27,7 @@
     }
   ],
   "pg_dump_version": "pg_dump (PostgreSQL) 18.7 (Homebrew)",
-  "published_at": "2026-12-06T22:57:44.035708+00:00",
+  "published_at": "2026-12-07T22:02:46.264756+00:00",
   "tables": {
     "zc_id_cate-acc-title": 13,
     "zc_id_cate-agent": 0,
@@ -93,6 +93,7 @@
     "zc_id_category": 1,
     "zc_id_cons-color-cate": 0,
     "zc_id_cons-consanguinity-cate": 9,
+    "zc_id_cons-correlation-cate": 0,
     "zc_id_cons-cron-cate": 7,
     "zc_id_cons-date-tags": 6,
     "zc_id_cons-duty-cate": 6,
@@ -177,6 +178,7 @@
     "zc_id_rate-voltage": 2,
     "zc_id_rate-volume": 8,
     "zc_id_rate-weight": 8,
+    "zc_id_rati-correlation-coeff": 0,
     "zc_id_rati-discount": 0,
     "zc_id_rati-formula": 0,
     "zc_id_rati-probability": 0,
@@ -250,5 +252,5 @@
     "zc_id_unit-weight": 7,
     "zc_id_unit-working": 3
   },
-  "version": "v10.1.19"
+  "version": "v10.1.20"
 }

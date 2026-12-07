@@ -4326,6 +4326,13 @@ INHERITS (isahl.zc_id_category, isahl.zc_id_consensus);
 
 
 
+CREATE TABLE isahl."zc_id_cons-correlation-cate" (
+    id bigint NOT NULL
+)
+INHERITS (isahl.zc_id_category, isahl.zc_id_consensus);
+
+
+
 CREATE TABLE isahl."zc_id_cons-cron-cate" (
     created_at timestamp with time zone DEFAULT now() NOT NULL,
     updated_at timestamp with time zone DEFAULT now() NOT NULL,
@@ -6113,6 +6120,15 @@ CREATE TABLE isahl.zc_id_event_rr_container (
     id bigint NOT NULL
 )
 INHERITS (isahl.zc_id_master_rr_slave);
+
+
+
+CREATE TABLE isahl."zc_id_event_rr_corr-event" (
+    id bigint NOT NULL,
+    ck_correlation bigint,
+    "qk_correlation-coeff" bigint
+)
+INHERITS (isahl.zc_id_lifecycle_rr_non_self);
 
 
 
@@ -8726,6 +8742,13 @@ CREATE TABLE isahl."zc_id_oper-observe_prj" (
     id bigint NOT NULL
 )
 INHERITS (isahl.zc_id_operation);
+
+
+
+CREATE TABLE isahl."zc_id_oper-observe_prj_rr_target" (
+    id bigint NOT NULL
+)
+INHERITS (isahl.zc_id_master_rr_slave);
 
 
 
@@ -16103,6 +16126,13 @@ INHERITS (isahl."zc_id_eval-calculable");
 
 
 
+CREATE TABLE isahl."zc_id_rati-correlation-coeff" (
+    id bigint NOT NULL
+)
+INHERITS (isahl.zc_id_ratio);
+
+
+
 CREATE TABLE isahl."zc_id_rati-discount" (
     created_at timestamp with time zone DEFAULT now() NOT NULL,
     updated_at timestamp with time zone DEFAULT now() NOT NULL,
@@ -23337,6 +23367,26 @@ ALTER TABLE ONLY isahl."zc_id_cons-consanguinity-cate" ALTER COLUMN enable SET D
 
 
 
+ALTER TABLE ONLY isahl."zc_id_cons-correlation-cate" ALTER COLUMN created_at SET DEFAULT now();
+
+
+
+ALTER TABLE ONLY isahl."zc_id_cons-correlation-cate" ALTER COLUMN updated_at SET DEFAULT now();
+
+
+
+ALTER TABLE ONLY isahl."zc_id_cons-correlation-cate" ALTER COLUMN created_by_id SET DEFAULT '1'::bigint;
+
+
+
+ALTER TABLE ONLY isahl."zc_id_cons-correlation-cate" ALTER COLUMN updated_by_id SET DEFAULT '1'::bigint;
+
+
+
+ALTER TABLE ONLY isahl."zc_id_cons-correlation-cate" ALTER COLUMN enable SET DEFAULT true;
+
+
+
 ALTER TABLE ONLY isahl."zc_id_cons-duty-cate" ALTER COLUMN created_at SET DEFAULT now();
 
 
@@ -24046,6 +24096,14 @@ ALTER TABLE ONLY isahl.zc_id_event_rr_container ALTER COLUMN created_at SET DEFA
 
 
 ALTER TABLE ONLY isahl.zc_id_event_rr_container ALTER COLUMN updated_at SET DEFAULT now();
+
+
+
+ALTER TABLE ONLY isahl."zc_id_event_rr_corr-event" ALTER COLUMN created_at SET DEFAULT now();
+
+
+
+ALTER TABLE ONLY isahl."zc_id_event_rr_corr-event" ALTER COLUMN updated_at SET DEFAULT now();
 
 
 
@@ -24982,6 +25040,14 @@ ALTER TABLE ONLY isahl."zc_id_oper-observe_prj" ALTER COLUMN created_at SET DEFA
 
 
 ALTER TABLE ONLY isahl."zc_id_oper-observe_prj" ALTER COLUMN updated_at SET DEFAULT now();
+
+
+
+ALTER TABLE ONLY isahl."zc_id_oper-observe_prj_rr_target" ALTER COLUMN created_at SET DEFAULT now();
+
+
+
+ALTER TABLE ONLY isahl."zc_id_oper-observe_prj_rr_target" ALTER COLUMN updated_at SET DEFAULT now();
 
 
 
@@ -27034,6 +27100,14 @@ ALTER TABLE ONLY isahl."zc_id_rate-readiness" ALTER COLUMN updated_at SET DEFAUL
 
 
 ALTER TABLE ONLY isahl."zc_id_rate-readiness" ALTER COLUMN intrinsic SET DEFAULT true;
+
+
+
+ALTER TABLE ONLY isahl."zc_id_rati-correlation-coeff" ALTER COLUMN created_at SET DEFAULT now();
+
+
+
+ALTER TABLE ONLY isahl."zc_id_rati-correlation-coeff" ALTER COLUMN updated_at SET DEFAULT now();
 
 
 
@@ -29573,6 +29647,11 @@ ALTER TABLE ONLY isahl."zc_id_cons-consanguinity-cate"
 
 
 
+ALTER TABLE ONLY isahl."zc_id_cons-correlation-cate"
+    ADD CONSTRAINT "zc_id_cons-correlation-cate_pkey" PRIMARY KEY (id);
+
+
+
 ALTER TABLE ONLY isahl."zc_id_cons-cron-cate"
     ADD CONSTRAINT "zc_id_cons-cron-cate_pkey" PRIMARY KEY (id);
 
@@ -30150,6 +30229,11 @@ ALTER TABLE ONLY isahl.zc_id_event_rr_bill
 
 ALTER TABLE ONLY isahl.zc_id_event_rr_container
     ADD CONSTRAINT zc_id_event_rr_container_pkey PRIMARY KEY (id);
+
+
+
+ALTER TABLE ONLY isahl."zc_id_event_rr_corr-event"
+    ADD CONSTRAINT "zc_id_event_rr_corr-event_pkey" PRIMARY KEY (id);
 
 
 
@@ -30980,6 +31064,11 @@ ALTER TABLE ONLY isahl."zc_id_oper-merchandise_on"
 
 ALTER TABLE ONLY isahl."zc_id_oper-observe_prj"
     ADD CONSTRAINT "zc_id_oper-observe_prj_pkey" PRIMARY KEY (id);
+
+
+
+ALTER TABLE ONLY isahl."zc_id_oper-observe_prj_rr_target"
+    ADD CONSTRAINT "zc_id_oper-observe_prj_rr_target_pkey" PRIMARY KEY (id);
 
 
 
@@ -33115,6 +33204,11 @@ ALTER TABLE ONLY isahl."zc_id_rate-weight"
 
 ALTER TABLE ONLY isahl.zc_id_rate
     ADD CONSTRAINT zc_id_rate_pkey PRIMARY KEY (id);
+
+
+
+ALTER TABLE ONLY isahl."zc_id_rati-correlation-coeff"
+    ADD CONSTRAINT "zc_id_rati-correlation-coeff_pkey" PRIMARY KEY (id);
 
 
 
@@ -41649,6 +41743,10 @@ CREATE UNIQUE INDEX uq_zc_id_event_rr_container_ref_left_ref_right_qk_period ON 
 
 
 
+CREATE UNIQUE INDEX "uq_zc_id_event_rr_corr-event_ref_left_ref_right_qk_period" ON isahl."zc_id_event_rr_corr-event" USING btree (ref_left, ref_right, COALESCE(qk_period, ('-1'::integer)::bigint)) WHERE (deleted_at IS NULL);
+
+
+
 CREATE UNIQUE INDEX "uq_zc_id_event_rr_ind-matter_ref_left_ref_right_qk_period" ON isahl."zc_id_event_rr_ind-matter" USING btree (ref_left, ref_right, COALESCE(qk_period, ('-1'::integer)::bigint)) WHERE (deleted_at IS NULL);
 
 
@@ -41758,6 +41856,10 @@ CREATE UNIQUE INDEX "uq_zc_id_mili-observation_rr_repo-msg_ref_left_ref_right_qk
 
 
 CREATE UNIQUE INDEX uq_zc_id_military_rr_reason_ref_left_ref_right_qk_period ON isahl.zc_id_military_rr_reason USING btree (ref_left, ref_right, COALESCE(qk_period, ('-1'::integer)::bigint)) WHERE (deleted_at IS NULL);
+
+
+
+CREATE UNIQUE INDEX "uq_zc_id_oper-observe_prj_rr_target_ref_left_ref_right_qk_perio" ON isahl."zc_id_oper-observe_prj_rr_target" USING btree (ref_left, ref_right, COALESCE(qk_period, ('-1'::integer)::bigint)) WHERE (deleted_at IS NULL);
 
 
 
@@ -42391,6 +42493,7 @@ ALTER TABLE ONLY isahl."zc_id_cate-weapon" ALTER COLUMN id SET DEFAULT isahl.gen
 ALTER TABLE ONLY isahl."zc_id_cate-wh-title" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((68)::bigint);
 ALTER TABLE ONLY isahl."zc_id_cons-color-cate" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((69)::bigint);
 ALTER TABLE ONLY isahl."zc_id_cons-consanguinity-cate" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((70)::bigint);
+ALTER TABLE ONLY isahl."zc_id_cons-correlation-cate" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((613)::bigint);
 ALTER TABLE ONLY isahl."zc_id_cons-cron-cate" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((71)::bigint);
 ALTER TABLE ONLY isahl."zc_id_cons-date-tags" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((72)::bigint);
 ALTER TABLE ONLY isahl."zc_id_cons-duty-cate" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((73)::bigint);
@@ -42745,6 +42848,7 @@ ALTER TABLE ONLY isahl."zc_id_even-modify" ALTER COLUMN id SET DEFAULT isahl.gen
 ALTER TABLE ONLY isahl."zc_id_even-off_duty" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_even-on_duty" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
 ALTER TABLE ONLY isahl."zc_id_even-tar_damage" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
+ALTER TABLE ONLY isahl."zc_id_event_rr_corr-event" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((611)::bigint);
 ALTER TABLE ONLY isahl."zc_id_form-calculation" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((306)::bigint);
 ALTER TABLE ONLY isahl."zc_id_form-condition" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((307)::bigint);
 ALTER TABLE ONLY isahl."zc_id_form-mapping" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((308)::bigint);
@@ -43123,6 +43227,7 @@ ALTER TABLE ONLY isahl."zc_id_leve-value" ALTER COLUMN id SET DEFAULT isahl.gen_
 ALTER TABLE ONLY isahl."zc_id_leve-vulnerability" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((462)::bigint);
 ALTER TABLE ONLY isahl."zc_id_lifecycle_r_appraval-status" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((463)::bigint);
 ALTER TABLE ONLY isahl."zc_id_lifecycle_r_lock-status" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((464)::bigint);
+ALTER TABLE ONLY isahl."zc_id_oper-observe_prj_rr_target" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((610)::bigint);
 ALTER TABLE ONLY isahl."zc_id_oper-sign_rr_agreement" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((468)::bigint);
 ALTER TABLE ONLY isahl."zc_id_oper-sign_rr_contract" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((469)::bigint);
 ALTER TABLE ONLY isahl."zc_id_orde-ahbl" ALTER COLUMN id SET DEFAULT isahl.gen_next_zuid();
@@ -43295,6 +43400,7 @@ ALTER TABLE ONLY isahl."zc_id_rate-temperature" ALTER COLUMN id SET DEFAULT isah
 ALTER TABLE ONLY isahl."zc_id_rate-voltage" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((530)::bigint);
 ALTER TABLE ONLY isahl."zc_id_rate-volume" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((531)::bigint);
 ALTER TABLE ONLY isahl."zc_id_rate-weight" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((532)::bigint);
+ALTER TABLE ONLY isahl."zc_id_rati-correlation-coeff" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((612)::bigint);
 ALTER TABLE ONLY isahl."zc_id_rati-discount" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((533)::bigint);
 ALTER TABLE ONLY isahl."zc_id_rati-formula" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((534)::bigint);
 ALTER TABLE ONLY isahl."zc_id_rati-probability" ALTER COLUMN id SET DEFAULT isahl.gen_next_uid((535)::bigint);
