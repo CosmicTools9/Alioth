@@ -92,7 +92,7 @@
     "zc_id_function": 409,
     "zc_id_leve-applicable": 4,
     "zc_id_leve-bom_satisfy": 0,
-    "zc_id_leve-criticality": 0,
+    "zc_id_leve-criticality": 4,
     "zc_id_leve-diploma": 0,
     "zc_id_leve-group_member": 0,
     "zc_id_leve-health": 6,
@@ -114,11 +114,11 @@
     "zc_id_leve-structure": 0,
     "zc_id_leve-substitute": 0,
     "zc_id_leve-task": 0,
-    "zc_id_leve-threat": 0,
+    "zc_id_leve-threat": 4,
     "zc_id_leve-urgent": 4,
-    "zc_id_leve-value": 0,
+    "zc_id_leve-value": 3,
     "zc_id_leve-vote_weight": 0,
-    "zc_id_leve-vulnerability": 0,
+    "zc_id_leve-vulnerability": 3,
     "zc_id_level": 4,
     "zc_id_rate": 0,
     "zc_id_rate-angle": 6,
@@ -223,7 +223,7 @@
     "zc_id_unit-weight": 7,
     "zc_id_unit-working": 3
   },
-  "published_at": "2026-12-07T22:02:46.264756+00:00",
+  "published_at": "2026-12-08T06:21:07.259839+00:00",
   "row_layer": {
     "zc_id_cate-inv-title": "carry",
     "zc_id_cate-ope-title": "carry",
@@ -471,5 +471,5 @@
     "zc_id_unit-weight",
     "zc_id_unit-working"
   ],
-  "version": "v10.1.20"
+  "version": "v10.1.21"
 }

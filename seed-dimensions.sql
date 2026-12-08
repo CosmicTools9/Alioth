@@ -1,5 +1,5 @@
 
-\restrict Og0dmWjQMDVDecq8p83m8fPaZR5gc9NzY6VOkbhOTVrgxElH3RBhQOEqCZ9007r
+\restrict IhMJuR2j6tE6gCM3HMIQ3wpGHeVjRwwHQFjQdAc7w3a6914iDRdjum8ehYDJrYp
 
 
 SET statement_timeout = 0;
@@ -1766,6 +1766,10 @@ INSERT INTO isahl."zc_id_leve-applicable" (created_at, updated_at, id, created_b
 
 
 
+INSERT INTO isahl."zc_id_leve-criticality" (created_at, updated_at, id, created_by_id, updated_by_id, notice, t_color_, deleted_at, deleted_by_id, operated_by_id, code, o_number, comments, ak_benefit_user, ak_permit_user, ak_access_user, ref_count, lv_value) VALUES ('2026-12-08 13:32:11.876022+08', '2026-12-08 13:32:11.876022+08', 124130397850218777, 1, 1, '关键', NULL, NULL, NULL, NULL, 'mili-crit-critical', NULL, NULL, NULL, NULL, NULL, NULL, 4) ON CONFLICT DO NOTHING;
+INSERT INTO isahl."zc_id_leve-criticality" (created_at, updated_at, id, created_by_id, updated_by_id, notice, t_color_, deleted_at, deleted_by_id, operated_by_id, code, o_number, comments, ak_benefit_user, ak_permit_user, ak_access_user, ref_count, lv_value) VALUES ('2026-12-08 13:32:11.876022+08', '2026-12-08 13:32:11.876022+08', 124130397850218778, 1, 1, '重要', NULL, NULL, NULL, NULL, 'mili-crit-important', NULL, NULL, NULL, NULL, NULL, NULL, 3) ON CONFLICT DO NOTHING;
+INSERT INTO isahl."zc_id_leve-criticality" (created_at, updated_at, id, created_by_id, updated_by_id, notice, t_color_, deleted_at, deleted_by_id, operated_by_id, code, o_number, comments, ak_benefit_user, ak_permit_user, ak_access_user, ref_count, lv_value) VALUES ('2026-12-08 13:32:11.876022+08', '2026-12-08 13:32:11.876022+08', 124130397850218779, 1, 1, '一般', NULL, NULL, NULL, NULL, 'mili-crit-normal', NULL, NULL, NULL, NULL, NULL, NULL, 2) ON CONFLICT DO NOTHING;
+INSERT INTO isahl."zc_id_leve-criticality" (created_at, updated_at, id, created_by_id, updated_by_id, notice, t_color_, deleted_at, deleted_by_id, operated_by_id, code, o_number, comments, ak_benefit_user, ak_permit_user, ak_access_user, ref_count, lv_value) VALUES ('2026-12-08 13:32:11.876022+08', '2026-12-08 13:32:11.876022+08', 124130397850218780, 1, 1, '低', NULL, NULL, NULL, NULL, 'mili-crit-low', NULL, NULL, NULL, NULL, NULL, NULL, 1) ON CONFLICT DO NOTHING;
 
 
 
@@ -1858,6 +1862,10 @@ INSERT INTO isahl."zc_id_leve-severity" (created_at, updated_at, id, created_by_
 
 
 
+INSERT INTO isahl."zc_id_leve-threat" (created_at, updated_at, id, created_by_id, updated_by_id, notice, t_color_, deleted_at, deleted_by_id, operated_by_id, code, o_number, comments, ak_benefit_user, ak_permit_user, ak_access_user, ref_count, lv_value) VALUES ('2026-12-08 13:32:11.876022+08', '2026-12-08 13:32:11.876022+08', 129196947431010589, 1, 1, '高', NULL, NULL, NULL, NULL, 'mili-threat-high', NULL, NULL, NULL, NULL, NULL, NULL, 4) ON CONFLICT DO NOTHING;
+INSERT INTO isahl."zc_id_leve-threat" (created_at, updated_at, id, created_by_id, updated_by_id, notice, t_color_, deleted_at, deleted_by_id, operated_by_id, code, o_number, comments, ak_benefit_user, ak_permit_user, ak_access_user, ref_count, lv_value) VALUES ('2026-12-08 13:32:11.876022+08', '2026-12-08 13:32:11.876022+08', 129196947431010590, 1, 1, '中', NULL, NULL, NULL, NULL, 'mili-threat-medium', NULL, NULL, NULL, NULL, NULL, NULL, 3) ON CONFLICT DO NOTHING;
+INSERT INTO isahl."zc_id_leve-threat" (created_at, updated_at, id, created_by_id, updated_by_id, notice, t_color_, deleted_at, deleted_by_id, operated_by_id, code, o_number, comments, ak_benefit_user, ak_permit_user, ak_access_user, ref_count, lv_value) VALUES ('2026-12-08 13:32:11.876022+08', '2026-12-08 13:32:11.876022+08', 129196947431010591, 1, 1, '低', NULL, NULL, NULL, NULL, 'mili-threat-low', NULL, NULL, NULL, NULL, NULL, NULL, 2) ON CONFLICT DO NOTHING;
+INSERT INTO isahl."zc_id_leve-threat" (created_at, updated_at, id, created_by_id, updated_by_id, notice, t_color_, deleted_at, deleted_by_id, operated_by_id, code, o_number, comments, ak_benefit_user, ak_permit_user, ak_access_user, ref_count, lv_value) VALUES ('2026-12-08 13:32:11.876022+08', '2026-12-08 13:32:11.876022+08', 129196947431010592, 1, 1, '无', NULL, NULL, NULL, NULL, 'mili-threat-none', NULL, NULL, NULL, NULL, NULL, NULL, 1) ON CONFLICT DO NOTHING;
 
 
 
@@ -1868,12 +1876,18 @@ INSERT INTO isahl."zc_id_leve-urgent" (created_at, updated_at, id, created_by_id
 
 
 
+INSERT INTO isahl."zc_id_leve-value" (created_at, updated_at, id, created_by_id, updated_by_id, notice, t_color_, deleted_at, deleted_by_id, operated_by_id, code, o_number, comments, ak_benefit_user, ak_permit_user, ak_access_user, ref_count, lv_value) VALUES ('2026-12-08 13:32:11.876022+08', '2026-12-08 13:32:11.876022+08', 129759897384431905, 1, 1, '高', NULL, NULL, NULL, NULL, 'mili-value-high', NULL, NULL, NULL, NULL, NULL, NULL, 4) ON CONFLICT DO NOTHING;
+INSERT INTO isahl."zc_id_leve-value" (created_at, updated_at, id, created_by_id, updated_by_id, notice, t_color_, deleted_at, deleted_by_id, operated_by_id, code, o_number, comments, ak_benefit_user, ak_permit_user, ak_access_user, ref_count, lv_value) VALUES ('2026-12-08 13:32:11.876022+08', '2026-12-08 13:32:11.876022+08', 129759897384431906, 1, 1, '中', NULL, NULL, NULL, NULL, 'mili-value-medium', NULL, NULL, NULL, NULL, NULL, NULL, 3) ON CONFLICT DO NOTHING;
+INSERT INTO isahl."zc_id_leve-value" (created_at, updated_at, id, created_by_id, updated_by_id, notice, t_color_, deleted_at, deleted_by_id, operated_by_id, code, o_number, comments, ak_benefit_user, ak_permit_user, ak_access_user, ref_count, lv_value) VALUES ('2026-12-08 13:32:11.876022+08', '2026-12-08 13:32:11.876022+08', 129759897384431907, 1, 1, '低', NULL, NULL, NULL, NULL, 'mili-value-low', NULL, NULL, NULL, NULL, NULL, NULL, 2) ON CONFLICT DO NOTHING;
 
 
 
 
 
 
+INSERT INTO isahl."zc_id_leve-vulnerability" (created_at, updated_at, id, created_by_id, updated_by_id, notice, t_color_, deleted_at, deleted_by_id, operated_by_id, code, o_number, comments, ak_benefit_user, ak_permit_user, ak_access_user, ref_count, lv_value) VALUES ('2026-12-08 13:32:11.876022+08', '2026-12-08 13:32:11.876022+08', 130322847337853220, 1, 1, '高', NULL, NULL, NULL, NULL, 'mili-vuln-high', NULL, NULL, NULL, NULL, NULL, NULL, 4) ON CONFLICT DO NOTHING;
+INSERT INTO isahl."zc_id_leve-vulnerability" (created_at, updated_at, id, created_by_id, updated_by_id, notice, t_color_, deleted_at, deleted_by_id, operated_by_id, code, o_number, comments, ak_benefit_user, ak_permit_user, ak_access_user, ref_count, lv_value) VALUES ('2026-12-08 13:32:11.876022+08', '2026-12-08 13:32:11.876022+08', 130322847337853221, 1, 1, '中', NULL, NULL, NULL, NULL, 'mili-vuln-medium', NULL, NULL, NULL, NULL, NULL, NULL, 3) ON CONFLICT DO NOTHING;
+INSERT INTO isahl."zc_id_leve-vulnerability" (created_at, updated_at, id, created_by_id, updated_by_id, notice, t_color_, deleted_at, deleted_by_id, operated_by_id, code, o_number, comments, ak_benefit_user, ak_permit_user, ak_access_user, ref_count, lv_value) VALUES ('2026-12-08 13:32:11.876022+08', '2026-12-08 13:32:11.876022+08', 130322847337853222, 1, 1, '低', NULL, NULL, NULL, NULL, 'mili-vuln-low', NULL, NULL, NULL, NULL, NULL, NULL, 2) ON CONFLICT DO NOTHING;
 
 
 
@@ -2985,5 +2999,5 @@ INSERT INTO isahl."zc_id_unit-working" (created_at, updated_at, id, created_by_i
 
 
 
-\unrestrict Og0dmWjQMDVDecq8p83m8fPaZR5gc9NzY6VOkbhOTVrgxElH3RBhQOEqCZ9007r
+\unrestrict IhMJuR2j6tE6gCM3HMIQ3wpGHeVjRwwHQFjQdAc7w3a6914iDRdjum8ehYDJrYp
 
